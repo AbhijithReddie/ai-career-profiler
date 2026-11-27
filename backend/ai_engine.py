@@ -29,7 +29,8 @@ from langchain_groq import ChatGroq
 
 import quiz
 
-MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+# llama-3.3-70b-versatile was shut down by Groq on 16 Aug 2026; gpt-oss-120b is Groq's recommended replacement
+MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
 SYSTEM_PROMPT = """You are an expert, encouraging career coach for the Singapore job market.
 You receive a player's profile as JSON: their life stage, education, current skills, experience,
@@ -94,16 +95,19 @@ PROMPT = ChatPromptTemplate.from_messages([
 ])
 
 
-def build_chain(max_tokens=1500):
+def build_chain(max_tokens=3000):
     """LangChain pipeline: prompt -> Groq chat model (JSON mode) -> JSON parser."""
-    llm = ChatGroq(
+    settings = dict(
         model=MODEL,
         api_key=os.environ["GROQ_API_KEY"],
         temperature=0.5,
-        max_tokens=max_tokens,
+        max_tokens=max_tokens,       # gpt-oss also spends tokens on (hidden) reasoning, so leave room
         timeout=25,
         max_retries=1,
     )
+    if MODEL.startswith("openai/gpt-oss"):
+        settings["reasoning_effort"] = "low"   # fast answers - the booth needs results in seconds
+    llm = ChatGroq(**settings)
     json_llm = llm.bind(response_format={"type": "json_object"})
     return PROMPT | json_llm | JsonOutputParser()
 
@@ -227,7 +231,7 @@ def ai_match(player, candidates):
     candidates = quiz.shortlist(...) (best system match first)"""
     if os.environ.get("GROQ_API_KEY"):
         try:
-            reply = build_chain(max_tokens=600).invoke({
+            reply = build_chain(max_tokens=1500).invoke({
                 "system_prompt": MATCH_PROMPT,
                 "profile_json": json.dumps({**player, "shortlist": candidates}, ensure_ascii=False),
             })
