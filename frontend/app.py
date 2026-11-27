@@ -185,15 +185,19 @@ def submit_about():
     load_next()
 
 
-def choose(option_index):
-    question_id = st.session_state.current["question"]["id"]
+def choose(question_id, option_index):
+    # Ignore double taps: only answer the question that is actually on screen right now
+    current = st.session_state.get("current") or {}
+    if st.session_state.page != "quiz" or current.get("question", {}).get("id") != question_id:
+        return
     st.session_state.answers.append({"q": question_id, "o": option_index})
     load_next()
 
 
 def undo():
-    st.session_state.answers.pop()
-    load_next()
+    if st.session_state.page == "quiz" and st.session_state.answers:
+        st.session_state.answers.pop()
+        load_next()
 
 
 def load_next():
@@ -382,7 +386,7 @@ elif st.session_state.page == "quiz":
         columns = st.columns(2)
         for index, label in enumerate(question["options"]):
             columns[index % 2].button(label, key=f"opt_{question['id']}_{index}", on_click=choose,
-                                      args=(index,), width="stretch")
+                                      args=(question["id"], index), width="stretch")
 
     if st.session_state.answers:
         st.button("↩ Undo last answer", on_click=undo, type="tertiary")

@@ -155,6 +155,18 @@ def test_undo_goes_back_one_question():
     assert app_test.session_state.answers == []
 
 
+def test_matching_step_can_run_again_safely():
+    app_test = AppTest.from_file(APP_FILE, default_timeout=60).run()
+    play_until_reveal(app_test, "fresher")
+    answers = list(app_test.session_state.answers)
+    # Re-entering the AI matching step (e.g. a refresh) must not crash or change the answers
+    app_test.session_state.page = "matching"
+    app_test.run()
+    assert not app_test.exception, app_test.exception
+    assert app_test.session_state.page == "reveal"
+    assert app_test.session_state.answers == answers
+
+
 def test_qr_code_gives_report_on_phone():
     app_test = AppTest.from_file(APP_FILE, default_timeout=60).run()
     play_until_reveal(app_test, "fresher")
