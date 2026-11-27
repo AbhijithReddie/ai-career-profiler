@@ -1,0 +1,269 @@
+"""
+AI Career Profiler - Task 2: Find Your Superpower (AI Career Intelligence Engine)
+
+The AI does two jobs:
+
+1. ai_match()     - DECIDES the player's top 3 careers.
+   Input : the player's education, field, experience, skills, game answers and trait
+           scores, plus a shortlist of ~20 realistic careers from the database.
+   Output: the 3 best careers (best first), each with a fit score (0-100) and a reason.
+
+2. career_story() - EXPLAINS the chosen career.
+   Output: strengths, transferable skills, why each career fits, how to close each
+           skill gap, and a personalised learning roadmap.
+
+The shortlist, path types and skill gaps come from quiz.py, so the AI can only pick
+careers we have pictures, skills and job searches for. If Groq is not available, our
+own ranking and the career guide are used instead, so the app always works.
+
+LLM access uses LangChain:
+    ChatPromptTemplate (langchain-core)  ->  ChatGroq (langchain-groq)  ->  JsonOutputParser (langchain-core)
+"""
+
+import json
+import os
+
+from langchain_core.output_parsers import JsonOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_groq import ChatGroq
+
+import quiz
+
+MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+
+SYSTEM_PROMPT = """You are an expert, encouraging career coach for the Singapore job market.
+You receive a player's profile as JSON: their life stage, education, current skills, experience,
+interest traits, soft-skill scores, their answers to a short personality game, and their top
+career matches (already chosen by an AI career counsellor). Each match has a match score
+(personality_fit), the reason it was picked, skills_ready and overall_fit scores, plus the
+skills they already have and the skills they are missing for that role.
+
+Your job:
+1. Find their strengths and transferable skills from the evidence (answers, education,
+   experience, skills). Transferable skills are abilities they already have that carry over
+   to new roles.
+2. For EVERY career match, explain in 2 sentences why it fits, referring to their actual
+   answers or background, and be honest about the gap.
+3. For each missing skill of the CHOSEN career, say concretely how to learn it.
+4. Build a 4-step learning roadmap for the chosen career that closes the missing skills,
+   paced for their stage and experience.
+
+Each career match has a "path" telling you how reachable it is from their current education:
+"On your path", "Open to everyone", "Right time to choose", "Bridge path" (conversion course,
+about 1-2 years) or "Long path" (a new professional degree, 4-6+ years). Respect it: never
+pretend a long path is short. For a long path, say honestly what it takes and point out the
+closer options. The roadmap must start from their CURRENT education and field.
+
+Rules: use only the facts given; do not invent experience, statistics, salaries or course
+names you are not sure exist. Prefer Singapore routes where useful (polytechnics,
+universities, SkillsFuture, internships). Simple, upbeat English. Speak to them as "you".
+
+Return ONLY valid JSON in exactly this shape:
+{
+  "headline": "one catchy line about who they are, max 14 words",
+  "summary": "2-3 sentences describing who they are and where they fit",
+  "strengths": [{"title": "2-4 words", "detail": "one sentence with evidence"}],
+  "transferable_skills": ["skill", "skill", "skill", "skill"],
+  "careers": [{"id": "career id from the input", "why": "2 sentences", "first_step": "one concrete action"}],
+  "gap_plan": [{"skill": "a missing skill of the chosen career", "how": "one concrete way to learn it"}],
+  "roadmap": [
+    {"step": "This month", "action": "..."},
+    {"step": "Months 2-3", "action": "..."},
+    {"step": "Months 4-6", "action": "..."},
+    {"step": "6-12 months", "action": "..."}
+  ],
+  "singapore_tip": "one sentence on how to get started in Singapore"
+}
+Give exactly 3 strengths, 4-6 transferable_skills, one careers entry per match, and one
+gap_plan entry per missing skill of the chosen career."""
+
+
+def career_story(profile):
+    if os.environ.get("GROQ_API_KEY"):
+        try:
+            return ask_groq(profile)
+        except Exception as error:
+            print("Groq failed, using fallback:", error)
+    return fallback_story(profile)
+
+
+# The prompt has two slots: the system instructions and the player's profile (as JSON)
+PROMPT = ChatPromptTemplate.from_messages([
+    ("system", "{system_prompt}"),
+    ("human", "{profile_json}"),
+])
+
+
+def build_chain(max_tokens=1500):
+    """LangChain pipeline: prompt -> Groq chat model (JSON mode) -> JSON parser."""
+    llm = ChatGroq(
+        model=MODEL,
+        api_key=os.environ["GROQ_API_KEY"],
+        temperature=0.5,
+        max_tokens=max_tokens,
+        timeout=25,
+        max_retries=1,
+    )
+    json_llm = llm.bind(response_format={"type": "json_object"})
+    return PROMPT | json_llm | JsonOutputParser()
+
+
+def ask_groq(profile):
+    ai_input = {key: profile[key] for key in
+                ["stage_label", "education", "skills", "experience", "interests", "soft_skills", "answers"]}
+    ai_input["chosen_career"] = profile["chosen"]
+    ai_input["career_matches"] = profile["matches"]
+
+    chain = build_chain()
+    story = chain.invoke({
+        "system_prompt": SYSTEM_PROMPT,
+        "profile_json": json.dumps(ai_input, ensure_ascii=False),
+    })
+    return merge_with_fallback(story, profile)
+
+
+def merge_with_fallback(story, profile):
+    """Keep the AI's text, but make sure every field exists and matches our careers."""
+    backup = fallback_story(profile)
+    for key in ["headline", "summary", "strengths", "transferable_skills", "gap_plan", "roadmap", "singapore_tip"]:
+        if not story.get(key):
+            story[key] = backup[key]
+
+    ai_careers = {item.get("id"): item for item in story.get("careers", []) if isinstance(item, dict)}
+    story["careers"] = [ai_careers.get(item["id"]) if ai_careers.get(item["id"], {}).get("why") else item
+                        for item in backup["careers"]]
+    for item in story["careers"]:
+        item.setdefault("first_step", "")
+
+    story["ai_used"] = True
+    story["model"] = MODEL
+    return story
+
+
+def fallback_story(profile):
+    chosen = profile["chosen"]
+    career = quiz.CAREERS[chosen["id"]]
+    top_traits = [trait.split(" ", 1)[1] for trait in list(profile["interests"])[:3]]
+    strong_soft = [skill for skill, score in profile["soft_skills"].items() if score >= 60][:4]
+
+    careers = []
+    for match in profile["matches"]:
+        careers.append({
+            "id": match["id"],
+            "why": (f"Your answers show a strong {top_traits[0].lower()} side, which suits a {match['name']}. "
+                    f"{match['path']['note']}"),
+            "first_step": f"Try a short beginner course in {match['missing_skills'][0]}." if match["missing_skills"]
+                          else "Start applying for entry-level roles.",
+        })
+
+    missing = chosen["missing_skills"]
+    gap_plan = [{"skill": skill, "how": f"Take a beginner course in {skill} and use it in one small project."}
+                for skill in missing]
+    first = missing[0] if missing else career["skills"][0]
+    second = missing[1] if len(missing) > 1 else first
+
+    roadmap = [
+        {"step": "This month", "action": f"Watch a 'day in the life' of a {career['name']} and start learning {first}."},
+        {"step": "Months 2-3", "action": f"Finish a beginner course in {first} and start on {second}."},
+        {"step": "Months 4-6", "action": "Build one portfolio project or get hands-on experience that uses these skills."},
+        {"step": "6-12 months", "action": "Get an internship or entry-level role and keep growing the remaining skills."},
+    ]
+    path_type = chosen["path"]["type"]
+    if path_type == "long":
+        roadmap = [
+            {"step": "This month", "action": f"Check the entry requirements for a {career['name']} degree and talk to people in the field."},
+            {"step": "Months 2-3", "action": "Shadow or volunteer in the field to be sure before committing to a new degree."},
+            {"step": "Months 4-12", "action": "Prepare and apply for the professional degree (or a graduate-entry route if one exists)."},
+            {"step": "Next 4-6 years", "action": "Complete the degree and the practical training needed to practise."},
+        ]
+    elif path_type == "bridge":
+        roadmap[2] = {"step": "Months 4-12", "action": f"Join a conversion course or graduate diploma for {career['name']}s and build a project."}
+
+    return {
+        "headline": f"{list(profile['interests'])[0]} at heart, with a clear path ahead",
+        "summary": (f"You are a {profile['stage_label'].lower()} whose strongest traits are "
+                    f"{', '.join(t.lower() for t in top_traits)}. That mix lines up well with a {career['name']}."),
+        "strengths": [{"title": trait, "detail": "This came through strongly in your answers."} for trait in top_traits],
+        "transferable_skills": list(dict.fromkeys(strong_soft + profile["skills"]))[:6] or top_traits,
+        "careers": careers,
+        "gap_plan": gap_plan,
+        "roadmap": roadmap,
+        "singapore_tip": career["route"],
+        "ai_used": False,
+        "model": "career guide (fallback)",
+    }
+
+
+# =====================================================
+# AI MATCHING: the AI decides the top 3 careers
+# =====================================================
+
+MATCH_PROMPT = """You are an expert career counsellor for the Singapore job market.
+You receive a player's profile as JSON:
+- stage, education level, field of study, experience and skills they already have
+- their answers to a short scenario game and the personality trait scores from it
+- a SHORTLIST of candidate careers from our database. For each: id, name, category,
+  key skills, "fit" (how similar the career's personality profile is to theirs, 0-100)
+  and "path" (how reachable it is from their current education).
+
+Decide which 3 careers suit this person best. Think like a real counsellor:
+- Look at what their actual answers say about them, not only the trait numbers.
+- Weigh their education, field, experience and existing skills.
+- Prefer realistic paths. Pick a "Long path" career only if the answers point to it very strongly.
+- The 3 picks should not all be near-copies of each other unless the evidence is very clear.
+
+Return ONLY valid JSON in exactly this shape:
+{
+  "matches": [
+    {"id": "career id from the shortlist", "fit": 0-100, "reason": "one sentence, max 25 words, pointing to their answers or background"}
+  ]
+}
+Exactly 3 matches, best first, ids ONLY from the shortlist."""
+
+
+def ai_match(player, candidates):
+    """The AI picks the top 3 careers from the shortlist. Returns (matches, ai_used).
+    player = {stage_label, education, experience, skills, answers, interests}
+    candidates = quiz.shortlist(...) (best system match first)"""
+    if os.environ.get("GROQ_API_KEY"):
+        try:
+            reply = build_chain(max_tokens=600).invoke({
+                "system_prompt": MATCH_PROMPT,
+                "profile_json": json.dumps({**player, "shortlist": candidates}, ensure_ascii=False),
+            })
+            return clean_matches(reply, candidates), True
+        except Exception as error:
+            print("Groq matching failed, using our own ranking:", error)
+    return fallback_matches(candidates), False
+
+
+def clean_matches(reply, candidates):
+    """Keep only valid shortlist ids, clamp the scores, and top up to 3 from our ranking."""
+    by_id = {candidate["id"]: candidate for candidate in candidates}
+    matches = []
+    for item in reply.get("matches", []):
+        if not isinstance(item, dict) or item.get("id") not in by_id or item["id"] in [m["id"] for m in matches]:
+            continue
+        try:
+            fit = max(0, min(100, int(item.get("fit", 0))))
+        except (TypeError, ValueError):
+            fit = by_id[item["id"]]["fit"]
+        matches.append({**by_id[item["id"]], "fit": fit, "reason": str(item.get("reason", ""))[:250]})
+    for extra in fallback_matches(candidates):
+        if len(matches) >= 3:
+            break
+        if extra["id"] not in [m["id"] for m in matches]:
+            matches.append(extra)
+    for match in matches:
+        match.pop("skills", None)
+    return matches[:3]
+
+
+def fallback_matches(candidates):
+    """Without AI: our own top 3, with a simple reason."""
+    matches = []
+    for candidate in candidates[:3]:
+        match = {key: value for key, value in candidate.items() if key != "skills"}
+        match["reason"] = f"Your answers match the way {candidate['name']}s like to work. {candidate['path']['note']}"
+        matches.append(match)
+    return matches

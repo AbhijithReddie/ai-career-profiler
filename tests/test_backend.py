@@ -1,0 +1,399 @@
+"""
+Backend tests for Task 1 (assessment), Task 2 (AI engine) and Task 3 (jobs).
+Run:  python tests/run_tests.py
+"""
+
+import random
+
+from helpers import (ABOUT_FRESHER, ABOUT_WORKING, SAMPLE_JOBS, FakeGroq, broken_job_api, fake_job_api,
+                     install_fakes, job_api_calls, play_game)
+
+install_fakes()
+
+import ai_engine  # noqa: E402
+import db  # noqa: E402
+import jobs  # noqa: E402
+import quiz  # noqa: E402
+import requests  # noqa: E402
+from app import app  # noqa: E402
+
+client = app.test_client()
+
+
+def make_result(stage="fresher", about=ABOUT_FRESHER, target="data_analyst"):
+    answers, done = play_game(client, stage, target, about=about)
+    reply = client.post("/api/result", json={"name": "Tester", "stage": stage, "answers": answers,
+                                             "career_id": done["matches"][0]["id"], "about": about,
+                                             "matches": done["matches"]})
+    assert reply.status_code == 200, reply.get_json()
+    return reply.get_json()
+
+
+# =====================================================
+# TASK 1 - Career assessment and user profiling
+# =====================================================
+
+def test_health_check():
+    reply = client.get("/api/health").get_json()
+    assert reply["status"] == "ok"
+
+
+def test_game_length_for_every_stage():
+    for stage in ["student", "fresher", "working", "switcher"]:
+        for pick in range(4):
+            answers, done = play_game(client, stage, pick=pick)
+            assert quiz.MIN_QUESTIONS <= len(answers) <= quiz.MAX_QUESTIONS, (stage, len(answers))
+            assert len(done["matches"]) == 3
+
+
+def test_freshers_and_professionals_get_different_questions():
+    student_answers, _ = play_game(client, "student", pick=0)
+    working_answers, _ = play_game(client, "working", pick=0)
+    student_only = {a["q"] for a in student_answers if quiz.QUESTIONS_BY_ID[a["q"]].get("stages")}
+    working_only = {a["q"] for a in working_answers if quiz.QUESTIONS_BY_ID[a["q"]].get("stages")}
+    assert student_only and working_only and not (student_only & working_only)
+    for question_id in student_only:
+        assert "student" in quiz.QUESTIONS_BY_ID[question_id]["stages"]
+
+
+def test_questions_adapt_to_answers():
+    """Different answers to the first questions must lead to different follow-up questions."""
+    paths = set()
+    for pick in range(4):
+        answers, _ = play_game(client, "fresher", pick=pick)
+        paths.add(tuple(a["q"] for a in answers[3:]))
+    assert len(paths) >= 3
+
+
+def test_about_you_options_depend_on_stage():
+    student = client.get("/api/about?stage=student").get_json()
+    working = client.get("/api/about?stage=working").get_json()
+    assert "experience" in student and "years" not in student
+    assert "years" in working and "experience" not in working
+    assert all(student["skills"][field] for field in quiz.FIELDS), "every field must offer skill chips"
+    assert "Python" in student["skills"]["it_eng"]
+    assert client.get("/api/about?stage=alien").status_code == 400
+
+
+def test_long_paths_rank_lower_for_graduates():
+    """A computer-engineering graduate who answers like a doctor sees doctor much lower in the
+    shortlist than a secondary student with the same answers does."""
+    engineer = {"education": "degree", "field": "it_eng", "experience": "none", "skills": []}
+    student = {"education": "secondary", "field": "other", "experience": "none", "skills": []}
+    answers, _ = play_game(client, "fresher", "doctor", about=engineer)
+    student_list = [m["id"] for m in quiz.shortlist(answers, student)]
+    engineer_list = [m["id"] for m in quiz.shortlist(answers, engineer, size=len(quiz.CAREERS))]
+    assert student_list.index("doctor") < 3
+    assert engineer_list.index("doctor") > student_list.index("doctor") + 3
+    assert quiz.career_path("doctor", engineer)["type"] == "long"
+    assert quiz.career_path("doctor", student)["type"] == "next_step"
+
+
+def test_dream_career_is_shown_when_pushed_out():
+    engineer = {"education": "degree", "field": "it_eng", "experience": "none", "skills": []}
+    answers, _ = play_game(client, "fresher", "doctor", about=engineer)
+    best = quiz.rank_careers(quiz.player_traits(answers))[0][0]
+    dream = quiz.dream_career(answers, engineer, [])
+    assert dream["id"] == best and dream["path"]["type"] in ["long", "bridge", "direct", "open", "next_step"]
+
+
+def test_career_path_types():
+    assert quiz.career_path("chef", {"education": "degree", "field": "it_eng"})["type"] == "open"
+    assert quiz.career_path("software_engineer", {"education": "degree", "field": "it_eng"})["type"] == "direct"
+    assert quiz.career_path("software_engineer", {"education": "degree", "field": "arts_media"})["type"] == "bridge"
+    assert quiz.career_path("lawyer", {"education": "degree", "field": "it_eng"})["type"] == "long"
+    assert set(quiz.CAREER_PATHS) == set(quiz.CAREERS), "every career needs a path type"
+
+
+def test_chosen_long_path_career_still_works():
+    """The player can still pick the long-path career; the result says honestly that it is long."""
+    engineer = {"education": "degree", "field": "it_eng", "experience": "none", "skills": []}
+    answers, done = play_game(client, "fresher", "doctor", about=engineer)
+    reply = client.post("/api/result", json={"name": "", "stage": "fresher", "answers": answers,
+                                             "career_id": "doctor", "about": engineer}).get_json()
+    assert reply["profile"]["chosen"]["path"]["type"] == "long"
+    assert "route" in reply["profile"]["chosen"]
+
+
+def test_invalid_input_is_rejected():
+    assert client.post("/api/next", json={"stage": "alien", "answers": []}).status_code == 400
+    assert client.post("/api/next", json={"stage": "student",
+                                          "answers": [{"q": "promotion", "o": 0}]}).status_code == 400
+    assert client.post("/api/next", json={"stage": "student", "answers": [{"q": "zombie", "o": 9}]}).status_code == 400
+    answers, done = play_game(client, "fresher", pick=1, about=ABOUT_FRESHER)
+    bad_about = client.post("/api/result", json={"stage": "fresher", "answers": answers,
+                                                 "career_id": done["matches"][0]["id"], "about": {"education": "x"}})
+    assert bad_about.status_code == 400
+    unfinished = client.post("/api/result", json={"stage": "fresher", "answers": answers[:2],
+                                                  "career_id": "chef", "about": ABOUT_FRESHER})
+    assert unfinished.status_code == 400
+
+
+def test_structured_profile_has_every_field():
+    profile = make_result()["profile"]
+    for key in ["name", "stage", "education", "skills", "experience", "interests", "soft_skills",
+                "answers", "matches", "chosen"]:
+        assert key in profile, key
+    assert profile["education"] == {"level": "Bachelor's degree", "field": "IT / Engineering"}
+    assert profile["skills"] == ["SQL", "Excel", "Python", "Canva"]          # chips + typed skills
+    assert profile["experience"]["summary"] == "Internship"
+    assert len(profile["interests"]) == 10 and len(profile["soft_skills"]) == 8
+    assert all(20 <= score <= 100 for score in profile["soft_skills"].values())
+
+
+def test_working_profile_records_years_and_role():
+    profile = make_result(stage="working", about=ABOUT_WORKING)["profile"]
+    assert profile["experience"]["years"] == 3
+    assert profile["experience"]["current_role"] == "Operations Executive"
+
+
+def test_skill_matching_rules():
+    assert quiz.same_skill("Excel", "Microsoft Excel")
+    assert not quiz.same_skill("Excel", "Excellent Communication")
+    assert quiz.same_skill("Power BI / Tableau", "Tableau")
+    assert not quiz.same_skill("Java", "JavaScript")
+    assert not quiz.same_skill("SQL", "NoSQL")
+
+
+def test_fit_score_formula():
+    fit = quiz.career_fit("data_analyst", 90, ["SQL", "Excel"])
+    assert fit["have_skills"] == ["SQL", "Excel"]
+    assert fit["skills_ready"] == 40
+    assert fit["overall_fit"] == round(0.7 * 90 + 0.3 * 40)
+
+
+def test_shortlist_contains_the_right_career():
+    """Players who answer mostly in character should find their career in the AI's shortlist,
+    out of all the careers in the database."""
+    random.seed(7)
+    hits = total = 0
+    for career_id, career in quiz.CAREERS.items():
+        for _ in range(3):
+            answers = []
+            while not quiz.is_finished(answers):
+                question = quiz.pick_next_question(answers, "fresher")
+                options = range(len(question["options"]))
+                if random.random() < 0.2:
+                    option = random.choice(options)
+                else:
+                    option = max(options, key=lambda i: quiz.cosine(question["options"][i]["traits"], career["traits"]))
+                answers.append({"q": question["id"], "o": option})
+            hits += career_id in [match["id"] for match in quiz.shortlist(answers)]
+            total += 1
+    assert hits / total >= 0.9, hits / total
+
+
+def test_catalog_is_large_and_complete():
+    assert len(quiz.CAREERS) >= 150 and len(quiz.QUESTIONS) >= 30
+    assert all(len(question["options"]) == 8 for question in quiz.QUESTIONS)
+    assert set(quiz.CATEGORIES) == {career["category"] for career in quiz.CAREERS.values()}
+    for career in quiz.CAREERS.values():
+        assert len(career["skills"]) == 5 and career["path_type"] in ["open", "bridge", "degree"], career["id"]
+
+
+def test_ai_decides_the_top_3():
+    """The fake AI picks from the bottom of our shortlist - the app must use the AI's choice."""
+    about = {"education": "degree", "field": "business", "experience": "none", "skills": []}
+    answers, done = play_game(client, "fresher", pick=2, about=about)
+    shortlist = quiz.shortlist(answers, about)
+    assert done["ai_used"] is True
+    assert [match["id"] for match in done["matches"]] == [shortlist[-1]["id"], shortlist[-2]["id"], shortlist[0]["id"]]
+    assert done["matches"][0]["reason"].startswith("AI reason")
+    assert done["matches"][0]["fit"] == 90
+
+
+def test_ai_matching_falls_back_to_our_ranking():
+    FakeGroq.broken = True
+    try:
+        about = {"education": "degree", "field": "business", "experience": "none", "skills": []}
+        answers, done = play_game(client, "fresher", pick=2, about=about)
+        assert done["ai_used"] is False
+        assert [m["id"] for m in done["matches"]] == [m["id"] for m in quiz.shortlist(answers, about)[:3]]
+    finally:
+        FakeGroq.broken = False
+
+
+def test_ai_cannot_invent_careers():
+    candidates = quiz.shortlist([{"q": "saturday", "o": 0}], None)
+    reply = {"matches": [{"id": "wizard", "fit": 99, "reason": "x"}, {"id": candidates[5]["id"], "fit": 300}]}
+    matches = ai_engine.clean_matches(reply, candidates)
+    assert len(matches) == 3 and "wizard" not in [m["id"] for m in matches]
+    assert matches[0]["id"] == candidates[5]["id"] and matches[0]["fit"] == 100
+
+
+# =====================================================
+# TASK 2 - AI career intelligence engine
+# =====================================================
+
+def test_ai_receives_full_profile_in_json_mode():
+    """The LangChain chain must send JSON mode, the system prompt and the full profile to Groq."""
+    make_result()
+    request = FakeGroq.last_request
+    assert request["model"] == ai_engine.MODEL
+    assert request["response_format"] == {"type": "json_object"}
+    assert request["messages"][0]["role"] == "system" and "career coach" in request["messages"][0]["content"]
+    sent = request["messages"][1]["content"]
+    for key in ["education", "skills", "experience", "soft_skills", "career_matches", "chosen_career"]:
+        assert key in sent, key
+
+
+def test_ai_analysis_covers_every_point():
+    result = make_result()
+    analysis, profile = result["analysis"], result["profile"]
+    assert analysis["ai_used"] is True
+    assert len(analysis["strengths"]) == 3
+    assert analysis["transferable_skills"]
+    assert {c["id"] for c in analysis["careers"]} == {m["id"] for m in profile["matches"]}
+    assert all(c["why"] for c in analysis["careers"])
+    assert [g["skill"] for g in analysis["gap_plan"]] == profile["chosen"]["missing_skills"]
+    assert len(analysis["roadmap"]) == 4
+    for match in profile["matches"]:
+        assert {"overall_fit", "personality_fit", "skills_ready", "have_skills", "missing_skills"} <= set(match)
+
+
+def test_ai_reply_with_mistakes_is_repaired():
+    profile = make_result()["profile"]
+    messy = {"headline": "Hi", "careers": [{"id": "WRONG", "why": "x"}]}
+    story = ai_engine.merge_with_fallback(messy, profile)
+    assert story["headline"] == "Hi"
+    assert {c["id"] for c in story["careers"]} == {m["id"] for m in profile["matches"]}
+    assert story["roadmap"] and story["gap_plan"] is not None
+
+
+def test_ai_down_uses_career_guide():
+    FakeGroq.broken = True
+    try:
+        analysis = make_result()["analysis"]
+        assert analysis["ai_used"] is False
+        assert analysis["summary"] and analysis["roadmap"] and analysis["careers"]
+    finally:
+        FakeGroq.broken = False
+
+
+def test_ai_engine_uses_langchain():
+    chain = ai_engine.build_chain()
+    steps = [type(step).__name__ for step in chain.steps]
+    assert steps[0] == "ChatPromptTemplate" and steps[-1] == "JsonOutputParser"
+    assert set(ai_engine.PROMPT.input_variables) == {"system_prompt", "profile_json"}
+
+
+# =====================================================
+# TASK 3 - Job intelligence and matching
+# =====================================================
+
+def test_job_cleaning_extracts_requirements():
+    raw = SAMPLE_JOBS["results"][0]
+    job = jobs.clean_job(raw, "data analyst")
+    assert "<" not in job["description"]
+    assert job["company"] == "Test Company A Pte Ltd"
+    assert job["skills"][0] == "SQL"                  # key skill first
+    assert job["min_experience"] == 1 and job["salary_min"] == 3600
+    assert job["url"].startswith("https://www.mycareersfuture.gov.sg/job/")
+
+
+def test_jobs_are_ranked_with_matched_and_missing_skills():
+    db.memory_jobs.clear()
+    result = make_result()
+    reply = client.post("/api/jobs", json={"profile_id": result["profile_id"]}).get_json()
+    scores = [job["match_score"] for job in reply["jobs"]]
+    assert scores == sorted(scores, reverse=True)
+    top = reply["jobs"][0]
+    assert top["matched_skills"] and "missing_skills" in top and top["url"]
+    assert reply["total_found"] == 4
+
+
+def test_job_database_cache_avoids_repeat_calls():
+    db.memory_jobs.clear()
+    job_api_calls.clear()
+    for _ in range(3):
+        result = make_result()
+        client.post("/api/jobs", json={"profile_id": result["profile_id"]})
+    assert len(job_api_calls) == 1, job_api_calls          # 3 players, same career -> one live call
+    assert len(db.memory_jobs) == 4
+
+
+def test_experience_flag():
+    job = {"title": "Data Analyst", "skills": ["SQL"], "description": "", "min_experience": 5}
+    assert jobs.match_job(job, "data_analyst", ["SQL"], 0)["experience_ok"] is False
+    assert jobs.match_job(job, "data_analyst", ["SQL"], 5)["experience_ok"] is True
+
+
+def test_job_site_down_gives_link_instead():
+    db.memory_jobs.clear()
+    requests.get = broken_job_api
+    try:
+        result = make_result()
+        reply = client.post("/api/jobs", json={"profile_id": result["profile_id"]}).get_json()
+        assert reply["jobs"] == [] and reply["message"]
+        assert reply["search_url"].startswith("https://www.mycareersfuture.gov.sg/search?search=")
+    finally:
+        requests.get = fake_job_api
+
+
+def test_saved_result_includes_jobs():
+    result = make_result()
+    client.post("/api/jobs", json={"profile_id": result["profile_id"]})
+    saved = client.get(f"/api/result/{result['profile_id']}").get_json()
+    assert saved["profile"] and saved["analysis"] and saved["jobs"]
+    assert client.get("/api/result/not-a-real-id").status_code == 404
+
+
+# =====================================================
+# Security
+# =====================================================
+
+def test_api_key_is_enforced():
+    import app as app_module
+    app_module.API_KEY = "secret"
+    try:
+        assert client.post("/api/next", json={"stage": "student", "answers": []}).status_code == 401
+        ok = client.post("/api/next", json={"stage": "student", "answers": []}, headers={"X-API-Key": "secret"})
+        assert ok.status_code == 200
+        assert client.get("/api/health").status_code == 200
+    finally:
+        app_module.API_KEY = None
+
+
+# =====================================================
+# QR code report links (Task 4)
+# =====================================================
+
+def test_report_link_opens_mobile_page_and_pdf():
+    result = make_result()
+    client.post("/api/jobs", json={"profile_id": result["profile_id"]})
+    link = result["report_url"]
+    assert link.endswith(f"/r/{result['profile_id']}")
+    path = "/r/" + result["profile_id"]
+    page = client.get(path)
+    assert page.status_code == 200 and page.mimetype == "text/html"
+    assert result["profile"]["chosen"]["name"] in page.get_data(as_text=True)
+    assert "report.pdf" in page.get_data(as_text=True)
+    pdf = client.get(path + "/report.pdf")
+    assert pdf.status_code == 200 and pdf.mimetype == "application/pdf"
+    assert pdf.data.startswith(b"%PDF") and len(pdf.data) > 3000
+    assert "attachment" in pdf.headers["Content-Disposition"]
+
+
+def test_report_links_are_unique():
+    first, second = make_result(), make_result()
+    assert first["report_url"] != second["report_url"]
+
+
+def test_report_link_expires():
+    result = make_result()
+    db.memory_profiles[result["profile_id"]]["created_at"] = "2020-01-01T00:00:00+00:00"
+    assert client.get("/r/" + result["profile_id"]).status_code == 410
+    assert client.get("/r/" + result["profile_id"] + "/report.pdf").status_code == 410
+    assert client.get("/r/not-a-real-id").status_code == 404
+
+
+def test_report_links_work_without_api_key():
+    """Phones scanning the QR code do not have the API key."""
+    import app as app_module
+    result = make_result()
+    app_module.API_KEY = "secret"
+    try:
+        assert client.get("/r/" + result["profile_id"]).status_code == 200
+        assert client.post("/api/next", json={"stage": "student", "answers": []}).status_code == 401
+    finally:
+        app_module.API_KEY = None

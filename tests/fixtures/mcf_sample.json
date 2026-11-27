@@ -1,0 +1,282 @@
+{
+ "results": [
+  {
+   "uuid": "a1",
+   "title": "Data Analyst",
+   "description": "<p>We are hiring a <strong>Data Analyst</strong>. You will use SQL, Python, Tableau.</p>",
+   "minimumYearsExperience": 1,
+   "skills": [
+    {
+     "skill": "SQL",
+     "uuid": "0",
+     "confidence": null,
+     "isKeySkill": true
+    },
+    {
+     "skill": "Python",
+     "uuid": "1",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "Tableau",
+     "uuid": "2",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "Data Quality Checks",
+     "uuid": "3",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "Stakeholder Engagement",
+     "uuid": "4",
+     "confidence": null,
+     "isKeySkill": false
+    }
+   ],
+   "positionLevels": [
+    {
+     "id": 9,
+     "position": "Executive"
+    }
+   ],
+   "employmentTypes": [
+    {
+     "id": 8,
+     "employmentType": "Full Time"
+    }
+   ],
+   "postedCompany": {
+    "name": "TEST COMPANY A PTE LTD"
+   },
+   "hiringCompany": null,
+   "address": {
+    "districts": [
+     {
+      "id": 1,
+      "region": "Central"
+     }
+    ]
+   },
+   "metadata": {
+    "jobDetailsUrl": "https://www.mycareersfuture.gov.sg/job/information-technology/a1",
+    "newPostingDate": "2026-11-20",
+    "expiryDate": "2026-12-20"
+   },
+   "salary": {
+    "minimum": 3600,
+    "maximum": 4500,
+    "type": {
+     "id": 4,
+     "salaryType": "Monthly"
+    }
+   }
+  },
+  {
+   "uuid": "a2",
+   "title": "Junior Data Analyst",
+   "description": "<p>We are hiring a <strong>Junior Data Analyst</strong>. You will use Excel, Power BI, SQL.</p>",
+   "minimumYearsExperience": 0,
+   "skills": [
+    {
+     "skill": "Excel",
+     "uuid": "0",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "Power BI",
+     "uuid": "1",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "SQL",
+     "uuid": "2",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "Communication Skills",
+     "uuid": "3",
+     "confidence": null,
+     "isKeySkill": false
+    }
+   ],
+   "positionLevels": [
+    {
+     "id": 9,
+     "position": "Executive"
+    }
+   ],
+   "employmentTypes": [
+    {
+     "id": 8,
+     "employmentType": "Full Time"
+    }
+   ],
+   "postedCompany": {
+    "name": "TEST COMPANY B PTE LTD"
+   },
+   "hiringCompany": null,
+   "address": {
+    "districts": [
+     {
+      "id": 1,
+      "region": "Central"
+     }
+    ]
+   },
+   "metadata": {
+    "jobDetailsUrl": "https://www.mycareersfuture.gov.sg/job/information-technology/a2",
+    "newPostingDate": "2026-11-20",
+    "expiryDate": "2026-12-20"
+   },
+   "salary": {
+    "minimum": 3000,
+    "maximum": 3800,
+    "type": {
+     "id": 4,
+     "salaryType": "Monthly"
+    }
+   }
+  },
+  {
+   "uuid": "a3",
+   "title": "Senior Data Analyst",
+   "description": "<p>We are hiring a <strong>Senior Data Analyst</strong>. You will use SQL, Python, Machine Learning.</p>",
+   "minimumYearsExperience": 5,
+   "skills": [
+    {
+     "skill": "SQL",
+     "uuid": "0",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "Python",
+     "uuid": "1",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "Machine Learning",
+     "uuid": "2",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "Leadership",
+     "uuid": "3",
+     "confidence": null,
+     "isKeySkill": false
+    }
+   ],
+   "positionLevels": [
+    {
+     "id": 9,
+     "position": "Executive"
+    }
+   ],
+   "employmentTypes": [
+    {
+     "id": 8,
+     "employmentType": "Full Time"
+    }
+   ],
+   "postedCompany": {
+    "name": "TEST COMPANY C PTE LTD"
+   },
+   "hiringCompany": null,
+   "address": {
+    "districts": [
+     {
+      "id": 1,
+      "region": "Central"
+     }
+    ]
+   },
+   "metadata": {
+    "jobDetailsUrl": "https://www.mycareersfuture.gov.sg/job/information-technology/a3",
+    "newPostingDate": "2026-11-20",
+    "expiryDate": "2026-12-20"
+   },
+   "salary": {
+    "minimum": 6000,
+    "maximum": 8000,
+    "type": {
+     "id": 4,
+     "salaryType": "Monthly"
+    }
+   }
+  },
+  {
+   "uuid": "a4",
+   "title": "Business Intelligence Executive",
+   "description": "<p>We are hiring a <strong>Business Intelligence Executive</strong>. You will use Power BI, DAX, Data Visualization.</p>",
+   "minimumYearsExperience": 2,
+   "skills": [
+    {
+     "skill": "Power BI",
+     "uuid": "0",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "DAX",
+     "uuid": "1",
+     "confidence": null,
+     "isKeySkill": false
+    },
+    {
+     "skill": "Data Visualization",
+     "uuid": "2",
+     "confidence": null,
+     "isKeySkill": false
+    }
+   ],
+   "positionLevels": [
+    {
+     "id": 9,
+     "position": "Executive"
+    }
+   ],
+   "employmentTypes": [
+    {
+     "id": 8,
+     "employmentType": "Full Time"
+    }
+   ],
+   "postedCompany": {
+    "name": "TEST COMPANY D PTE LTD"
+   },
+   "hiringCompany": null,
+   "address": {
+    "districts": [
+     {
+      "id": 1,
+      "region": "Central"
+     }
+    ]
+   },
+   "metadata": {
+    "jobDetailsUrl": "https://www.mycareersfuture.gov.sg/job/information-technology/a4",
+    "newPostingDate": "2026-11-20",
+    "expiryDate": "2026-12-20"
+   },
+   "salary": {
+    "minimum": 4000,
+    "maximum": 5200,
+    "type": {
+     "id": 4,
+     "salaryType": "Monthly"
+    }
+   }
+  }
+ ],
+ "total": 4,
+ "_note": "Sample data in the MyCareersFuture API format, used only by the automated tests. Companies are fictional."
+}
