@@ -31,5 +31,6 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm test
+      - run: npm run build && pip install pytest && python -m pytest tests/server -q
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e

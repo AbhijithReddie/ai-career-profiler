@@ -2,7 +2,8 @@
 Serve the built React app (web/dist) with security headers. Used on Render:
     build:  pip install nodejs-wheel && npm ci && npm run build
     start:  python scripts/serve.py
-Any path that is not a file gets index.html, so deep links still open the app.
+Page routes that are not files get index.html, so deep links still open the app.
+Missing files (a path with a file extension) and old Streamlit paths (/_stcore/...) get a real 404.
 """
 import os
 from functools import partial
@@ -33,7 +34,11 @@ class Handler(SimpleHTTPRequestHandler):
 
     def send_head(self):
         path = Path(self.translate_path(self.path))
+        route = self.path.split("?", 1)[0]
         if not path.exists():
+            if route.startswith("/_stcore") or Path(route).suffix:
+                self.send_error(404, "Not found")
+                return None
             self.path = "/index.html"
         return super().send_head()
 
