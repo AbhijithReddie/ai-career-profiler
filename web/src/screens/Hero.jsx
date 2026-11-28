@@ -1,9 +1,12 @@
 import { useLanguage } from "../language.jsx";
+import { CareerScene } from "../components/Journey.jsx";
+import { HERO_ART_SIZES } from "../stories/artAssets.js";
 
 export default function Hero({ onPlay }) {
   const { t } = useLanguage();
   return (
     <section className="booth-hero" aria-labelledby="booth-title">
+      <div className="booth-hero-copy">
       <div className="booth-art" aria-hidden="true">
         <span className="booth-orbit booth-orbit-wide" />
         <span className="booth-orbit booth-orbit-tall" />
@@ -17,6 +20,8 @@ export default function Hero({ onPlay }) {
       <button type="button" className="booth-button" onClick={onPlay}>
         <span aria-hidden="true">▶</span> {t("Play")}
       </button>
+      </div>
+      <CareerScene scene="crossroads" priority sizes={HERO_ART_SIZES} />
     </section>
   );
 }

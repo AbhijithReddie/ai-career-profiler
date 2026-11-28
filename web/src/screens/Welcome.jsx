@@ -3,6 +3,7 @@ import { useState } from "react";
 import { BACKEND_URL } from "../api.js";
 import { Alert, TextInput } from "../components/ui.jsx";
 import { STAGES } from "../game.js";
+import { CareerScene } from "../components/Journey.jsx";
 import IllustrationGallery from "../stories/IllustrationGallery.jsx";
 
 const STAGE_DETAILS = {
@@ -11,6 +12,12 @@ const STAGE_DETAILS = {
   working: "See where your experience fits.",
   switcher: "Find paths that build on your skills.",
 };
+
+const STORY = [
+  { scene: "work", title: "Make a choice", detail: "Imagine your first week on a new team. What would you take on first?" },
+  { scene: "analysis", title: "See what fits", detail: "Use these ideas to compare real work and check what each pathway requires." },
+  { scene: "plan", title: "Try a next step", detail: "See why a career surfaced, which skills you could build and what you can try first." },
+];
 
 export default function Welcome({ health, busy, onStart }) {
   const { t } = useLanguage();
@@ -45,6 +52,17 @@ export default function Welcome({ health, busy, onStart }) {
           })}
         </div>
         {busy && <p className="boarding-status" role="status">{t("Getting your journey ready…")}</p>}
+      </section>
+      <section className="career-story" aria-labelledby="career-story-title">
+        <h2 id="career-story-title">{t("How your answers become a career plan")}</h2>
+        <ol>
+          {STORY.map(({ scene, title, detail }) => (
+            <li key={scene}>
+              <CareerScene scene={scene} lazy sizes="(max-width: 650px) 36vw, 290px" />
+              <div><h3>{t(title)}</h3><p>{t(detail)}</p></div>
+            </li>
+          ))}
+        </ol>
       </section>
       <IllustrationGallery />
     </>

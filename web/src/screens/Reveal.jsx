@@ -1,5 +1,6 @@
 import { useLanguage } from "../language.jsx";
 import { Button, CareerPicture, StepsBar } from "../components/ui.jsx";
+import { CareerScene } from "../components/Journey.jsx";
 
 export default function Reveal({ game, onConfirm }) {
   const { t } = useLanguage();
@@ -13,6 +14,7 @@ export default function Reveal({ game, onConfirm }) {
         <p>{t(limited
           ? "These ideas come mainly from your interests. Try a small activity before choosing a direction."
           : "Use these ideas to compare real work and check what each pathway requires.")}</p>
+        <CareerScene scene="plan" lazy />
         <div className="booth-suggestion-grid">
           {matches.map((career) => (
             <article className="booth-suggestion" key={career.id}>

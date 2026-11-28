@@ -1,11 +1,12 @@
 import { LanguagePicker, useLanguage } from "../language.jsx";
+import { artSources } from "../stories/artAssets.js";
 const SCENE_ART = {
-  crossroads: "/art/journey/career-crossroads.webp",
-  switch: "/art/journey/career-switch.webp",
-  hawker: "/art/journey/scenario-hawker.webp",
-  work: "/art/journey/scenario-work.webp",
-  analysis: "/art/journey/ai-match.webp",
-  plan: "/art/journey/career-next-step.webp",
+  crossroads: "career-crossroads",
+  switch: "career-switch",
+  hawker: "scenario-hawker",
+  work: "scenario-work",
+  analysis: "ai-match",
+  plan: "career-next-step",
 };
 
 const STAMPS = [
@@ -14,10 +15,11 @@ const STAMPS = [
   { label: "Route complete", symbol: "⚑", earned: (_count, complete) => complete },
 ];
 
-export function CareerScene({ scene, priority = false, lazy = false }) {
+export function CareerScene({ scene, priority = false, lazy = false, sizes }) {
+  const { src, ...responsive } = artSources("journey", SCENE_ART[scene], sizes ?? "(max-width: 900px) 95vw, 900px");
   return (
     <div className={`city-scene scene-${scene}`}>
-      <img src={SCENE_ART[scene]} alt="" decoding="async" loading={lazy ? "lazy" : undefined}
+      <img src={src} {...responsive} alt="" decoding={priority ? "auto" : "async"} loading={lazy ? "lazy" : undefined}
            fetchPriority={priority ? "high" : undefined} />
     </div>
   );

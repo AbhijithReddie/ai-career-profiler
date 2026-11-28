@@ -22,7 +22,7 @@ export default function Quiz({ game, busy, onChoose, onUndo }) {
       <section className="mission" key={question.id} aria-labelledby="scenario-question" aria-busy={busy}>
         <div className="qcard">
           <div className="scenario-art">
-            <ScenarioIllustration key={question.id} question={question} />
+            <ScenarioIllustration key={question.id} question={question} priority />
           </div>
           <div className="scenario-copy">
             <h1 id="scenario-question" className="text" ref={heading} tabIndex={-1}>{t(question.text)}</h1>
