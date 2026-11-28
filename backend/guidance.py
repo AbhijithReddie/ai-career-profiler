@@ -1,6 +1,7 @@
 """Short booth exploration. The path ranking is repeatable and uses no generated scores."""
 
 import quiz
+import study
 from roadmaps import roadmap_for
 
 FLOW = "booth-v5"
@@ -126,7 +127,7 @@ ITEMS = current_items()
 
 
 def items_for(flow):
-    if flow in (FLOW, REVEAL_FLOW):
+    if flow in (study.FLOW, FLOW, REVEAL_FLOW):
         return ITEMS
     if flow == LEGACY_FLOW:
         return LEGACY_ITEMS
@@ -185,6 +186,7 @@ ROLE_TESTS = {
 
 
 def suggestions(answers, about, stage, skills, items):
+    education = about.get("study")
     totals = dict.fromkeys(quiz.TRAITS, 0)
     signals = []
     for answer, (question_id, _, _, weight, options) in zip(answers, items):
@@ -197,15 +199,16 @@ def suggestions(answers, about, stage, skills, items):
     training = preference(answers)
     ranks = []
     for id_, career in quiz.CAREERS.items():
-        kind, fields = quiz.CAREER_PATHS[id_]
         alignment = quiz.cosine(totals, career["traits"])
-        have, _ = quiz.skill_gap(id_, skills)
-        related_studies = about["field"] in fields
-        score = alignment + min(len(have), 3) * .025
-        if stage not in ("student", EDUCATION_ONLY) and related_studies:
-            score += .035
-        if training in (0, 1) and kind in {"degree", "bridge"}:
-            score -= (.17 if kind == "degree" else .08) if training == 0 else (.12 if kind == "degree" else .035)
+        score = alignment
+        if education is None:
+            kind, fields = quiz.CAREER_PATHS[id_]
+            have, _ = quiz.skill_gap(id_, skills)
+            score += min(len(have), 3) * .025
+            if stage not in ("student", EDUCATION_ONLY) and about["field"] in fields:
+                score += .035
+            if training in (0, 1) and kind in {"degree", "bridge"}:
+                score -= (.17 if kind == "degree" else .08) if training == 0 else (.12 if kind == "degree" else .035)
         ranks.append((score, id_))
     ranks.sort(key=lambda pair: (-pair[0], pair[1]))
 
@@ -224,8 +227,11 @@ def suggestions(answers, about, stage, skills, items):
         category = career["category"]
         entry = {"id": id_, "name": career["name"], "emoji": career["emoji"],
                  "category": quiz.CATEGORIES[category], "category_id": category}
+        if education is not None:
+            entry["pathway"] = study.pathway_for(id_, education)
+        level = study.profile_education(education)["level"] if education is not None else quiz.EDUCATION[about["education"]]
         route = roadmap_for({"chosen": entry, "stage": stage, "stage_label": "Student" if stage == "student" else "",
-                             "education": {"level": quiz.EDUCATION[about["education"]]}})
+                             "education": {"level": level}})
         relevant = max(signals, key=lambda signal: quiz.cosine(signal[2], career["traits"]) * signal[3], default=None)
         entry["evidence_option"] = relevant[1] if relevant and quiz.cosine(relevant[2], career["traits"]) >= .45 else ""
         entry["evidence_type"] = "experience" if entry["evidence_option"] and relevant[0] in past_experience else "preference"

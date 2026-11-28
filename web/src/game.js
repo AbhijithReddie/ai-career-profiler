@@ -1,9 +1,10 @@
 // The game's state in one place, so it can be saved and restored after a refresh.
 
-export const EMPTY_FORM = { education: null, field: null, stage: null };
+export const EMPTY_FORM = { level: null, track: null, year: null, field: null, subjects: [], completed: null,
+                            status: null, programme: "" };
 
 export const START = {
-  flow: "booth-v5",
+  flow: "booth-v6",
   page: "welcome",        // welcome | boarding | about | quiz | matching | reveal | result
   name: "",
   stage: null,

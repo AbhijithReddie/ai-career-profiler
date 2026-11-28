@@ -1,42 +1,68 @@
 import { useLanguage } from "../language.jsx";
-import { Button, Pills, StepsBar } from "../components/ui.jsx";
+import { Pills, StepsBar, TextInput } from "../components/ui.jsx";
 import { CareerScene } from "../components/Journey.jsx";
+import { EMPTY_FORM } from "../game.js";
 
 export default function About({ game, busy, onChange, onSubmit }) {
   const { t } = useLanguage();
-  const options = game.aboutOptions;
-  const form = game.form;
-  const asksStage = options.stage_education.includes(form.education);
+  const options = game.aboutOptions.study;
+  const { form } = game;
+  const { level, track } = form;
+  const tracks = options.tracks[level];
+  const years = options.years[level === "preu" ? track : level];
+  const subjectLevel = level === "preu" && options.subjectLevels[track];
   const update = (changes) => onChange({ ...form, ...changes });
+
+  function group(label, key, choices, onChange = (value) => update({ [key]: value })) {
+    return (
+      <div className="study-field">
+        <h2>{t(label)}</h2>
+        <Pills label={t(label)} options={choices} value={form[key]} onChange={onChange} />
+      </div>
+    );
+  }
+
+  function chooseSubjects(values) {
+    const newest = values.find((value) => !form.subjects.includes(value));
+    const special = (value) => value === "none" || value === "unsure";
+    update({ subjects: special(newest) ? [newest] : values.filter((value) => !special(value)) });
+  }
+
   return (
     <>
       <StepsBar active={0} />
-      <section className="chapter">
-        <CareerScene scene={form.stage === "working" ? "switch" : "crossroads"} />
+      <section className="chapter study-header">
+        <CareerScene scene={form.status === "working" ? "switch" : "crossroads"} />
         <div className="chapter-copy">
-          <div className="eyebrow">{t("Your starting point")}</div>
-          <h1>{t("First, a little about you")}</h1>
+          <h1>{t("Where are you in your studies?")}</h1>
         </div>
       </section>
-
-      <p><b>{t("🎓 Your highest education *")}</b></p>
-      <Pills label={t("Your highest education")} options={options.education} value={form.education}
-             onChange={(value) => update({ education: value, stage: null })} />
-      <p><b>{t("📚 Field of study *")}</b></p>
-      <Pills label={t("Field of study")} options={options.field} value={form.field}
-             onChange={(value) => update({ field: value })} />
-
-      {asksStage && (
-        <>
-          <p><b>{t("Your current status")} *</b></p>
-          <Pills label={t("Your current status")} options={options.stages} value={form.stage}
-                 onChange={(value) => update({ stage: value })} />
-        </>
-      )}
-
-      <div className="big-btn" style={{ marginTop: ".5rem" }}>
-        <Button kind="primary" onClick={onSubmit} disabled={busy}>{t("Start the questions →")}</Button>
-      </div>
+      <form className="study-form" onSubmit={(event) => { event.preventDefault(); onSubmit(); }}>
+        <Pills label={t("Current study stage")} options={options.levels} value={level}
+               onChange={(value) => onChange({ ...EMPTY_FORM, level: value })} />
+        {tracks && group(level === "preu" ? "Qualification route" : "Programme type", "track", tracks,
+                         (value) => update({ track: value, year: null, subjects: [] }))}
+        {years && group("Current year", "year", years)}
+        {level === "finished" && group("Highest completed qualification", "completed", options.completed)}
+        {level === "finished" && form.completed && group("Your current status", "status", options.statuses)}
+        {subjectLevel && (
+          <div className="study-field">
+            <h2>{t("Subjects at {level}", { level: t(subjectLevel) })}</h2>
+            <p>{t("Select all that apply at this level.")}</p>
+            <Pills multi label={t("Subjects at {level}", { level: t(subjectLevel) })} options={options.subjects}
+                   value={form.subjects} onChange={chooseSubjects} />
+          </div>
+        )}
+        {level && (!tracks || track) && !subjectLevel && group("Field of study", "field", options.fields)}
+        {level && ["poly", "ite", "ug", "pg"].includes(level) && (!tracks || track) && (
+          <TextInput label={t("Course or major (optional)")} value={form.programme}
+                     onChange={(value) => update({ programme: value })} maxLength={100}
+                     placeholder={t("e.g. Mechanical Engineering")} />
+        )}
+        <div className="big-btn">
+          <button type="submit" className="btn primary" disabled={busy}>{t("Start the questions →")}</button>
+        </div>
+      </form>
     </>
   );
 }

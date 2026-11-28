@@ -39,6 +39,7 @@ import jobs
 import pamphlet
 import quiz
 import report
+import study
 from roadmaps import roadmap_for, starting_title
 
 app = Flask(__name__)
@@ -115,7 +116,9 @@ def unlock():
 def about_step():
     stage = request.args.get("stage")
     flow = request.args.get("flow")
-    if flow == guidance.FLOW:
+    if flow == study.FLOW:
+        options = {"study": study.options()}
+    elif flow == guidance.FLOW:
         options = {"education": quiz.EDUCATION, "field": quiz.FIELDS, "stages": guidance.STAGE_CHOICES,
                    "stage_education": guidance.STAGE_EDUCATION, "education_only_stage": guidance.EDUCATION_ONLY}
     else:
@@ -136,7 +139,7 @@ def next_question():
     about = data.get("about")
     items = guidance.items_for(data.get("flow"))
     if items:
-        error = booth_error(stage, about, answers, items, simple_intake=data.get("flow") == guidance.FLOW)
+        _, error = booth_input(stage, about, answers, items, data.get("flow"))
         if error:
             return jsonify({"error": error}), 400
         if len(answers) == len(items):
@@ -166,12 +169,10 @@ def match_careers():
     flow = data.get("flow")
     items = guidance.items_for(flow)
     if items:
-        simple_intake = flow == guidance.FLOW
-        error = booth_error(stage, about, answers, items, simple_intake=simple_intake, complete=True)
+        simple_intake = flow in (guidance.FLOW, study.FLOW)
+        about, error = booth_input(stage, about, answers, items, flow, complete=True)
         if error:
             return jsonify({"error": error}), 400
-        if simple_intake:
-            about = {"education": about["education"], "field": about["field"]}
         player = player_summary(stage, about, answers, booth_items=items, simple_intake=simple_intake)
         matches = guidance.suggestions(answers, about, stage, player["skills"], items)
         context = [flow, stage, about]
@@ -188,6 +189,26 @@ def match_careers():
     return jsonify({"matches": matches, "ai_used": ai_used, "traits": quiz.top_traits(answers),
                     "dream": quiz.dream_career(answers, about, matches),
                     "signature": access.sign_matches(matches, answers)})
+
+
+def booth_input(stage, about, answers, items, flow, complete=False):
+    if flow == study.FLOW:
+        try:
+            about = {"study": study.normalize(about, stage)}
+        except ValueError as error:
+            return None, str(error)
+        if not guidance.valid_answers(answers, items):
+            return None, "Invalid answers."
+        if complete and len(answers) != len(items):
+            return None, "Please finish the quiz first."
+        return about, None
+    simple_intake = flow == guidance.FLOW
+    error = booth_error(stage, about, answers, items, simple_intake=simple_intake, complete=complete)
+    if error:
+        return None, error
+    if simple_intake:
+        about = {"education": about["education"], "field": about["field"]}
+    return about, None
 
 
 def booth_error(stage, about, answers, items, *, simple_intake=False, complete=False):
@@ -236,7 +257,8 @@ def player_summary(stage, about, answers, booth_items=None, simple_intake=False)
 
     return {
         "stage_label": stage_label,
-        "education": {"level": quiz.EDUCATION[about["education"]], "field": quiz.FIELDS[about["field"]]},
+        "education": (study.profile_education(about["study"]) if "study" in about else
+                      {"level": quiz.EDUCATION[about["education"]], "field": quiz.FIELDS[about["field"]]}),
         "skills": skills,
         "experience": experience,
         "interests": {} if booth_items else quiz.trait_scores(answers),
@@ -323,13 +345,11 @@ def create_result():
 
 
 def create_booth_result(data, stage, answers, items):
-    about = data.get("about")
-    simple_intake = data["flow"] == guidance.FLOW
-    error = booth_error(stage, about, answers, items, simple_intake=simple_intake, complete=True)
+    flow = data["flow"]
+    simple_intake = flow in (guidance.FLOW, study.FLOW)
+    about, error = booth_input(stage, data.get("about"), answers, items, flow, complete=True)
     if error:
         return jsonify({"error": error}), 400
-    if simple_intake:
-        about = {"education": about["education"], "field": about["field"]}
     player = player_summary(stage, about, answers, booth_items=items, simple_intake=simple_intake)
     matches = guidance.suggestions(answers, about, stage, player["skills"], items)
     if not access.matches_signed(matches, answers, data.get("signature"), [data["flow"], stage, about]):
@@ -344,7 +364,7 @@ def create_booth_result(data, stage, answers, items):
                 "careers": [], "strengths": [], "ai_used": False}
     if simple_intake:
         profile["career_skills"] = quiz.CAREERS[chosen["id"]]["skills"]
-    if data["flow"] in (guidance.FLOW, guidance.REVEAL_FLOW):
+    if flow in (study.FLOW, guidance.FLOW, guidance.REVEAL_FLOW):
         message = ai_engine.booth_reveal_message(profile)
         if message:
             analysis.update(reveal_message=message, ai_used=True)

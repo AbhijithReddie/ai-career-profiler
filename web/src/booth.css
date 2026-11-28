@@ -53,6 +53,8 @@
   box-shadow: 0 18px 54px #34237712;
 }
 .booth-result-heading { display: flex; align-items: center; gap: 16px; }
+.career-picture { display: block; max-width: 100%; height: auto; object-fit: contain; }
+.booth-result-heading .career-picture { flex-shrink: 0; border-radius: 15px; }
 .booth-result-heading h1 { margin: 3px 0; line-height: 1.06; font-size: clamp(1.8rem, 4vw, 3.2rem); }
 .booth-final { max-width: 760px; text-align: center; }
 .booth-finale-banner {
@@ -68,9 +70,9 @@
   font-size: clamp(2.5rem, 7vw, 5.25rem); line-height: .98; letter-spacing: -.06em;
   text-wrap: balance; overflow-wrap: anywhere;
 }
-.booth-finale-art { display: grid; place-items: center; position: relative; width: min(100%, 230px); margin: 0 auto 14px; }
+.booth-finale-art { display: grid; place-items: center; position: relative; width: min(100%, 310px); margin: 0 auto 14px; }
 .booth-finale-art img {
-  width: clamp(94px, 23vw, 150px); height: auto;
+  max-width: min(83%, 256px); border-radius: 16px;
   box-shadow: 0 10px 27px #5944a730;
 }
 .booth-finale-art span { position: absolute; color: #6543ba; font-size: 1.5rem; }
@@ -104,6 +106,13 @@
 .booth-primary-skills li::marker { color: #6543ba; }
 .booth-suggestions > .city-scene { width: min(100%, 600px); margin: 12px auto; border-radius: 16px; }
 .booth-match-evidence { margin: 12px 0; }
+.study-form { display: grid; gap: 14px; margin-block: 8px 0; }
+.study-field { padding: 12px 14px; border: 1px solid var(--border); border-radius: 13px; }
+.study-field h2, .booth-pathway h2 { margin: 0 0 6px; font-size: 1.06rem; }
+.study-field p, .booth-pathway p { margin: 0 0 8px; }
+.chapter.study-header .city-scene { width: min(100%, 420px); max-height: 132px; }
+.booth-pathway { text-align: start; margin: 12px 0; padding: 12px 14px; border-radius: 13px; background: #e7f7fa; }
+.booth-pathway p { margin-bottom: 0; }
 .booth-match-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .options-with-none > button:last-child { grid-column: 1 / -1; background: #f7f4fc; }
 .options-with-none > button:last-child:hover:not(:disabled) { background: #ece4f8; }
@@ -114,5 +123,5 @@
 }
 @media (max-width: 480px) {
   .booth-result-heading { gap: 12px; }
-  .booth-result-heading img { width: 62px; height: 62px; }
+  .booth-result-heading .career-picture { max-width: 72px; }
 }

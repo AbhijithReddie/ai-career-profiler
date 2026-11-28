@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLanguage } from "../language.jsx";
-import { Button, CareerPicture, StepsBar } from "../components/ui.jsx";
+import { Button, CareerPicture, preloadCareerPicture, StepsBar } from "../components/ui.jsx";
 import { CareerScene } from "../components/Journey.jsx";
 
 export default function Reveal({ game, onConfirm, onNext }) {
@@ -14,6 +14,11 @@ export default function Reveal({ game, onConfirm, onNext }) {
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [index]);
+
+  const nextCareerId = next ? matches[next]?.id : null;
+  useEffect(() => {
+    if (nextCareerId) preloadCareerPicture(nextCareerId);
+  }, [nextCareerId]);
 
   return (
     <>
@@ -31,6 +36,12 @@ export default function Reveal({ game, onConfirm, onNext }) {
         <CareerScene scene="plan" lazy />
         {(career.evidence_option || career.reason) && (
           <p className="booth-match-evidence">{t(career.evidence_option || career.reason)}</p>
+        )}
+        {career.pathway && (
+          <div className="booth-pathway">
+            <h2>{t(career.pathway.title)}</h2>
+            <p>{t(career.pathway.detail)}</p>
+          </div>
         )}
         <div className="booth-match-actions">
           <Button kind="primary" onClick={() => onConfirm(career.id)}>{t("Yes, that's me!")}</Button>

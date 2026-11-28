@@ -128,17 +128,13 @@ export default function App() {
 
   function submitAbout() {
     if (busy) return;
-    const { form, aboutOptions } = game;
-    const about = {
-      education: form.education,
-      field: form.field,
-    };
-    const stage = aboutOptions.stage_education.includes(form.education) ? form.stage : aboutOptions.education_only_stage;
-    if (!about.education || !about.field || !stage) {
-      setError("Please answer the questions marked with *.");
+    const { form } = game;
+    const stage = form.level === "finished" ? form.status : "student";
+    if (!form.level || !stage) {
+      setError(form.level ? "Please choose your current status." : "Please choose your current study stage.");
       return;
     }
-    loadNext([], about, stage);
+    loadNext([], { study: form }, stage);
   }
 
   function choose(questionId, optionIndex) {

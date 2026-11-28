@@ -39,6 +39,12 @@ def roadmap_for(profile):
     education = profile.get("education", {}).get("level", "").lower()
     school_stage = profile.get("stage_label") == "Student" or profile.get("stage") == "education_only"
     school = route.get("school") if school_stage and "secondary" in education else None
+    pathway = chosen.get("pathway")
+    if pathway:
+        if pathway["sources"] or school is None:
+            school = (pathway["title"], pathway["detail"])
+        sources = list(dict.fromkeys(tuple(source) for source in [*pathway["sources"], *route["sources"]]))
+        return {**route, "starting_point": school, "sources": sources}
     return {**route, "starting_point": school}
 
 

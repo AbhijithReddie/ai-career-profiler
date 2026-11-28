@@ -88,7 +88,8 @@ export function useCareerTranslations(game, enabled) {
       else if (Array.isArray(value)) value.forEach(collect);
     }
     for (const item of [...(match?.matches ?? []), match?.dream, result?.profile?.chosen]) {
-      if (item) collect([item.name, item.evidence_option, item.check_title, item.check_detail, item.try_next]);
+      if (item) collect([item.name, item.evidence_option, item.check_title, item.check_detail, item.try_next,
+                         item.pathway?.title, item.pathway?.detail]);
     }
     collect(result?.next_milestone);
     collect(result?.analysis?.reveal_message);

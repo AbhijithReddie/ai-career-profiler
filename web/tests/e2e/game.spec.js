@@ -15,9 +15,9 @@ async function mockApi(page) {
     const body = route.request().postDataJSON?.() ?? null;
     const json = (data) => route.fulfill({ json: data, headers: { "Access-Control-Allow-Origin": "*" } });
     if (path === "/api/health") return json({ status: "ok", ai: "groq", locked: false });
-    if (path === "/api/about") return json({ education: { degree: "Bachelor's degree" }, field: { it_eng: "IT / Engineering" },
-                                             stage_education: ["degree", "postgrad"], education_only_stage: "education_only",
-                                             stages: { student: "Student", fresher: "Fresher", working: "Working professional" } });
+    if (path === "/api/about") return json({ study: { levels: { finished: "Finished studying" }, tracks: {}, years: {},
+      subjectLevels: {}, subjects: {}, fields: { it_eng: "Computing / IT" },
+      completed: { degree: "Bachelor's degree" }, statuses: { fresher: "Fresher" } } });
     if (path === "/api/next") {
       const n = body.answers.length;
       if (n >= 6) return json({ done: true, traits: [] });
@@ -48,8 +48,9 @@ async function toQuiz(page) {
   await expect(page.getByRole("button")).toHaveCount(1);
   await page.getByRole("button", { name: "Play" }).click();
   await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Finished studying" }).click();
   await page.getByRole("button", { name: "Bachelor's degree" }).click();
-  await page.getByRole("button", { name: "IT / Engineering" }).click();
+  await page.getByRole("button", { name: "Computing / IT" }).click();
   await page.getByRole("button", { name: "Fresher" }).click();
   await page.getByRole("button", { name: /Start the questions/ }).click();
   await expect(page.getByText("Question 1 · the AI may guess early 👀")).toBeVisible();
