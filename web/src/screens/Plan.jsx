@@ -64,6 +64,7 @@ export default function Plan({ result, onPlayAgain }) {
       <p className="booth-finale-message">{message}</p>
       {chosen.pathway && (
         <div className="booth-pathway">
+          {chosen.pathway.requirement && <div className="eyebrow">{t("Singapore entry pathway")}</div>}
           <h2>{t(chosen.pathway.title)}</h2>
           <p>{t(chosen.pathway.detail)}</p>
         </div>

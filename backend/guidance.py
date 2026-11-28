@@ -127,7 +127,7 @@ ITEMS = current_items()
 
 
 def items_for(flow):
-    if flow in (study.FLOW, FLOW, REVEAL_FLOW):
+    if flow in (*study.FLOWS, FLOW, REVEAL_FLOW):
         return ITEMS
     if flow == LEGACY_FLOW:
         return LEGACY_ITEMS
@@ -185,7 +185,7 @@ ROLE_TESTS = {
 }
 
 
-def suggestions(answers, about, stage, skills, items):
+def suggestions(answers, about, stage, skills, items, *, extended_pathways=False):
     education = about.get("study")
     totals = dict.fromkeys(quiz.TRAITS, 0)
     signals = []
@@ -227,7 +227,9 @@ def suggestions(answers, about, stage, skills, items):
         category = career["category"]
         entry = {"id": id_, "name": career["name"], "emoji": career["emoji"],
                  "category": quiz.CATEGORIES[category], "category_id": category}
-        if education is not None:
+        if education is not None and extended_pathways:
+            entry["pathway"] = study.extended_pathway_for(id_, career["name"], category, education)
+        elif education is not None:
             entry["pathway"] = study.pathway_for(id_, education)
         level = study.profile_education(education)["level"] if education is not None else quiz.EDUCATION[about["education"]]
         route = roadmap_for({"chosen": entry, "stage": stage, "stage_label": "Student" if stage == "student" else "",

@@ -4,7 +4,7 @@ export const EMPTY_FORM = { level: null, track: null, year: null, field: null, s
                             status: null, programme: "" };
 
 export const START = {
-  flow: "booth-v6",
+  flow: "booth-v7",
   page: "welcome",        // welcome | boarding | about | quiz | matching | reveal | result
   name: "",
   stage: null,
