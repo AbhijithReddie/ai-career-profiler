@@ -397,3 +397,54 @@ def test_report_links_work_without_api_key():
         assert client.post("/api/next", json={"stage": "student", "answers": []}).status_code == 401
     finally:
         app_module.API_KEY = None
+
+
+# =====================================================
+# Browser (React) frontend access rules
+# =====================================================
+
+SITE = "https://career-site.example"
+
+
+def test_listed_website_can_call_without_api_key():
+    import app as app_module
+    app_module.API_KEY, app_module.ALLOWED_ORIGINS = "secret", [SITE]
+    try:
+        body = {"stage": "student", "answers": []}
+        ok = client.post("/api/next", json=body, headers={"Origin": SITE})
+        assert ok.status_code == 200
+        assert ok.headers["Access-Control-Allow-Origin"] == SITE
+        other = client.post("/api/next", json=body, headers={"Origin": "https://evil.example"})
+        assert other.status_code == 401 and "Access-Control-Allow-Origin" not in other.headers
+        preflight = client.options("/api/next", headers={"Origin": SITE})
+        assert preflight.status_code == 204 and "X-Access-Token" in preflight.headers["Access-Control-Allow-Headers"]
+    finally:
+        app_module.API_KEY, app_module.ALLOWED_ORIGINS = None, []
+
+
+def test_site_password_is_checked_on_the_server():
+    import app as app_module
+    app_module.APP_PASSWORD = "letmein"
+    app_module.ACCESS_TOKEN = "token-123"
+    try:
+        body = {"stage": "student", "answers": []}
+        assert client.post("/api/next", json=body).status_code == 401
+        assert client.post("/api/unlock", json={"password": "wrong"}).status_code == 401
+        token = client.post("/api/unlock", json={"password": "letmein"}).get_json()["token"]
+        assert client.post("/api/next", json=body, headers={"X-Access-Token": token}).status_code == 200
+    finally:
+        app_module.APP_PASSWORD = ""
+
+
+def test_ai_endpoints_are_rate_limited():
+    import app as app_module
+    old = app_module.RATE_LIMIT
+    app_module.RATE_LIMIT = 2
+    app_module.recent_calls.clear()
+    try:
+        codes = [client.post("/api/jobs", json={"profile_id": "x"},
+                             headers={"X-Forwarded-For": "9.9.9.9"}).status_code for _ in range(6)]
+        assert codes[0] == 404 and codes[-1] == 429
+    finally:
+        app_module.RATE_LIMIT = old
+        app_module.recent_calls.clear()

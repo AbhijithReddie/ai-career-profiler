@@ -17,13 +17,18 @@ GET  /api/result/<profile_id>  -> a saved result (profile + analysis + jobs)
 GET  /r/<profile_id>            -> mobile page opened by the QR code (starts the download)
 GET  /r/<profile_id>/report.pdf -> the player's PDF career report
 
-If the API_KEY environment variable is set, every /api/ request (except health)
-must send the same value in the "X-API-Key" header. The /r/ report links are
+If API_KEY is set, every /api/ request (except health and unlock) must either send it in
+the "X-API-Key" header (server-side clients) or come from a website listed in ALLOWED_ORIGINS
+(the React frontend, which cannot keep a secret). AI endpoints are rate limited per IP, and
+if APP_PASSWORD is set the browser must first POST /api/unlock to get an access token. The /r/ report links are
 public so phones can open them; each id is a random UUID and links expire after
 REPORT_DAYS days.
 """
 
+import hashlib
+import hmac
 import os
+import time
 from datetime import datetime, timedelta, timezone
 from html import escape
 
@@ -49,11 +54,68 @@ STAGES = {
 }
 
 
+# ---------- Access rules for the browser (React) frontend ----------
+# A React app runs in the visitor's browser, so it cannot keep a secret API key.
+# Instead: only our own website may call the API (CORS), the AI endpoints are rate limited,
+# and the optional site password is checked here on the server.
+
+ALLOWED_ORIGINS = [origin.strip().rstrip("/") for origin in os.environ.get("ALLOWED_ORIGINS", "").split(",")
+                   if origin.strip()]
+APP_PASSWORD = os.environ.get("APP_PASSWORD", "")
+ACCESS_TOKEN = hmac.new((APP_PASSWORD or "open").encode(), b"career-profiler-access", hashlib.sha256).hexdigest()
+
+RATE_LIMIT = int(os.environ.get("RATE_LIMIT", 20))       # AI requests per IP per 10 minutes (0 = off)
+RATE_LIMITED = {"/api/match": 1, "/api/result": 1, "/api/jobs": 2}     # x RATE_LIMIT
+RATE_WINDOW = 600
+recent_calls = {}
+
+
+def origin_allowed(origin):
+    """Which websites get CORS headers. With no list set (local development) any site may call."""
+    return bool(origin) and (not ALLOWED_ORIGINS or origin.rstrip("/") in ALLOWED_ORIGINS)
+
+
+def too_many_requests():
+    if not RATE_LIMIT or request.path not in RATE_LIMITED:
+        return False
+    limit = RATE_LIMIT * RATE_LIMITED[request.path]
+    ip = (request.headers.get("X-Forwarded-For") or request.remote_addr or "?").split(",")[0].strip()
+    now = time.time()
+    key = (ip, request.path)
+    calls = [moment for moment in recent_calls.get(key, []) if now - moment < RATE_WINDOW]
+    calls.append(now)
+    recent_calls[key] = calls
+    return len(calls) > limit
+
+
 @app.before_request
-def check_api_key():
-    public = request.path in ["/", "/api/health"] or request.path.startswith("/r/")
-    if API_KEY and not public and request.headers.get("X-API-Key") != API_KEY:
+def check_access():
+    if request.method == "OPTIONS":
+        return Response(status=204)          # CORS preflight; headers are added below
+    public = request.path in ["/", "/api/health", "/api/unlock"] or request.path.startswith("/r/")
+    if public:
+        return None
+    has_key = API_KEY and request.headers.get("X-API-Key") == API_KEY       # server-side clients (Streamlit, tests)
+    from_site = (request.headers.get("Origin") or "").rstrip("/") in ALLOWED_ORIGINS   # our React website
+    if API_KEY and not has_key and not from_site:
         return jsonify({"error": "Invalid or missing API key"}), 401
+    if APP_PASSWORD and not has_key and request.headers.get("X-Access-Token") != ACCESS_TOKEN:
+        return jsonify({"error": "Please enter the access password.", "locked": True}), 401
+    if not has_key and too_many_requests():
+        return jsonify({"error": "Too many requests. Please wait a few minutes and try again."}), 429
+    return None
+
+
+@app.after_request
+def add_cors_headers(response):
+    origin = request.headers.get("Origin")
+    if origin_allowed(origin):
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Access-Token"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+        response.headers["Access-Control-Max-Age"] = "86400"
+    return response
 
 
 @app.get("/")
@@ -63,7 +125,18 @@ def health():
         "status": "ok",
         "database": "supabase" if db.supabase else "in-memory",
         "ai": "groq" if os.environ.get("GROQ_API_KEY") else "fallback",
+        "locked": bool(APP_PASSWORD),
     })
+
+
+@app.post("/api/unlock")
+def unlock():
+    """Check the site password on the server and give the browser an access token."""
+    password = str((request.get_json(silent=True) or {}).get("password", ""))
+    if not APP_PASSWORD or hmac.compare_digest(password, APP_PASSWORD):
+        return jsonify({"token": ACCESS_TOKEN})
+    time.sleep(1)                                 # slow down password guessing
+    return jsonify({"error": "Wrong password."}), 401
 
 
 # ---------- Task 1: adaptive assessment ----------

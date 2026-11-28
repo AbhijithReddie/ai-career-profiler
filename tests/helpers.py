@@ -16,6 +16,7 @@ sys.path.append(str(ROOT / "frontend"))       # only for report.py / art.py (the
 for name in ["SUPABASE_URL", "SUPABASE_KEY", "API_KEY"]:
     os.environ.pop(name, None)
 os.environ["GROQ_API_KEY"] = "test-key"
+os.environ["RATE_LIMIT"] = "0"
 
 SAMPLE_JOBS = json.loads((ROOT / "tests" / "fixtures" / "mcf_sample.json").read_text())
 

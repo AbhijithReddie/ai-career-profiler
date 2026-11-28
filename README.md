@@ -12,7 +12,7 @@ Welcome → About you → Game (6-7 questions) → AI picks the careers → Your
 | Task 1 – Career Assessment & User Profiling | `backend/quiz.py`, `build_profile()` in `backend/app.py` |
 | Task 2 – AI Career Intelligence Engine | `backend/ai_engine.py` (LangChain: `langchain-groq` ChatGroq + `langchain-core` prompt & JSON parser) |
 | Task 3 – Job Intelligence & Matching Engine | `backend/jobs.py`, `jobs` table in `backend/db.py` / `schema.sql` |
-| Task 4 – Application & Integration | `frontend/app.py` (UI + dashboard + QR code), `frontend/art.py` (cartoons), `backend/report.py` (PDF) |
+| Task 4 – Application & Integration | `web/src/App.jsx` (React UI + dashboard + QR code), `frontend/art.py` (cartoons, exported to `web/public/art`), `backend/report.py` (PDF) |
 | Tests | `tests/` – run `python tests/run_tests.py`; report in `TESTING.md` |
 
 ---
@@ -57,7 +57,7 @@ Welcome → About you → Game (6-7 questions) → AI picks the careers → Your
 ### Task 4 – Build the Final Experience
 | Key activity | Done | How |
 |---|---|---|
-| Design and develop the application interface | ✅ | Streamlit app with cartoon art for every question and career, works on desktop and phone |
+| Design and develop the application interface | ✅ | React app (moved from Streamlit) with cartoon art for every question and career, works on desktop and phone |
 | Build the complete user journey | ✅ | Welcome → game → AI guess (with "Not quite") → About you → dashboard → scan QR for the PDF, with Undo and Play again |
 | Integrate assessment, AI and job-matching modules | ✅ | Frontend calls `/api/next` (Task 1), `/api/result` (Task 1 + 2) and `/api/jobs` (Task 3); everything is saved in one profile row |
 | Career dashboard: strengths, career fit, skill gaps, job matches | ✅ | KPI row (overall fit, personality, skills ready, live jobs) + tabs: Dashboard (strengths, career-fit comparison, interests, soft skills, transferable skills), Skill gap & roadmap (coverage ring, have / missing, how to close each gap, roadmap), Job matches (ranked live jobs, experience filter, Apply links) |
@@ -92,11 +92,13 @@ pip install -r requirements.txt
 $env:GROQ_API_KEY="your-groq-key"        # optional; without it the career-guide fallback is used
 python app.py
 
-# Terminal 2 – frontend
-cd C:\Users\abhij\Downloads\ai-career-profiler\frontend
-pip install -r requirements.txt
-python -m streamlit run app.py           # opens http://localhost:8501
+# Terminal 2 – frontend (React)
+cd C:\Users\abhij\Downloads\ai-career-profiler\web
+npm install
+npm run dev                              # opens http://localhost:5173
 ```
+The React app calls `http://127.0.0.1:5000` by default; set `VITE_BACKEND_URL` in `web/.env.local` to change it.
+The older Streamlit version is still in `frontend/` (`python -m streamlit run app.py`).
 
 Run all automated tests (project folder):
 ```powershell
@@ -134,15 +136,17 @@ After deployment none of this is needed: the QR code automatically points to you
    (If you created tables from an older version, run `drop table if exists profiles, jobs;` first.)
 3. **Groq:** console.groq.com → API Keys → create a key.
 4. **Vercel (backend):** import the repo, Root Directory `backend`. Environment variables: `GROQ_API_KEY`, `SUPABASE_URL`, `SUPABASE_KEY`, `API_KEY` (any long random text), optional `REPORT_DAYS` (QR link lifetime, default 30). Deploy and check `/api/health`. Under Settings → Deployment Protection, turn **Vercel Authentication off** (the `API_KEY` protects the API instead). `vercel.json` runs it in Singapore (`sin1`).
-5. **Render (frontend):** New Web Service, Region Singapore, Root Directory `frontend`, Build `pip install -r requirements.txt`, Start `python -m streamlit run app.py --server.port $PORT --server.address 0.0.0.0`. Environment variables: `BACKEND_URL` (Vercel URL), `API_KEY` (same as Vercel), `APP_PASSWORD` (for testers).
+5. **Vercel (frontend):** import the same repo as a second project, Root Directory `web` (Vite is detected automatically). Environment variable: `VITE_BACKEND_URL` (the backend's Vercel URL). Then add the frontend's address to the **backend** project as `ALLOWED_ORIGINS` (comma-separated if more than one) and redeploy the backend.
+   - A React app runs in the browser and cannot hide a key, so the backend accepts calls from the listed website instead of `API_KEY`, rate-limits the AI endpoints (`RATE_LIMIT`, default 20 per IP per 10 minutes), and checks the optional site password itself (`APP_PASSWORD` on the backend).
+   - The old Streamlit frontend on Render (`frontend/`, `render.yaml`) still works with `API_KEY` and can be kept as a backup.
 
 ### Notes
 - Job data comes from MyCareersFuture's public search API, the same one its website uses. It is not a formally documented open-data API, so check Workforce Singapore's terms of use before a public launch, and keep the 12-hour cache to stay gentle on it.
 - If Groq or MyCareersFuture is unavailable, the app still works: the career guide replaces the AI text, and the job section shows a link to search MyCareersFuture directly.
-- Render's free plan sleeps after ~15 minutes idle; open the site a minute before a demo.
+- The React frontend on Vercel loads instantly. (The old Render/Streamlit backup sleeps after ~15 minutes idle.)
 
 ## Using your own pictures
-Cartoons are drawn in code (`frontend/art.py`). To use your own artwork, add PNGs named by id to `frontend/images/careers/<career_id>.png` or `frontend/images/questions/<question_id>.png`.
+Cartoons are drawn in code (`frontend/art.py`) and exported for React with `python web/export_art.py`. To use your own artwork in React, replace the SVG in `web/public/art/careers/` or `web/public/art/questions/` (keep the file name). In the Streamlit version, add PNGs named by id to `frontend/images/careers/<career_id>.png` or `frontend/images/questions/<question_id>.png`.
 
 
 ## Career and question database
