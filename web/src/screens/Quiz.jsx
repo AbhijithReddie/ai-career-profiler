@@ -1,32 +1,43 @@
-import { Button, QuestionPicture, StepsBar } from "../components/ui.jsx";
+import { useLanguage } from "../language.jsx";
+import { useEffect, useRef } from "react";
+import { Button, StepsBar } from "../components/ui.jsx";
+import { ScenarioProgress } from "../components/Journey.jsx";
+import ScenarioIllustration from "../stories/ScenarioIllustration.jsx";
 
 export default function Quiz({ game, busy, onChoose, onUndo }) {
+  const { t } = useLanguage();
   const { current, answers } = game;
   const question = current.question;
-  const done = current.number - 1;
+  const heading = useRef(null);
+
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, [question.id, current.number]);
+
   return (
     <>
       <StepsBar active={1} />
-      <div>
-        <div className="dots" aria-hidden="true">{"●".repeat(done)}<span>{"●".repeat(current.max - done)}</span></div>
-        <div className="counter">Question {current.number} · the AI may guess early 👀</div>
-      </div>
-      <div className="qcard" key={question.id}>
-        <QuestionPicture question={question} />
-        <h2 className="text">{question.text}</h2>
-      </div>
-
-      <div className="options" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        {[0, 2, 4, 6].filter((row) => row < question.options.length).map((row) => (
-          <div className="cols" key={`${question.id}_${row}`}>
-            {question.options.slice(row, row + 2).map((label, offset) => (
-              <Button key={label} onClick={() => onChoose(question.id, row + offset)} disabled={busy}>{label}</Button>
-            ))}
+      <ScenarioProgress number={current.number} max={current.max} count={answers.length} />
+      <section className="mission" key={question.id} aria-labelledby="scenario-question" aria-busy={busy}>
+        <div className="qcard">
+          <div className="scenario-art">
+            <ScenarioIllustration key={question.id} question={question} />
           </div>
-        ))}
-      </div>
-
-      {answers.length > 0 && <Button kind="tertiary" onClick={onUndo} disabled={busy}>↩ Undo last answer</Button>}
+          <div className="scenario-copy">
+            <h1 id="scenario-question" className="text" ref={heading} tabIndex={-1}>{t(question.text)}</h1>
+            <p>{t("Pick what you would naturally do.")}</p>
+          </div>
+        </div>
+        <div className="options">
+          {question.options.map((label, index) => (
+            <Button key={index} onClick={() => onChoose(question.id, index)} disabled={busy}>
+              <span className="choice-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
+              <span>{t(label)}</span>
+            </Button>
+          ))}
+        </div>
+      </section>
+      {answers.length > 0 && <Button kind="tertiary" onClick={onUndo} disabled={busy}>{t("↩ Undo last answer")}</Button>}
     </>
   );
 }

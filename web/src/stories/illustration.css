@@ -1,0 +1,24 @@
+.mission .qcard { grid-template-columns: minmax(210px, 49%) minmax(0, 1fr); }
+.mission .scenario-art { display: block; min-width: 0; max-height: none; }
+.scenario-illustration { margin: 0; }
+.scenario-illustration img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  border-radius: 13px; background: var(--tint);
+}
+.scenario-illustration figcaption { color: var(--muted); margin-top: .5rem; font-size: .92rem; }
+.illustration-gallery {
+  border: 1px solid var(--border); border-radius: 15px; background: var(--paper);
+  max-width: 850px; scroll-margin-top: 5.5rem;
+}
+.illustration-gallery summary { color: var(--primary-dark); cursor: pointer; padding: .8rem 1rem; font-weight: 700; }
+.gallery-body { display: grid; gap: .7rem; padding: 0 1rem 1rem; }
+.gallery-body label { display: grid; gap: .23rem; color: var(--muted); font-size: .86rem; font-weight: 700; }
+.gallery-body select {
+  width: 100%; min-width: 0; min-height: 44px; padding: .38rem .58rem; border: 1px solid var(--border);
+  border-radius: 7px; color: var(--text); background: var(--paper); font: inherit;
+}
+@media (max-width: 650px) {
+  .mission .qcard { grid-template-columns: minmax(0, 1fr); }
+  .mission .scenario-illustration img { max-height: none; }
+  .illustration-gallery summary, .gallery-body { padding-inline: .8rem; }
+}

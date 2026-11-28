@@ -45,6 +45,28 @@ app.json.sort_keys = False
 PUBLIC_BACKEND_URL = os.environ.get("PUBLIC_BACKEND_URL", "")   # the address phones use to reach this server
 REPORT_DAYS = int(os.environ.get("REPORT_DAYS", 30))
 
+
+@app.post("/api/translate")
+def translate_career_copy():
+    if request.content_length and request.content_length > 30000:
+        return jsonify({"error": "Translation request is too large."}), 413
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "Invalid translation request."}), 400
+    language, texts = payload.get("language"), payload.get("texts")
+    if (not isinstance(language, str) or language not in ai_engine.TRANSLATION_LANGUAGES
+            or not isinstance(texts, list) or not 1 <= len(texts) <= 10
+            or any(not isinstance(text, str) or not 1 <= len(text) <= 600 for text in texts)):
+        return jsonify({"error": "Invalid translation request."}), 400
+    if not os.environ.get("GROQ_API_KEY"):
+        return jsonify({"error": "Live translation is unavailable."}), 503
+    try:
+        return jsonify({"translations": ai_engine.translate_career_text(texts, language)})
+    except Exception:
+        app.logger.warning("Career guidance translation failed.")
+        return jsonify({"error": "Live translation is unavailable."}), 503
+
+
 STAGES = {
     "student": "Student",
     "fresher": "Fresh graduate",

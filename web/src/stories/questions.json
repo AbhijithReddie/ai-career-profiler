@@ -1,0 +1,254 @@
+[
+  {
+    "id": "saturday",
+    "text": "It's a free Saturday in Singapore. Where are we most likely to find you?",
+    "emoji": "🌴",
+    "title": "A free Saturday in Tiong Bahru",
+    "description": "Sago and two friends look at a map of Tiong Bahru over kaya toast outside a tiled coffee shop."
+  },
+  {
+    "id": "zombie",
+    "text": "Zombie outbreak at Orchard Road! What's your role in the survival team?",
+    "emoji": "🧟",
+    "title": "A zombie surprise on Orchard Road",
+    "description": "A mint-green Sago shuffles toward four students as they hurry across Orchard Road under an umbrella."
+  },
+  {
+    "id": "hawker",
+    "text": "Your favourite hawker uncle's business is slowing down. How do you help?",
+    "emoji": "🍜",
+    "title": "Help the hawker uncle",
+    "description": "Sago and friends visit a noodle stall where a hawker is trying to understand why business has slowed."
+  },
+  {
+    "id": "group_project",
+    "text": "Group project, 2 days to the deadline, and everything is falling apart. You...",
+    "emoji": "🔥",
+    "title": "A group project comes apart",
+    "description": "A school project model has come apart and the team has to decide how to respond."
+  },
+  {
+    "id": "superpower",
+    "text": "You can pick one superpower. Which one?",
+    "emoji": "⚡",
+    "title": "Choose one superpower",
+    "description": "Sago and friends imagine different superpowers at a school science fair."
+  },
+  {
+    "id": "headline",
+    "text": "It's 2035. Which headline about you would make you proudest?",
+    "emoji": "🏆",
+    "title": "A headline from 2035",
+    "description": "Sago and friends look at illustrated stories about different possible futures in 2035."
+  },
+  {
+    "id": "one_tool",
+    "text": "You can master one tool overnight. Which one?",
+    "emoji": "🧰",
+    "title": "Master a tool overnight",
+    "description": "Several tools are laid out on a maker-space bench for Sago and friends to consider."
+  },
+  {
+    "id": "mrt",
+    "text": "The MRT breaks down and you're stuck for an hour. What do you do?",
+    "emoji": "🚇",
+    "title": "An unexpected MRT delay",
+    "description": "Sago and other passengers wait inside a stopped MRT carriage."
+  },
+  {
+    "id": "windfall",
+    "text": "You suddenly get $50,000. What do you do with it?",
+    "emoji": "💰",
+    "title": "An unexpected windfall",
+    "description": "Sago and friends consider what to do with a surprise sum of money."
+  },
+  {
+    "id": "office",
+    "text": "Pick your dream workplace.",
+    "emoji": "🏢",
+    "title": "Imagine your dream workplace",
+    "description": "A career fair shows what several different workspaces might feel like."
+  },
+  {
+    "id": "friend",
+    "text": "A friend calls you late at night with a problem. You...",
+    "emoji": "🫂",
+    "title": "A late-night call from a friend",
+    "description": "Sago answers a late-night call from a friend who has something on their mind."
+  },
+  {
+    "id": "ai_half",
+    "text": "AI can now do half of everyone's job. What do you do?",
+    "emoji": "🤖",
+    "title": "When AI can handle half the work",
+    "description": "A robot handles some routine tasks as Sago and the team consider what’s left to do."
+  },
+  {
+    "id": "big_mistake",
+    "text": "You made a big mistake at work. What's your first move?",
+    "emoji": "😱",
+    "title": "A mistake at work",
+    "description": "Sago and coworkers spot a mistake in a work project."
+  },
+  {
+    "id": "movie_night",
+    "text": "Movie night! What are you watching?",
+    "emoji": "🍿",
+    "title": "Picking the movie",
+    "description": "Sago and friends gather with popcorn to choose a film at home."
+  },
+  {
+    "id": "job_offers",
+    "text": "Two job offers - you can only take one. What matters most?",
+    "emoji": "📨",
+    "title": "Two job offers",
+    "description": "A graduate and Sago look at two job offers side by side."
+  },
+  {
+    "id": "workshop",
+    "text": "You get a free workshop pass. Which one?",
+    "emoji": "🎟️",
+    "title": "A free workshop pass",
+    "description": "Sago has one pass and several workshops to choose from at a community club."
+  },
+  {
+    "id": "ikea",
+    "text": "You buy IKEA furniture. How do you build it?",
+    "emoji": "🪑",
+    "title": "Furniture in pieces",
+    "description": "Sago and friends work out where the pieces of a flat-pack stool belong."
+  },
+  {
+    "id": "first_week",
+    "text": "First week at a new school or job. What do you do first?",
+    "emoji": "🎒",
+    "title": "First week somewhere new",
+    "description": "Sago and a newcomer arrive for their first week and meet a new team."
+  },
+  {
+    "id": "school_project",
+    "text": "Your school or uni project: which one would you pick?",
+    "emoji": "📚",
+    "title": "Choose a school project",
+    "description": "Sago and classmates look over several possible school projects."
+  },
+  {
+    "id": "best_workday",
+    "text": "Think of your best-ever workday. What happened?",
+    "emoji": "💼",
+    "title": "A workday worth remembering",
+    "description": "Sago and teammates reflect on what made their workday memorable."
+  },
+  {
+    "id": "promotion",
+    "text": "You're offered a promotion. Which one excites you?",
+    "emoji": "📈",
+    "title": "Which promotion would you choose?",
+    "description": "A coworker and Sago consider different options after an offer of promotion."
+  },
+  {
+    "id": "holiday",
+    "text": "Your dream holiday looks like...",
+    "emoji": "✈️",
+    "title": "Imagine your ideal holiday",
+    "description": "Sago and friends imagine several ways to spend a holiday."
+  },
+  {
+    "id": "school_subject",
+    "text": "Which school subject did you secretly love?",
+    "emoji": "📖",
+    "title": "A favourite school subject",
+    "description": "Sago looks into classrooms with different possible favourite subjects."
+  },
+  {
+    "id": "compliment",
+    "text": "Which compliment would make your day?",
+    "emoji": "🌟",
+    "title": "A compliment that makes your day",
+    "description": "Sago and friends share thoughtful compliments in a community studio."
+  },
+  {
+    "id": "group_chat",
+    "text": "In your friends' group chat, you're usually the one who...",
+    "emoji": "💬",
+    "title": "A lively group chat",
+    "description": "Sago’s group of friends react to messages while sitting together at a void deck."
+  },
+  {
+    "id": "hdb_reno",
+    "text": "You're renovating your first HDB flat. What's your role?",
+    "emoji": "🏠",
+    "title": "Renovating a first HDB flat",
+    "description": "Sago and friends consider what needs doing in a first HDB flat renovation."
+  },
+  {
+    "id": "volunteer",
+    "text": "You volunteer at a community event. Which job do you pick?",
+    "emoji": "🙌",
+    "title": "Pick a volunteer role",
+    "description": "Sago and friends explore different ways to help at a community event."
+  },
+  {
+    "id": "dead_phone",
+    "text": "Your phone suddenly dies. You...",
+    "emoji": "📱",
+    "title": "A phone suddenly goes flat",
+    "description": "Sago’s phone runs out of battery in a covered Singapore walkway."
+  },
+  {
+    "id": "talent_show",
+    "text": "There's a talent show at work. What's your act?",
+    "emoji": "🎤",
+    "title": "A workplace talent show",
+    "description": "Sago and coworkers consider what they could do in a workplace talent show."
+  },
+  {
+    "id": "news",
+    "text": "Which news story do you click on first?",
+    "emoji": "📰",
+    "title": "Which news story do you open?",
+    "description": "Sago and friends see a selection of illustrated news stories."
+  },
+  {
+    "id": "deadline_style",
+    "text": "How do you usually handle a big deadline?",
+    "emoji": "⏰",
+    "title": "A big deadline is coming",
+    "description": "Sago and classmates have work left as the deadline gets closer."
+  },
+  {
+    "id": "learning_style",
+    "text": "How do you learn best?",
+    "emoji": "🎓",
+    "title": "How do you learn best?",
+    "description": "Sago’s classmates try different ways to learn in a library room."
+  },
+  {
+    "id": "weekend_job",
+    "text": "Pick a weekend part-time job.",
+    "emoji": "🛍️",
+    "title": "Pick a weekend job",
+    "description": "Sago and a friend look at the different jobs available on weekends."
+  },
+  {
+    "id": "problem_style",
+    "text": "There's a problem nobody can solve. What's your approach?",
+    "emoji": "🧩",
+    "title": "A problem nobody has solved",
+    "description": "The team considers different ways to solve a tricky maker-space problem."
+  },
+  {
+    "id": "legacy",
+    "text": "In 20 years, what do you want people to say about your work?",
+    "emoji": "🌏",
+    "title": "What will people remember about your work?",
+    "description": "Sago and friends imagine the work they would like to be remembered for."
+  },
+  {
+    "id": "sports_day",
+    "text": "School sports day! Where are you?",
+    "emoji": "🏅",
+    "title": "Find your place at sports day",
+    "description": "Sago and students see different ways to take part in their school’s sports day."
+  }
+]
