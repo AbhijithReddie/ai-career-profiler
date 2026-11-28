@@ -128,18 +128,22 @@ def check_password(password):
 
 # ---------- Signed career picks ----------
 
-def _picks_text(matches, answers):
+def _picks_text(matches, answers, context=None):
     picks = [{"id": m.get("id"), "fit": m.get("fit"), "reason": m.get("reason", "")} for m in matches]
-    return json.dumps({"picks": picks, "answers": answers}, sort_keys=True, ensure_ascii=False)
+    payload = {"picks": picks, "answers": answers}
+    if context is not None:
+        payload["context"] = context
+    return json.dumps(payload, sort_keys=True, ensure_ascii=False)
 
 
-def sign_matches(matches, answers):
-    return hmac.new(SIGNING_KEY, _picks_text(matches, answers).encode(), hashlib.sha256).hexdigest()
+def sign_matches(matches, answers, context=None):
+    return hmac.new(SIGNING_KEY, _picks_text(matches, answers, context).encode(), hashlib.sha256).hexdigest()
 
 
-def matches_signed(matches, answers, signature):
-    if not isinstance(matches, list) or not isinstance(signature, str) or not matches:
+def matches_signed(matches, answers, signature, context=None):
+    if (not isinstance(matches, list) or not matches or not isinstance(signature, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", signature)):
         return False
     if not all(isinstance(m, dict) for m in matches):
         return False
-    return hmac.compare_digest(sign_matches(matches, answers), signature)
+    return hmac.compare_digest(sign_matches(matches, answers, context), signature)

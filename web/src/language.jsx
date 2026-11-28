@@ -78,7 +78,7 @@ export function useLanguage() {
 export function useCareerTranslations(game, enabled) {
   const { language, catalogue, translate } = useLanguage();
   const requested = useRef(new Set());
-  const { match, result, jobData } = game;
+  const { match, result } = game;
 
   useEffect(() => {
     if (!enabled || !catalogue || !translate) return;
@@ -88,18 +88,9 @@ export function useCareerTranslations(game, enabled) {
       else if (Array.isArray(value)) value.forEach(collect);
     }
     for (const item of [...(match?.matches ?? []), match?.dream, result?.profile?.chosen]) {
-      if (item) collect([item.name, item.category, item.reason, item.route, item.path?.label, item.path?.note]);
+      if (item) collect([item.name, item.evidence_option, item.check_title, item.check_detail, item.try_next]);
     }
-    const story = result?.analysis;
-    if (story) {
-      collect([story.headline, story.summary, story.singapore_tip, story.transferable_skills]);
-      story.strengths?.forEach((item) => collect([item.title, item.detail]));
-      story.careers?.forEach((item) => collect(item.why));
-      story.gap_plan?.forEach((item) => collect(item.how));
-      story.roadmap?.forEach((item) => collect([item.step, item.action]));
-    }
-    collect(jobData?.message);
-    jobData?.jobs?.slice(0, 8).forEach((item) => collect(item.title));
+    collect(result?.next_milestone);
     const pending = [...values].filter((text) => text.trim() && text.length <= 600
       && !Object.hasOwn(catalogue, text) && !requested.current.has(language + "\0" + text));
     if (!pending.length) return;
@@ -107,7 +98,7 @@ export function useCareerTranslations(game, enabled) {
     for (let offset = 0; offset < pending.length; offset += 10) {
       translate(pending.slice(offset, offset + 10), language);
     }
-  }, [enabled, catalogue, language, match, result, jobData, translate]);
+  }, [enabled, catalogue, language, match, result, translate]);
 }
 
 export function careerReason(t, item, field = "reason") {

@@ -7,19 +7,11 @@ export const STAGES = {
   switcher: "🔄 Switching careers",
 };
 
-// The 4 parts of the career plan, shown as a guided tour after the match
-export const PLAN_PARTS = [
-  ["fit", "📊 Why you fit"],
-  ["path", "🧭 Path & roadmap"],
-  ["jobs", "💼 Jobs"],
-  ["home", "📱 Take it home"],
-];
-export const PART_KEYS = PLAN_PARTS.map(([key]) => key);
-
 export const EMPTY_FORM = { education: null, field: null, skillsByField: {}, other_skills: "", experience: null, years: null, role: "" };
 
 export const START = {
-  page: "welcome",        // welcome | about | quiz | matching | reveal | result
+  flow: "booth-v2",
+  page: "welcome",        // welcome | boarding | about | quiz | matching | reveal | result
   name: "",
   stage: null,
   aboutOptions: null,
@@ -31,8 +23,6 @@ export const START = {
   guess: 0,
   chosenId: null,
   result: null,
-  jobData: null,
-  part: "fit",
 };
 
 export function isWorking(stage) {
@@ -46,8 +36,11 @@ const SAVE_KEY = "career_profiler_game";
 export function loadGame() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(SAVE_KEY) || "null");
-    if (!saved || typeof saved !== "object" || !saved.page) return START;
-    const game = { ...START, ...saved };
+    if (!saved || typeof saved !== "object" || !saved.page) {
+      const galleryLink = ["#illustration-gallery", "#motion-gallery"].includes(window.location.hash);
+      return galleryLink ? { ...START, page: "boarding" } : START;
+    }
+    const game = { ...START, ...saved, flow: saved.flow ?? "classic" };
     // A screen whose data did not get saved goes back to a safe point
     if (game.page === "quiz" && !game.current) game.page = game.about ? "about" : "welcome";
     if (game.page === "about" && !game.aboutOptions) game.page = "welcome";

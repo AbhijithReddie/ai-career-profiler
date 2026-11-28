@@ -1,0 +1,3158 @@
+{
+  "ux_designer": {
+    "stages": [
+      [
+        "Build the craft",
+        "Learn research interviews, journey maps and WCAG basics; practise turning observed friction into a testable design question."
+      ],
+      [
+        "Learn the workflow",
+        "Build a Figma prototype with accessible components, realistic error states and a documented design system."
+      ],
+      [
+        "Make portfolio evidence",
+        "Moderate usability sessions, revise the prototype and write a case study showing evidence and design trade-offs."
+      ],
+      [
+        "Find a first role",
+        "Apply for junior product design or UX research roles with two case studies; discuss collaboration with engineers."
+      ]
+    ],
+    "do": "Show how testing changed your design.",
+    "dont": "Avoid presenting a visually polished mock-up as validated UX.",
+    "sources": [
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "graphic_designer": {
+    "stages": [
+      [
+        "Build the craft",
+        "Build typography, hierarchy, grid and colour skills through a design diploma, short courses or focused brief work."
+      ],
+      [
+        "Learn the workflow",
+        "Learn Illustrator and InDesign or equivalents; practise colour profiles, print bleed, accessible contrast and export."
+      ],
+      [
+        "Make portfolio evidence",
+        "Create a brand campaign with a rationale, print-ready assets and social adaptations for a Singapore audience."
+      ],
+      [
+        "Find a first role",
+        "Apply for junior agency or in-house roles with a concise portfolio and clear production credits."
+      ]
+    ],
+    "do": "Show both concept and production file quality.",
+    "dont": "Avoid using unlicensed typefaces, images or mock-ups.",
+    "sources": [
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "illustrator": {
+    "stages": [
+      [
+        "Build the craft",
+        "Practise composition, visual storytelling, perspective and colour; build a consistent practice using digital or traditional tools."
+      ],
+      [
+        "Learn the workflow",
+        "Produce an editorial series and a character brief; learn file delivery, usage rights and pricing for distinct formats."
+      ],
+      [
+        "Make portfolio evidence",
+        "Assemble a portfolio with sketches, revisions and finished images; seek feedback from a local illustrator or art director."
+      ],
+      [
+        "Find a first role",
+        "Pitch targeted briefs and apply for assistant, publishing or studio work with clear licensing terms."
+      ]
+    ],
+    "do": "Put usage, territory and revisions in writing.",
+    "dont": "Avoid buying gear before deciding what work you want to make.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ],
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "interior_designer": {
+    "stages": [
+      [
+        "Build the craft",
+        "Consider a diploma or degree in interior design; learn spatial planning, drawings, ergonomics and material selection."
+      ],
+      [
+        "Learn the workflow",
+        "Build AutoCAD or SketchUp drawings and a materials schedule; learn to coordinate contractors and check applicable constraints."
+      ],
+      [
+        "Make portfolio evidence",
+        "Document a small residential or commercial concept from client brief through plans, cost notes and project revisions."
+      ],
+      [
+        "Find a first role",
+        "Apply for junior designer or design assistant roles; get supervised site experience and learn handover documentation."
+      ]
+    ],
+    "do": "Keep drawings, samples and variation records aligned.",
+    "dont": "Avoid promising structural or regulatory sign-off outside your scope.",
+    "sources": [
+      [
+        "Built Environment skills framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_be_guide_to_occupations_and_skills_2020.pdf"
+      ],
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "fashion_designer": {
+    "stages": [
+      [
+        "Build the craft",
+        "Learn garment construction, pattern cutting, textiles and fit through fashion study or supervised studio practice."
+      ],
+      [
+        "Learn the workflow",
+        "Use flat drawings and technical packs to communicate measurements, tolerances, materials and production requirements."
+      ],
+      [
+        "Make portfolio evidence",
+        "Develop a mini collection with prototypes, fittings and costing; show how fit and sourcing decisions changed the outcome."
+      ],
+      [
+        "Find a first role",
+        "Apply for design assistant or product-development roles; seek sampling-room experience and supplier feedback."
+      ]
+    ],
+    "do": "Include a finished garment and its production notes.",
+    "dont": "Avoid building a collection without costing or testing wearability.",
+    "sources": [
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "photographer": {
+    "stages": [
+      [
+        "Build the craft",
+        "Practise exposure, light, framing and colour; choose a focus such as editorial, events or commercial product work."
+      ],
+      [
+        "Learn the workflow",
+        "Learn a consistent RAW editing and backup workflow; practise briefing, shot lists, consent and location permissions."
+      ],
+      [
+        "Make portfolio evidence",
+        "Build two themed client-style shoots with delivery sets, a usage agreement and a documented lighting setup."
+      ],
+      [
+        "Find a first role",
+        "Assist established photographers or apply for studio work; show clean delivery and client communication."
+      ]
+    ],
+    "do": "Confirm usage rights and releases before publication.",
+    "dont": "Avoid accepting a brief without a contingency and backup plan.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ],
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "video_editor": {
+    "stages": [
+      [
+        "Build the craft",
+        "Learn continuity, pacing, audio cleanup, captions and basic colour correction in Resolve or Premiere."
+      ],
+      [
+        "Learn the workflow",
+        "Practise proxy editing, media organisation and version management; export different aspect ratios and delivery formats."
+      ],
+      [
+        "Make portfolio evidence",
+        "Cut a short story from raw footage and a separate promotional spot; document sound, rights and editorial decisions."
+      ],
+      [
+        "Find a first role",
+        "Apply to junior post-production or assistant editor roles with a reel and links to complete samples."
+      ]
+    ],
+    "do": "Show complete sequences alongside the reel.",
+    "dont": "Avoid making the reel all transitions without clear storytelling.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ],
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "motion_designer": {
+    "stages": [
+      [
+        "Build the craft",
+        "Learn typography, storyboards and animation timing. A visual communication or animation programme can provide practice."
+      ],
+      [
+        "Learn the workflow",
+        "Build a reliable After Effects or equivalent workflow for shape animation, compositing and exporting assets."
+      ],
+      [
+        "Make portfolio evidence",
+        "Create a title sequence and an explainer; test legibility, mobile layouts and the motion-reduced version."
+      ],
+      [
+        "Find a first role",
+        "Apply for junior motion or post-production work with a short reel, your role, and style frames or storyboards."
+      ]
+    ],
+    "do": "Label your contribution to team pieces clearly.",
+    "dont": "Avoid effects that obscure meaning or reduce accessibility.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ],
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "musician": {
+    "stages": [
+      [
+        "Build the craft",
+        "Choose performance, composition or production; develop ear training, rhythm and consistent instrument practice."
+      ],
+      [
+        "Learn the workflow",
+        "Work with an ensemble or tutor; learn rehearsal preparation, arranging, and basic recording and file delivery."
+      ],
+      [
+        "Make portfolio evidence",
+        "Record a short repertoire reel and document credits; build experience through performances and collaborative projects."
+      ],
+      [
+        "Find a first role",
+        "Explore audition-based study, session work, gigs or teaching support and build an income plan for irregular work."
+      ]
+    ],
+    "do": "Agree fees, credits and recording rights in advance.",
+    "dont": "Avoid assuming a single income source will cover every month.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ],
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "performer": {
+    "stages": [
+      [
+        "Build the craft",
+        "Train in your discipline through classes, productions or a performing arts programme; add voice, movement and rehearsal habits."
+      ],
+      [
+        "Learn the workflow",
+        "Prepare contrasting audition pieces and a concise bio; learn self-tape framing, microphone placement and slate etiquette."
+      ],
+      [
+        "Make portfolio evidence",
+        "Build credits with community productions or supervised projects; keep performance evidence and request specific feedback."
+      ],
+      [
+        "Find a first role",
+        "Apply to appropriate productions and audition calls; check contract terms, rehearsal commitments and pay before accepting."
+      ]
+    ],
+    "do": "Keep a concise, role-relevant showreel.",
+    "dont": "Avoid auditions with unclear fees, terms or contact details.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ],
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "product_designer": {
+    "stages": [
+      [
+        "Build the craft",
+        "Learn industrial design fundamentals: user observation, sketching, ergonomics, materials and manufacturing constraints."
+      ],
+      [
+        "Learn the workflow",
+        "Build CAD models and low-cost prototypes; assess assembly, tolerances, repairs and material choices before finalising."
+      ],
+      [
+        "Make portfolio evidence",
+        "Test a physical prototype with users and record failure points, changes, cost estimates and design rationale."
+      ],
+      [
+        "Find a first role",
+        "Apply for junior industrial or product design roles with evidence from concept through fabrication and testing."
+      ]
+    ],
+    "do": "Show how your design could be made and maintained.",
+    "dont": "Avoid relying on renders without testing fit, usability or buildability.",
+    "sources": [
+      [
+        "DesignSingapore skills framework",
+        "https://designsingapore.org/initiatives/skills-framework-for-design/"
+      ]
+    ]
+  },
+  "product_manager": {
+    "stages": [
+      [
+        "Build foundations",
+        "Learn user discovery, product metrics and opportunity sizing; understand how design, engineering and go-to-market fit together."
+      ],
+      [
+        "Practise the workflow",
+        "Write a product brief with success metrics, testable assumptions and scope; practise prioritising a small backlog."
+      ],
+      [
+        "Demonstrate impact",
+        "Run one experiment with a prototype or existing service. Present findings, trade-offs and what you would measure next."
+      ],
+      [
+        "Enter and grow",
+        "Target product operations, business analyst or associate product roles and discuss one cross-functional delivery case."
+      ]
+    ],
+    "do": "Make the customer problem and success metric explicit.",
+    "dont": "Avoid treating a roadmap as a fixed list of requested features.",
+    "sources": [
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "business_analyst": {
+    "stages": [
+      [
+        "Build foundations",
+        "Learn requirements discovery, stakeholder interviews, process mapping and data basics in Excel and SQL."
+      ],
+      [
+        "Practise the workflow",
+        "Turn a problem into current and future process maps, user stories, acceptance criteria and a simple analysis model."
+      ],
+      [
+        "Demonstrate impact",
+        "Produce a small change proposal with options, impact measures, and a user acceptance test case for each requirement."
+      ],
+      [
+        "Enter and grow",
+        "Apply for junior business analyst or project roles. Show a requirements-to-test trail and explain why you chose the solution."
+      ]
+    ],
+    "do": "Validate requirements with frontline users.",
+    "dont": "Avoid proposing software before diagnosing the actual process issue.",
+    "sources": [
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "consultant": {
+    "stages": [
+      [
+        "Build foundations",
+        "Choose a domain such as operations, analytics or strategy; learn structured problem solving and financial literacy."
+      ],
+      [
+        "Practise the workflow",
+        "Practise hypothesis trees, interview guides, Excel scenarios and concise slide writing that supports a recommendation."
+      ],
+      [
+        "Demonstrate impact",
+        "Use public data to develop a short case with alternatives, assumptions, implementation risks and a quantified impact estimate."
+      ],
+      [
+        "Enter and grow",
+        "Apply for analyst or associate roles; practise case interviews and prepare evidence of stakeholder or project delivery."
+      ]
+    ],
+    "do": "Flag assumptions and who owns implementation.",
+    "dont": "Avoid recommending changes without evidence, costs or trade-offs.",
+    "sources": [
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "entrepreneur": {
+    "stages": [
+      [
+        "Build foundations",
+        "Define a target customer, the problem and the alternatives; interview prospective customers before spending on development."
+      ],
+      [
+        "Practise the workflow",
+        "Test willingness to pay with a small pilot. Learn unit economics, cash flow, basic contracts and customer acquisition."
+      ],
+      [
+        "Demonstrate impact",
+        "Create a budget and 90-day experiment plan. Check ACRA registration, obligations and sector licensing before trading."
+      ],
+      [
+        "Enter and grow",
+        "Seek feedback from Enterprise Singapore resources or a mentor; expand only when repeatable sales and operating costs support it."
+      ]
+    ],
+    "do": "Track runway and demand with real evidence.",
+    "dont": "Avoid committing fixed costs before validating repeat purchases.",
+    "sources": [
+      [
+        "ACRA business registration",
+        "https://www.acra.gov.sg/register/business/"
+      ],
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "hr_specialist": {
+    "stages": [
+      [
+        "Build foundations",
+        "Study HR, business or a relevant qualification; learn recruitment, pay fundamentals, employment rules and PDPA handling."
+      ],
+      [
+        "Practise the workflow",
+        "Practise structured interviews, onboarding checklists, HRIS records and clean reporting using anonymised sample data."
+      ],
+      [
+        "Demonstrate impact",
+        "Build a recruitment or employee-experience case with process metrics, escalation steps and consistent documentation."
+      ],
+      [
+        "Enter and grow",
+        "Start as an HR assistant or executive; consider IHRP certification when it matches your role and experience."
+      ]
+    ],
+    "do": "Check MOM and TAFEP guidance when designing processes.",
+    "dont": "Avoid collecting candidate data you do not need.",
+    "sources": [
+      [
+        "TAFEP fair employment guidelines",
+        "https://www.tal.sg/tafep/getting-started/fair/tripartite-guidelines"
+      ],
+      [
+        "Human Resource skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/hr"
+      ],
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "operations_manager": {
+    "stages": [
+      [
+        "Build foundations",
+        "Learn workflow mapping, capacity planning, service quality and budgeting. Choose a sector and learn its operating constraints."
+      ],
+      [
+        "Practise the workflow",
+        "Use Excel or a dashboard to track throughput, defects and service levels; practise root-cause analysis with the team."
+      ],
+      [
+        "Demonstrate impact",
+        "Run a measured improvement pilot with an owned action plan, documented result and a handover checklist."
+      ],
+      [
+        "Enter and grow",
+        "Start in operations coordination or supervision and take ownership of more complex work before targeting manager posts."
+      ]
+    ],
+    "do": "Measure quality alongside speed and cost.",
+    "dont": "Avoid optimising a single metric at the expense of safety or service.",
+    "sources": [
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "project_manager": {
+    "stages": [
+      [
+        "Build foundations",
+        "Learn project scope, schedules, budgeting, risk tracking and stakeholder management through a real small project."
+      ],
+      [
+        "Practise the workflow",
+        "Use a board and simple schedule to track dependencies, acceptance criteria, risk ownership and change requests."
+      ],
+      [
+        "Demonstrate impact",
+        "Deliver a scoped project and prepare a baseline, status report and closeout with lessons and evidence of outcomes."
+      ],
+      [
+        "Enter and grow",
+        "Start as project coordinator or analyst; consider certification suited to experience and sector after delivering work."
+      ]
+    ],
+    "do": "Record scope changes and who approved them.",
+    "dont": "Avoid promising deadlines without discussing dependencies and risks.",
+    "sources": [
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "admin_executive": {
+    "stages": [
+      [
+        "Build foundations",
+        "Build business writing, spreadsheet, scheduling and document-control skills; learn handling of confidential records."
+      ],
+      [
+        "Practise the workflow",
+        "Practise expense reconciliation, supplier coordination and meeting follow-up with clear file access and version conventions."
+      ],
+      [
+        "Demonstrate impact",
+        "Create reusable templates and a tracker that demonstrate timely handoffs, accurate data and a clear audit trail."
+      ],
+      [
+        "Enter and grow",
+        "Apply for admin or office coordinator positions with examples of operational accuracy and improvements you introduced."
+      ]
+    ],
+    "do": "Document the workflow so another person can cover it.",
+    "dont": "Avoid mixing confidential records into shared or personal folders.",
+    "sources": [
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "customer_success": {
+    "stages": [
+      [
+        "Build foundations",
+        "Learn customer onboarding, adoption metrics and renewal basics. Choose a sector and understand the workflow customers use."
+      ],
+      [
+        "Practise the workflow",
+        "Practise using a CRM for account plans and health signals; prepare demos, training plans and escalation handoffs."
+      ],
+      [
+        "Demonstrate impact",
+        "Create an onboarding plan and a mock business review with adoption evidence, risks and agreed success outcomes."
+      ],
+      [
+        "Enter and grow",
+        "Start as customer support, onboarding specialist or associate customer success manager; show retention and adoption examples."
+      ]
+    ],
+    "do": "Agree on success measures with the customer early.",
+    "dont": "Avoid mistaking frequent meetings for measurable customer value.",
+    "sources": [
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "procurement": {
+    "stages": [
+      [
+        "Build foundations",
+        "Study procurement or supply chain fundamentals: spend analysis, tendering, supplier evaluation and contracts."
+      ],
+      [
+        "Practise the workflow",
+        "Practise total cost analysis and supplier scorecards in Excel; understand purchase orders, ERP workflows and segregation of duties."
+      ],
+      [
+        "Demonstrate impact",
+        "Build a sourcing case with a bid matrix, commercial risks, approval trail and supplier performance measures."
+      ],
+      [
+        "Enter and grow",
+        "Target buyer or procurement support roles; build category exposure and consider CIPS training if relevant to vacancies."
+      ]
+    ],
+    "do": "Declare conflicts and keep evaluation criteria consistent.",
+    "dont": "Avoid shortlisting suppliers on unit price alone.",
+    "sources": [
+      [
+        "Wholesale Trade skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/wholesaletrade"
+      ],
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "risk_compliance": {
+    "stages": [
+      [
+        "Build foundations",
+        "Choose a sector and learn internal controls, risk assessment, reporting and the relevant Singapore regulatory framework."
+      ],
+      [
+        "Practise the workflow",
+        "Build a risk register and control-testing sample; in finance learn AML/CFT and customer due diligence concepts if relevant."
+      ],
+      [
+        "Demonstrate impact",
+        "Write a concise issue report with evidence, remediation, owners and an escalation threshold using a public scenario."
+      ],
+      [
+        "Enter and grow",
+        "Apply for junior operational risk, compliance or controls assurance roles; consider sector certifications later if relevant."
+      ]
+    ],
+    "do": "Check the regulator’s current notices and your own scope.",
+    "dont": "Avoid treating a checklist as proof that a control works.",
+    "sources": [
+      [
+        "IBF financial services framework",
+        "https://www.ibf.org.sg/skills/sfwfs"
+      ],
+      [
+        "Singapore Skills Framework",
+        "https://www.tpgateway.gov.sg/plan-courses/skills-framework"
+      ]
+    ]
+  },
+  "recruiter": {
+    "stages": [
+      [
+        "Build foundations",
+        "Learn job intake, sourcing, structured screening and fair hiring. Check employment-agency personnel rules if applicable."
+      ],
+      [
+        "Practise the workflow",
+        "Use an applicant tracking system, Boolean searching and standardised scorecards; learn consent and record retention."
+      ],
+      [
+        "Demonstrate impact",
+        "Run a fictional requisition end to end, then show qualified pipeline, time-to-fill and reasons for drop-off."
+      ],
+      [
+        "Enter and grow",
+        "Start in talent coordination or agency support; confirm training and registration requirements for your actual role."
+      ]
+    ],
+    "do": "Use consistent, job-related selection criteria.",
+    "dont": "Avoid retaining or sharing CVs without a valid purpose.",
+    "sources": [
+      [
+        "MOM employment agency personnel",
+        "https://www.mom.gov.sg/employment-agencies/eligibility-and-requirements/eligiblity-for-ea-personnel"
+      ],
+      [
+        "TAFEP fair employment guidelines",
+        "https://www.tal.sg/tafep/getting-started/fair/tripartite-guidelines"
+      ],
+      [
+        "Human Resource skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/hr"
+      ]
+    ]
+  },
+  "digital_marketer": {
+    "stages": [
+      [
+        "Learn the market",
+        "Learn positioning, customer journeys and conversion funnels. Pick one route through search, social or lifecycle marketing."
+      ],
+      [
+        "Practise the work",
+        "Practise GA4, campaign tagging, ad-platform basics, copywriting and landing page measurement using a budgeted test."
+      ],
+      [
+        "Measure a project",
+        "Build a campaign with clean tracking, a performance dashboard and analysis of acquisition cost or conversions."
+      ],
+      [
+        "Find a first role",
+        "Apply for marketing coordinator or junior performance roles with a portfolio documenting the brief, results and limitations."
+      ]
+    ],
+    "do": "Link metrics to a business outcome.",
+    "dont": "Avoid presenting views and clicks as proof of revenue.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ],
+      [
+        "SkillsFuture retail framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/retail"
+      ]
+    ]
+  },
+  "sales": {
+    "stages": [
+      [
+        "Learn the market",
+        "Learn discovery, qualification, objections and commercial basics in one industry. Practise listening and prospect research."
+      ],
+      [
+        "Practise the work",
+        "Use a CRM to manage pipeline and write outreach and discovery notes; prepare demos around customer needs."
+      ],
+      [
+        "Measure a project",
+        "Show a small sales project, role-play or internship with documented funnel stages, follow-up and realistic forecast assumptions."
+      ],
+      [
+        "Find a first role",
+        "Apply for sales development or account executive roles suited to experience. Research compensation, targets and support."
+      ]
+    ],
+    "do": "Ask about the customer’s decision process and constraints.",
+    "dont": "Avoid making product or pricing promises you cannot verify.",
+    "sources": [
+      [
+        "Wholesale Trade skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/wholesaletrade"
+      ],
+      [
+        "SkillsFuture retail framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/retail"
+      ]
+    ]
+  },
+  "brand_manager": {
+    "stages": [
+      [
+        "Learn the market",
+        "Study consumer insight, positioning, brand architecture and basic budgeting. Learn to write a strategic creative brief."
+      ],
+      [
+        "Practise the work",
+        "Use survey and campaign data to evaluate audience fit; practise managing agency, channel and stakeholder input."
+      ],
+      [
+        "Measure a project",
+        "Develop a launch proposal with audience research, positioning, assets and a measurement plan beyond reach."
+      ],
+      [
+        "Find a first role",
+        "Build experience as a brand or marketing executive before targeting management; show how evidence shaped the plan."
+      ]
+    ],
+    "do": "Define brand success before briefing the campaign.",
+    "dont": "Avoid confusing attractive creative work with a brand strategy.",
+    "sources": [
+      [
+        "SkillsFuture retail framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/retail"
+      ]
+    ]
+  },
+  "market_researcher": {
+    "stages": [
+      [
+        "Learn the market",
+        "Learn survey design, sampling, interviewing, descriptive statistics and the limits of each research method."
+      ],
+      [
+        "Practise the work",
+        "Practise questionnaire testing, data cleaning in Excel or R/Python, coding qualitative themes and accessible visualisation."
+      ],
+      [
+        "Measure a project",
+        "Run a small research project and deliver a report with method, key findings, limitations and actionable recommendations."
+      ],
+      [
+        "Find a first role",
+        "Apply for research assistant or insights analyst roles; show data provenance and one case that influenced a decision."
+      ]
+    ],
+    "do": "Separate evidence from interpretation.",
+    "dont": "Avoid claiming a convenience sample represents everyone.",
+    "sources": [
+      [
+        "SkillsFuture retail framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/retail"
+      ]
+    ]
+  },
+  "seo_specialist": {
+    "stages": [
+      [
+        "Learn the market",
+        "Learn search intent, crawlability, site structure, analytics and technical fundamentals such as metadata and redirects."
+      ],
+      [
+        "Practise the work",
+        "Use Search Console, GA4 and a crawler; practise keyword grouping and accessible, helpful content briefs."
+      ],
+      [
+        "Measure a project",
+        "Audit a small site and prioritise issues, then show before-and-after measurement with seasonality and tracking limits."
+      ],
+      [
+        "Find a first role",
+        "Apply for junior SEO or content roles with an audit, a brief and verified performance evidence where available."
+      ]
+    ],
+    "do": "Measure conversions alongside relevant search visibility.",
+    "dont": "Avoid buying links or promising a specific ranking.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ],
+      [
+        "SkillsFuture retail framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/retail"
+      ]
+    ]
+  },
+  "ecommerce_manager": {
+    "stages": [
+      [
+        "Learn the market",
+        "Learn merchandising, product economics, fulfilment and marketplace operations; practise managing product information."
+      ],
+      [
+        "Practise the work",
+        "Use an ecommerce platform or marketplace dashboard, spreadsheet forecasts, GA4 and promotion measurement."
+      ],
+      [
+        "Measure a project",
+        "Build a storefront or marketplace plan with product listings, inventory controls, conversion rates and basic unit economics."
+      ],
+      [
+        "Find a first role",
+        "Start with ecommerce operations or marketplace executive roles before managing channels and trading targets."
+      ]
+    ],
+    "do": "Track returns and fulfilment costs alongside sales.",
+    "dont": "Avoid using gross merchandise value alone as a profit metric.",
+    "sources": [
+      [
+        "SkillsFuture retail framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/retail"
+      ]
+    ]
+  },
+  "retail_manager": {
+    "stages": [
+      [
+        "Learn the market",
+        "Start with store operations, service recovery, POS, inventory and basic rostering. Learn to read store performance measures."
+      ],
+      [
+        "Practise the work",
+        "Practise stock reconciliation, visual merchandising and team coaching; learn shrinkage controls and workplace safety."
+      ],
+      [
+        "Measure a project",
+        "Lead a small merchandising or service project and track conversion, availability, staff feedback and customer outcomes."
+      ],
+      [
+        "Find a first role",
+        "Move from associate or supervisor to management as you gain experience in staffing, trading and store accountability."
+      ]
+    ],
+    "do": "Coach from real shifts and measurable examples.",
+    "dont": "Avoid improving sales targets by compromising staffing or safety.",
+    "sources": [
+      [
+        "SkillsFuture retail framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/retail"
+      ]
+    ]
+  },
+  "key_account": {
+    "stages": [
+      [
+        "Learn the market",
+        "Learn account mapping, value propositions, contracts and revenue basics in a target sector before managing major customers."
+      ],
+      [
+        "Practise the work",
+        "Build stakeholder maps, account plans, opportunity forecasts and a CRM rhythm; practise negotiation and joint planning."
+      ],
+      [
+        "Measure a project",
+        "Prepare a quarterly account review with renewal risks, delivered value and a mutually agreed growth plan."
+      ],
+      [
+        "Find a first role",
+        "Start in account support, inside sales or account executive work; take larger accounts as you prove delivery."
+      ]
+    ],
+    "do": "Share commitments and escalation owners in writing.",
+    "dont": "Avoid forecasting renewal from a single friendly contact.",
+    "sources": [
+      [
+        "Wholesale Trade skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/wholesaletrade"
+      ],
+      [
+        "SkillsFuture retail framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/retail"
+      ]
+    ]
+  },
+  "financial_analyst": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study accounting, financial statements and business economics through a relevant diploma, degree or bridging course."
+      ],
+      [
+        "Build role foundations",
+        "Build Excel models for budgeting, forecasts and variance analysis; add SQL or Power BI if the target role uses them."
+      ],
+      [
+        "Practise with evidence",
+        "Create a model from public accounts with scenario sensitivities, a variance narrative and a summary for decision-makers."
+      ],
+      [
+        "Enter the profession",
+        "Seek FP&A or corporate finance internships and analyst roles. Use vacancy requirements to choose any later certification."
+      ]
+    ],
+    "do": "Label assumptions and reconcile forecasts to actuals.",
+    "dont": "Avoid creating a model that cannot be reviewed or updated.",
+    "sources": [
+      [
+        "ACRA accountancy framework",
+        "https://www.acra.gov.sg/advancing-accountancy/skills-framework/"
+      ],
+      [
+        "IBF financial services framework",
+        "https://www.ibf.org.sg/skills/sfwfs"
+      ]
+    ]
+  },
+  "accountant": {
+    "stages": [
+      [
+        "Start with accounting study",
+        "Take an accounting diploma, degree or recognised foundation route; build skills in double entry, reporting and audit evidence."
+      ],
+      [
+        "Practise in a finance team",
+        "Practise month-end close, bank reconciliations, journal review and spreadsheets or an ERP sandbox with clear audit trails."
+      ],
+      [
+        "Consider SCAQ",
+        "Seek accounting or audit training; check the Singapore CA Qualification route and supervisor experience requirements."
+      ],
+      [
+        "Check public practice separately",
+        "For public accountancy, check ACRA registration requirements separately; general accountant roles have different entry routes."
+      ]
+    ],
+    "do": "Keep supporting records and check reporting standards.",
+    "dont": "Avoid assuming an accounting degree alone permits signing a public audit.",
+    "sources": [
+      [
+        "ACRA public accountant eligibility",
+        "https://www.acra.gov.sg/register/public-accountant/requirements-eligibility/"
+      ],
+      [
+        "ACRA Singapore CA Qualification",
+        "https://www.acra.gov.sg/advancing-accountancy/singapore-chartered-accountant-qualification/"
+      ],
+      [
+        "ACRA accountancy framework",
+        "https://www.acra.gov.sg/advancing-accountancy/skills-framework/"
+      ]
+    ]
+  },
+  "investment_banker": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Build accounting and corporate finance foundations through relevant study; learn how debt and equity markets work."
+      ],
+      [
+        "Build role foundations",
+        "Practise comparable company analysis, DCF and transaction modelling in Excel using public filings and clear sources."
+      ],
+      [
+        "Practise with evidence",
+        "Build a transaction case and concise pitch deck. Show valuation sensitivities, risks and the limits of the valuation range."
+      ],
+      [
+        "Enter the profession",
+        "Seek deal advisory, corporate finance or banking internships; apply for analyst programmes with a reason for your sector focus."
+      ]
+    ],
+    "do": "Cross-check valuation assumptions against public evidence.",
+    "dont": "Avoid using one valuation multiple as an investment conclusion.",
+    "sources": [
+      [
+        "IBF financial services framework",
+        "https://www.ibf.org.sg/skills/sfwfs"
+      ]
+    ]
+  },
+  "actuary": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study actuarial science, mathematics or statistics; compare recognised exams and exemptions for your intended qualification."
+      ],
+      [
+        "Build role foundations",
+        "Build probability, financial mathematics, Excel and R or Python. Practise reviewing assumptions and data quality."
+      ],
+      [
+        "Practise with evidence",
+        "Create an insurance pricing or reserving case with sensitivity ranges and an explanation for a non-technical reviewer."
+      ],
+      [
+        "Enter the profession",
+        "Apply for actuarial analyst positions; choose an exam plan that fits entry role, employer support and study time."
+      ]
+    ],
+    "do": "Discuss the costs and time commitment of professional exams.",
+    "dont": "Avoid assuming an actuarial degree automatically confers qualification.",
+    "sources": [
+      [
+        "IBF financial services framework",
+        "https://www.ibf.org.sg/skills/sfwfs"
+      ]
+    ]
+  },
+  "financial_planner": {
+    "stages": [
+      [
+        "Learn advice foundations",
+        "Learn client fact-finding, personal finance, insurance and investment basics. Understand suitability and conflict management."
+      ],
+      [
+        "Check MAS requirements",
+        "Check MAS representative requirements and the exams relevant to the financial advisory activity and employer."
+      ],
+      [
+        "Practise under supervision",
+        "Practise documenting a fictional client’s goals, affordability, risks and alternatives under supervision; protect real client data."
+      ],
+      [
+        "Join an advisory firm",
+        "Join a licensed or exempt financial advisory firm in a suitable training role and complete its onboarding requirements."
+      ]
+    ],
+    "do": "Explain risk, fees and alternatives in plain language.",
+    "dont": "Avoid advising clients before required appointment and oversight.",
+    "sources": [
+      [
+        "MAS competency requirements",
+        "https://www.mas.gov.sg/-/media/mas-media-library/regulation/notices/cmg/notice-faa-n26/faa-n26-notice-on-competency-requirements-for-representatives-of-financial-advisers-1.pdf"
+      ],
+      [
+        "IBF financial services framework",
+        "https://www.ibf.org.sg/skills/sfwfs"
+      ]
+    ]
+  },
+  "tax_specialist": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study accounting or tax fundamentals. Learn how to read IRAS guidance on income tax, GST and record-keeping."
+      ],
+      [
+        "Build role foundations",
+        "Practise tax reconciliations, adjustments and filing calendars using fictional figures. Keep a source trail for positions."
+      ],
+      [
+        "Practise with evidence",
+        "Build a simple corporate tax or GST case and document open questions, assumptions and review controls."
+      ],
+      [
+        "Enter the profession",
+        "Start in tax support or an associate programme. Compare specialist training with your future employer’s work."
+      ]
+    ],
+    "do": "Check current IRAS guidance for the right filing period.",
+    "dont": "Avoid advising on complex positions without qualified review.",
+    "sources": [
+      [
+        "IRAS guide to GST",
+        "https://www.iras.gov.sg/docs/default-source/e-tax/etaxguide_gst_gst-general-guide-for-businesses%281%29.pdf"
+      ],
+      [
+        "ACRA accountancy framework",
+        "https://www.acra.gov.sg/advancing-accountancy/skills-framework/"
+      ],
+      [
+        "IBF financial services framework",
+        "https://www.ibf.org.sg/skills/sfwfs"
+      ]
+    ]
+  },
+  "bank_officer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Learn banking products, service procedures, customer due diligence and personal-data handling for your intended function."
+      ],
+      [
+        "Build role foundations",
+        "Practise checklists for onboarding and exception handling; learn reconciliation and transaction controls for operations roles."
+      ],
+      [
+        "Practise with evidence",
+        "Build evidence through customer service or an operations internship; write a clear escalation note from a practice case."
+      ],
+      [
+        "Enter the profession",
+        "Apply for branch, operations or graduate banking roles. Complete employer training and verify activity-specific requirements."
+      ]
+    ],
+    "do": "Escalate suspicious or unresolved cases through policy.",
+    "dont": "Avoid shortcuts to customer verification or transaction approvals.",
+    "sources": [
+      [
+        "IBF financial services framework",
+        "https://www.ibf.org.sg/skills/sfwfs"
+      ]
+    ]
+  },
+  "quant_analyst": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Develop probability, calculus, linear algebra and optimisation through mathematics, statistics, finance or computer science study."
+      ],
+      [
+        "Build role foundations",
+        "Practise Python, SQL, version control and time-series testing. Learn model risk and how to prevent look-ahead and leakage."
+      ],
+      [
+        "Practise with evidence",
+        "Build a reproducible research case with out-of-sample tests, relevant benchmarks, costs and sensitivity analysis."
+      ],
+      [
+        "Enter the profession",
+        "Apply for quantitative research, risk or analytics roles; compare entry requirements and where postgraduate study adds value."
+      ]
+    ],
+    "do": "Make research reproducible and stress-test assumptions.",
+    "dont": "Avoid treating a fitted backtest as a guarantee of future performance.",
+    "sources": [
+      [
+        "IBF financial services framework",
+        "https://www.ibf.org.sg/skills/sfwfs"
+      ]
+    ]
+  },
+  "insurance_underwriter": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Learn insurance policies, risk selection, pricing and exclusions. Choose a line such as commercial or personal insurance."
+      ],
+      [
+        "Build role foundations",
+        "Practise reading submissions, checking information quality and documenting why a risk needs referral or revised terms."
+      ],
+      [
+        "Practise with evidence",
+        "Build mock underwriting notes with policy limits, loss drivers, assumptions and a fair comparison of alternatives."
+      ],
+      [
+        "Enter the profession",
+        "Seek underwriting assistant or insurance graduate roles; confirm industry exams or training needed for your function."
+      ]
+    ],
+    "do": "Flag uncertain cases and maintain an auditable decision record.",
+    "dont": "Avoid quoting terms before required approvals or clear risk information.",
+    "sources": [
+      [
+        "IBF financial services framework",
+        "https://www.ibf.org.sg/skills/sfwfs"
+      ]
+    ]
+  },
+  "counsellor": {
+    "stages": [
+      [
+        "Choose training",
+        "Compare counselling diploma or degree entry routes and recognised postgraduate training, including supervised practicum expectations."
+      ],
+      [
+        "Practise under guidance",
+        "Develop basic helping skills through supervised practice; learn confidentiality, consent, boundaries and referral procedures."
+      ],
+      [
+        "Build supervised experience",
+        "Keep a reflective log of training and supervision. Follow current Singapore Association for Counselling registration criteria if relevant."
+      ],
+      [
+        "Apply within your scope",
+        "Apply for support or trainee roles within your scope and choose employers with supervision and safeguarding procedures."
+      ]
+    ],
+    "do": "Seek supervision for ethical and safeguarding concerns.",
+    "dont": "Avoid offering diagnosis or independent treatment beyond your training.",
+    "sources": [
+      [
+        "NCSS counselling pathway",
+        "https://www.ncss.gov.sg/careers/social-service-careers/roles-in-social-services/counselling/"
+      ],
+      [
+        "SAC recognised counselling courses",
+        "https://sacsingapore.org/course-recognition/"
+      ],
+      [
+        "NCSS social service careers",
+        "https://www.ncss.gov.sg/careers/social-service-careers/"
+      ]
+    ]
+  },
+  "social_worker": {
+    "stages": [
+      [
+        "Choose training",
+        "Explore a recognised social work qualification and check Social Work Accreditation and Advisory Board criteria for your route."
+      ],
+      [
+        "Practise under guidance",
+        "Complete supervised placements involving client assessment, case planning, referral and safeguarding in Singapore agencies."
+      ],
+      [
+        "Build supervised experience",
+        "Build a de-identified case reflection with goal tracking and evidence of multidisciplinary collaboration."
+      ],
+      [
+        "Apply within your scope",
+        "Apply to social service agencies or healthcare settings; confirm accreditation and supervision expectations for the post."
+      ]
+    ],
+    "do": "Record consent, boundaries and referrals carefully.",
+    "dont": "Avoid including identifiable client material in a portfolio.",
+    "sources": [
+      [
+        "NCSS social work pathway",
+        "https://www.ncss.gov.sg/careers/social-service-careers/roles-in-social-services/social-work/"
+      ],
+      [
+        "NCSS social service careers",
+        "https://www.ncss.gov.sg/careers/social-service-careers/"
+      ]
+    ]
+  },
+  "youth_worker": {
+    "stages": [
+      [
+        "Choose training",
+        "Study social services, youth development or a relevant programme; volunteer with an organisation that trains and supervises staff."
+      ],
+      [
+        "Practise under guidance",
+        "Learn programme facilitation, safeguarding, trauma-informed communication and proportionate documentation within your scope."
+      ],
+      [
+        "Build supervised experience",
+        "Co-deliver a youth activity, observe participation and collect consented feedback with a supervisor."
+      ],
+      [
+        "Apply within your scope",
+        "Apply for youth programme assistant or outreach posts. Ask about escalation protocols and professional supervision."
+      ]
+    ],
+    "do": "Follow reporting and youth safeguarding procedures.",
+    "dont": "Avoid private arrangements that bypass organisation protocols.",
+    "sources": [
+      [
+        "NCSS social service careers",
+        "https://www.ncss.gov.sg/careers/social-service-careers/"
+      ]
+    ]
+  },
+  "community_officer": {
+    "stages": [
+      [
+        "Choose training",
+        "Learn community engagement, resource mapping and event coordination. Volunteer with a local organisation to observe its work."
+      ],
+      [
+        "Practise under guidance",
+        "Practise inclusive outreach and meeting facilitation; set up attendance, accessibility and feedback measures."
+      ],
+      [
+        "Build supervised experience",
+        "Help deliver a community project and present what residents requested, who participated and what changed."
+      ],
+      [
+        "Apply within your scope",
+        "Apply for programme coordination, community engagement or outreach roles with references from local partners."
+      ]
+    ],
+    "do": "Design with community members and follow up with them.",
+    "dont": "Avoid measuring community impact from attendance alone.",
+    "sources": [
+      [
+        "NCSS social service careers",
+        "https://www.ncss.gov.sg/careers/social-service-careers/"
+      ]
+    ]
+  },
+  "nonprofit_manager": {
+    "stages": [
+      [
+        "Choose training",
+        "Build nonprofit governance, budgeting, programme delivery and fundraising skills. Start in a programme or operational role."
+      ],
+      [
+        "Practise under guidance",
+        "Practise grant reporting, donor stewardship and volunteer coordination. Learn charity governance requirements where applicable."
+      ],
+      [
+        "Build supervised experience",
+        "Lead a small funded project and track outcomes, budget variance, risk and safeguarding actions alongside activities."
+      ],
+      [
+        "Apply within your scope",
+        "Move into management as you gain accountability for people and budgets; use board and sector guidance to plan growth."
+      ]
+    ],
+    "do": "Maintain clear funding restrictions and reporting records.",
+    "dont": "Avoid expanding programmes without capacity, outcomes or funding.",
+    "sources": [
+      [
+        "NCSS social service careers",
+        "https://www.ncss.gov.sg/careers/social-service-careers/"
+      ]
+    ]
+  },
+  "career_coach": {
+    "stages": [
+      [
+        "Choose training",
+        "Learn career development theory, labour-market research and client-centred interviewing through training and supervised exposure."
+      ],
+      [
+        "Practise under guidance",
+        "Practise goal setting, skills translation and job-search planning. A relevant career development credential can support some posts."
+      ],
+      [
+        "Build supervised experience",
+        "Create anonymised coaching plans and referral pathways; track whether clients complete concrete next actions."
+      ],
+      [
+        "Apply within your scope",
+        "Seek employability support or career advisory roles with supervision, and follow standards for client records and scope."
+      ]
+    ],
+    "do": "Keep recommendations within the client’s priorities and constraints.",
+    "dont": "Avoid guaranteeing a placement or inferring suitability without evidence.",
+    "sources": [
+      [
+        "NCSS social service careers",
+        "https://www.ncss.gov.sg/careers/social-service-careers/"
+      ]
+    ]
+  },
+  "journalist": {
+    "stages": [
+      [
+        "Build foundations",
+        "Study reporting, writing and media ethics; practise interviewing, background research and verification using public records."
+      ],
+      [
+        "Practise the workflow",
+        "Pitch a beat and build source relationships. Learn fact-checking, attribution and editorial review for sensitive material."
+      ],
+      [
+        "Make portfolio evidence",
+        "Publish a portfolio of reported pieces with original interviews, evidence and corrections if needed."
+      ],
+      [
+        "Find a first role",
+        "Seek internships, newsroom trainee or stringer opportunities. Show news judgement and the ability to meet deadlines."
+      ]
+    ],
+    "do": "Give relevant parties a fair opportunity to respond.",
+    "dont": "Avoid reusing online claims without source verification.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ]
+    ]
+  },
+  "content_creator": {
+    "stages": [
+      [
+        "Build foundations",
+        "Choose a niche and audience; develop scripting, filming, audio, captions and a sustainable publishing rhythm."
+      ],
+      [
+        "Practise the workflow",
+        "Use editing tools and a simple production plan. Learn copyright, consent and clear disclosure for paid partnerships."
+      ],
+      [
+        "Make portfolio evidence",
+        "Publish a themed series and evaluate retention, accessibility, production time and whether it serves the audience."
+      ],
+      [
+        "Find a first role",
+        "Pitch sample work to brands or employers with format, audience metrics and usage terms; plan independent income carefully."
+      ]
+    ],
+    "do": "Disclose sponsorships and agree who owns assets.",
+    "dont": "Avoid copying trending material without permission or context.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ]
+    ]
+  },
+  "copywriter": {
+    "stages": [
+      [
+        "Build foundations",
+        "Practise audience analysis, positioning and writing clearly across web, ads and email; learn editing and plain language."
+      ],
+      [
+        "Practise the workflow",
+        "Use briefs and message hierarchies to create variants. Understand basic search intent and claims substantiation."
+      ],
+      [
+        "Make portfolio evidence",
+        "Build several case studies showing the brief, different versions, editing rationale and any measured outcomes."
+      ],
+      [
+        "Find a first role",
+        "Apply for junior agency or in-house roles or pitch freelance samples suited to sector, channel and audience."
+      ]
+    ],
+    "do": "Verify evidence behind specific product claims.",
+    "dont": "Avoid padding a portfolio with indistinguishable samples.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ]
+    ]
+  },
+  "editor": {
+    "stages": [
+      [
+        "Build foundations",
+        "Build grammar, structure, fact-checking and house style skills. Choose publishing, news or digital content as a focus."
+      ],
+      [
+        "Practise the workflow",
+        "Practise developmental editing, copyediting and proofing with track changes, style sheets and production schedules."
+      ],
+      [
+        "Make portfolio evidence",
+        "Prepare before-and-after samples and an editor’s note explaining judgement, tone changes and verification decisions."
+      ],
+      [
+        "Find a first role",
+        "Seek editorial assistant, production editor or content quality roles; show accuracy and respectful author communication."
+      ]
+    ],
+    "do": "Record agreed changes and check facts independently.",
+    "dont": "Avoid rewriting away the author’s intent or voice.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ]
+    ]
+  },
+  "pr_specialist": {
+    "stages": [
+      [
+        "Build foundations",
+        "Learn media relations, stakeholder mapping and writing for public communications. Track relevant news in Singapore."
+      ],
+      [
+        "Practise the workflow",
+        "Practise press releases, Q&As, briefing notes and response plans, including approval and monitoring workflows."
+      ],
+      [
+        "Make portfolio evidence",
+        "Design a small campaign with messaging, outreach and evaluation tied to a reputation or engagement objective."
+      ],
+      [
+        "Find a first role",
+        "Apply for communications assistant or agency account roles. Show writing samples and how you handled revisions."
+      ]
+    ],
+    "do": "Check approvals, facts and spokesperson availability.",
+    "dont": "Avoid pitching unverified claims or using reach as the only outcome.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ]
+    ]
+  },
+  "social_media_manager": {
+    "stages": [
+      [
+        "Build foundations",
+        "Learn audience strategy, channel policies and analytics; build habits for moderation and accessible content."
+      ],
+      [
+        "Practise the workflow",
+        "Practise a content calendar, short-form production, paid promotion basics and comment escalation with sample scenarios."
+      ],
+      [
+        "Make portfolio evidence",
+        "Publish or simulate a series and show engagement quality, conversion or service-response outcomes with limitations."
+      ],
+      [
+        "Find a first role",
+        "Target social media executive or community manager roles with a portfolio showing strategy, production and reporting."
+      ]
+    ],
+    "do": "Set a moderation and escalation plan before launch.",
+    "dont": "Avoid counting vanity metrics without context or objective.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ]
+    ]
+  },
+  "broadcaster": {
+    "stages": [
+      [
+        "Build foundations",
+        "Choose radio, television or digital audio. Train in voice, scriptwriting, interviewing and production fundamentals."
+      ],
+      [
+        "Practise the workflow",
+        "Practise studio or remote recording, audio editing, timing and verification for live or recorded material."
+      ],
+      [
+        "Make portfolio evidence",
+        "Produce an interview and a timed segment; build a demo reel and show technical credits and editorial checks."
+      ],
+      [
+        "Find a first role",
+        "Apply for production assistant, presenter trainee or newsroom audio roles; seek supervised studio or community experience."
+      ]
+    ],
+    "do": "Check cue sheets, pronunciations and recording consent.",
+    "dont": "Avoid presenting live claims without verification or producer review.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ]
+    ]
+  },
+  "translator": {
+    "stages": [
+      [
+        "Build foundations",
+        "Develop high proficiency in both languages, subject terminology and research habits. Choose a domain and target writing style."
+      ],
+      [
+        "Practise the workflow",
+        "Learn translation memory and termbases; practise bilingual proofreading, quality checks and confidentiality safeguards."
+      ],
+      [
+        "Make portfolio evidence",
+        "Build parallel sample translations with terminology notes and feedback from a proficient reviewer."
+      ],
+      [
+        "Find a first role",
+        "Apply to agencies or in-house teams. Check acceptance rules for official documents and refer work that needs certification."
+      ]
+    ],
+    "do": "Protect private text and document terminology choices.",
+    "dont": "Avoid relying on machine translation without qualified review.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ]
+    ]
+  },
+  "technical_writer": {
+    "stages": [
+      [
+        "Build foundations",
+        "Learn task-based writing, information architecture, editing and a domain such as software or product operations."
+      ],
+      [
+        "Practise the workflow",
+        "Practise Markdown, Git, diagrams and accessible examples. Learn how to interview specialists and work from reliable source material."
+      ],
+      [
+        "Make portfolio evidence",
+        "Build an onboarding guide, troubleshooting page or API tutorial and validate each procedural step with a user."
+      ],
+      [
+        "Find a first role",
+        "Apply for documentation, content design or junior technical writing roles with testable samples and clean revision history."
+      ]
+    ],
+    "do": "Test instructions in the same conditions as the reader.",
+    "dont": "Avoid copying developer jargon without explaining required context.",
+    "sources": [
+      [
+        "IMDA and SkillsFuture media framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
+      ]
+    ]
+  },
+  "civil_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study civil engineering through a relevant diploma or degree. Check PEB academic requirements if planning professional registration."
+      ],
+      [
+        "Build core skills",
+        "Learn structural or geotechnical fundamentals, CAD/BIM and technical reporting. Practise documenting design assumptions and checks."
+      ],
+      [
+        "Get supervised experience",
+        "Complete site or consultancy experience under supervision. Keep a log of calculations, inspections and safety decisions."
+      ],
+      [
+        "Enter the sector",
+        "Apply for graduate or assistant engineering roles; review the PEB experience and examination route before signing regulated work."
+      ]
+    ],
+    "do": "Keep evidence of supervised design and site experience.",
+    "dont": "Avoid treating an engineering degree as authority to sign regulated work.",
+    "sources": [
+      [
+        "PEB registration requirements",
+        "https://www1.peb.gov.sg/peregistration/requirements/"
+      ],
+      [
+        "Built Environment skills framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_be_guide_to_occupations_and_skills_2020.pdf"
+      ]
+    ]
+  },
+  "quantity_surveyor": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study quantity surveying, construction economics or a related built-environment route; learn how construction contracts work."
+      ],
+      [
+        "Build core skills",
+        "Practise measurement, cost plans, estimating and tender comparison using spreadsheets and drawings or BIM take-offs."
+      ],
+      [
+        "Get supervised experience",
+        "Produce a cost plan and a variation assessment with contract references, quantities and transparent assumptions."
+      ],
+      [
+        "Enter the sector",
+        "Seek assistant QS, cost consultant or contractor roles, building an evidence log of valuation and tender experience."
+      ]
+    ],
+    "do": "Reconcile estimates to drawings, scope and exclusions.",
+    "dont": "Avoid quoting provisional quantities as verified take-offs.",
+    "sources": [
+      [
+        "Built Environment skills framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_be_guide_to_occupations_and_skills_2020.pdf"
+      ]
+    ]
+  },
+  "urban_planner": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study urban planning, geography, architecture or a related field. Learn how Singapore’s planning system operates."
+      ],
+      [
+        "Build core skills",
+        "Practise GIS, spatial analysis, policy reading and inclusive public engagement. Review URA plans and planning resources."
+      ],
+      [
+        "Get supervised experience",
+        "Develop a small district plan supported by evidence on land use, mobility, environment and community needs."
+      ],
+      [
+        "Enter the sector",
+        "Apply for planning assistant, research or graduate roles. Compare relevant professional or postgraduate routes for longer-term practice."
+      ]
+    ],
+    "do": "Explain how trade-offs affect different communities.",
+    "dont": "Avoid proposing changes without checking land-use policy and transport impacts.",
+    "sources": [
+      [
+        "URA Master Plan",
+        "https://www.ura.gov.sg/land-planning/master-plan/"
+      ],
+      [
+        "Built Environment skills framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_be_guide_to_occupations_and_skills_2020.pdf"
+      ]
+    ]
+  },
+  "landscape_architect": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Consider landscape architecture or design education; learn site analysis, planting design, ecology and spatial composition."
+      ],
+      [
+        "Build core skills",
+        "Practise CAD, visualisation, grading concepts, drainage coordination and Singapore-appropriate planting strategies."
+      ],
+      [
+        "Get supervised experience",
+        "Develop a landscape scheme with maintenance needs, accessibility, site conditions and measurable environmental objectives."
+      ],
+      [
+        "Enter the sector",
+        "Seek studio or public-realm internships and junior roles. Check professional accreditation routes and practice expectations."
+      ]
+    ],
+    "do": "Integrate maintenance, habitat value and real site conditions.",
+    "dont": "Avoid detailing visually attractive planting that cannot thrive on site.",
+    "sources": [
+      [
+        "Singapore Landscape skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/landscape"
+      ],
+      [
+        "Built Environment skills framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_be_guide_to_occupations_and_skills_2020.pdf"
+      ]
+    ]
+  },
+  "construction_manager": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study construction management or pursue a technical route through site supervision; learn sequencing and procurement."
+      ],
+      [
+        "Build core skills",
+        "Practise scheduling, site reporting, BIM coordination and permit workflows under experienced supervisors."
+      ],
+      [
+        "Get supervised experience",
+        "Lead a small package with documented safety planning, progress checks, quality inspections and variation controls."
+      ],
+      [
+        "Enter the sector",
+        "Move from assistant site roles into package management. Confirm applicable workplace safety training and employer requirements."
+      ]
+    ],
+    "do": "Escalate safety issues and maintain accurate site records.",
+    "dont": "Avoid doing higher-risk site work without required training or authorisation.",
+    "sources": [
+      [
+        "Workplace safety skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/wsh"
+      ],
+      [
+        "Built Environment skills framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_be_guide_to_occupations_and_skills_2020.pdf"
+      ]
+    ]
+  },
+  "property_manager": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Learn facilities operations, service contracts, maintenance budgets and stakeholder communication in a built-environment route."
+      ],
+      [
+        "Build core skills",
+        "Practise preventive maintenance schedules, contractor oversight, fault logs and service-level measures using sample records."
+      ],
+      [
+        "Get supervised experience",
+        "Build a facilities handover and budget case with risk priorities, records of response times and tenant communication."
+      ],
+      [
+        "Enter the sector",
+        "Seek property executive or facilities coordinator roles; learn applicable legislation and building requirements for your employer."
+      ]
+    ],
+    "do": "Keep asset, inspection and contractor records current.",
+    "dont": "Avoid confusing facilities management work with licensed estate agency activity.",
+    "sources": [
+      [
+        "Built Environment skills framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_be_guide_to_occupations_and_skills_2020.pdf"
+      ]
+    ]
+  },
+  "mechanical_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study mechanical engineering through a diploma or degree. Build mechanics, materials, thermodynamics and drawing fundamentals."
+      ],
+      [
+        "Build technical depth",
+        "Practise CAD, tolerances, design for manufacture, test planning and interpreting data. Choose a product or plant focus."
+      ],
+      [
+        "Get supervised experience",
+        "Build and test a mechanical prototype or support a supervised plant project; record trade-offs, safety and failure analysis."
+      ],
+      [
+        "Enter the sector",
+        "Apply for graduate design, manufacturing or maintenance roles. Check PEB pathways if your intended work requires registration."
+      ]
+    ],
+    "do": "Design with tolerances, maintenance and safety in mind.",
+    "dont": "Avoid claiming simulation results are equivalent to physical validation.",
+    "sources": [
+      [
+        "PEB registration requirements",
+        "https://www1.peb.gov.sg/peregistration/requirements/"
+      ],
+      [
+        "Engineering Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
+      ]
+    ]
+  },
+  "semiconductor_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study electronics, materials or related engineering. Learn semiconductor devices, wafer process flow and cleanroom principles."
+      ],
+      [
+        "Build technical depth",
+        "Choose process, equipment, product or test work. Practise statistical process control, data analysis and troubleshooting on public data."
+      ],
+      [
+        "Get supervised experience",
+        "Complete a supervised lab or fab placement and document a yield or test-quality case within confidentiality rules."
+      ],
+      [
+        "Enter the sector",
+        "Apply to Singapore fab, equipment or assembly/test roles. Learn role-specific tools and safety protocols under employer training."
+      ]
+    ],
+    "do": "Show disciplined measurement and root-cause thinking.",
+    "dont": "Avoid disclosing sensitive process details from a placement.",
+    "sources": [
+      [
+        "Electronics skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/electronics"
+      ],
+      [
+        "Engineering Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
+      ]
+    ]
+  },
+  "electrical_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study electrical or electronics engineering. Learn circuits, power or signals, component selection and technical documentation."
+      ],
+      [
+        "Build technical depth",
+        "Choose a power, electronics or controls track. Practise CAD, simulation, testing and reading applicable standards."
+      ],
+      [
+        "Get supervised experience",
+        "Develop a supervised project with schematics, a test plan and failure analysis; document how safety affected design choices."
+      ],
+      [
+        "Enter the sector",
+        "Apply for graduate design or project roles. Check PEB or EMA authorisation pathways where your work scope requires them."
+      ]
+    ],
+    "do": "Verify requirements and testing with a competent supervisor.",
+    "dont": "Avoid performing electrical installation work without the necessary authority.",
+    "sources": [
+      [
+        "Electronics skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/electronics"
+      ],
+      [
+        "PEB registration requirements",
+        "https://www1.peb.gov.sg/peregistration/requirements/"
+      ],
+      [
+        "Engineering Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
+      ]
+    ]
+  },
+  "chemical_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study chemical or process engineering and build balances, thermodynamics, process control and plant safety foundations."
+      ],
+      [
+        "Build technical depth",
+        "Practise process simulation, interpreting drawings, shift documentation and basic process risk review through supervised coursework."
+      ],
+      [
+        "Get supervised experience",
+        "Develop a design or supervised plant project with assumptions, operating limits and analytical evidence suitable for sharing."
+      ],
+      [
+        "Enter the sector",
+        "Target process, production or process-safety graduate roles in Singapore. Learn site procedures before taking operational responsibility."
+      ]
+    ],
+    "do": "Make safety, environmental impacts and operating limits visible.",
+    "dont": "Avoid handling process hazards outside formal training and authorisation.",
+    "sources": [
+      [
+        "Energy and Chemicals skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/energyandchemicals"
+      ],
+      [
+        "Engineering Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
+      ]
+    ]
+  },
+  "biomedical_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study biomedical, mechanical or electronic engineering. Learn devices, instrumentation, user needs and quality system basics."
+      ],
+      [
+        "Build technical depth",
+        "Practise translating requirements into verification and usability tests; read HSA medical device guidance when relevant."
+      ],
+      [
+        "Get supervised experience",
+        "Build a non-clinical device prototype or complete a supervised placement, with traceable requirements and documented testing."
+      ],
+      [
+        "Enter the sector",
+        "Seek device product, quality, service or verification roles. Ask which industry standards and responsibilities apply to the position."
+      ]
+    ],
+    "do": "Keep requirements and test evidence traceable.",
+    "dont": "Avoid making clinical or regulatory claims outside your role.",
+    "sources": [
+      [
+        "Biopharma Manufacturing skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/biopharmmfg"
+      ],
+      [
+        "Engineering Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
+      ]
+    ]
+  },
+  "aerospace_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study aerospace, mechanical or electrical engineering. Learn airworthiness concepts, structures and systems fundamentals."
+      ],
+      [
+        "Build technical depth",
+        "Practice CAD, engineering documentation, fault analysis and configuration control. Choose design, maintenance support or systems."
+      ],
+      [
+        "Get supervised experience",
+        "Complete an aerospace placement or a design case with test evidence, assumptions and a controlled revision history."
+      ],
+      [
+        "Enter the sector",
+        "Apply for graduate roles in Singapore’s aerospace sector; check CAAS licensing independently if pursuing licensed maintenance."
+      ]
+    ],
+    "do": "Keep records that support airworthiness decisions.",
+    "dont": "Avoid assuming an aerospace degree is a maintenance licence.",
+    "sources": [
+      [
+        "Aerospace skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/aero"
+      ],
+      [
+        "Engineering Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
+      ]
+    ]
+  },
+  "marine_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study marine, mechanical or offshore engineering. Separate shore-based design and maintenance from seagoing officer routes."
+      ],
+      [
+        "Build technical depth",
+        "Learn marine propulsion and auxiliary systems, maintenance planning and risk assessment through supervised study."
+      ],
+      [
+        "Get supervised experience",
+        "Complete a vessel, shipyard or equipment placement with safe exposure and documented inspection or maintenance evidence."
+      ],
+      [
+        "Enter the sector",
+        "Apply for shore-based graduate or technical roles; verify MPA certification and sea-service requirements for any seagoing route."
+      ]
+    ],
+    "do": "Check vessel safety rules and your intended career stream.",
+    "dont": "Avoid treating a shore-based qualification as officer certification.",
+    "sources": [
+      [
+        "Marine and Offshore skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/marineandoffshore"
+      ],
+      [
+        "Engineering Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
+      ]
+    ]
+  },
+  "manufacturing_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study mechanical, manufacturing or industrial engineering; learn drawings, process capability and work measurement."
+      ],
+      [
+        "Build technical depth",
+        "Practise quality tools, root-cause analysis, statistical process control and equipment or production data reporting."
+      ],
+      [
+        "Get supervised experience",
+        "Complete a supervised plant project measuring yield, downtime or cycle time; document safety, cost and process controls."
+      ],
+      [
+        "Enter the sector",
+        "Apply for graduate manufacturing, quality or process improvement roles and learn employer-specific manufacturing systems."
+      ]
+    ],
+    "do": "Measure reliability and safety with output.",
+    "dont": "Avoid changing production controls without validation and approval.",
+    "sources": [
+      [
+        "Precision Engineering skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/pe"
+      ],
+      [
+        "Engineering Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
+      ]
+    ]
+  },
+  "energy_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study power, mechanical or energy engineering. Learn energy balances, measurement, efficiency and systems fundamentals."
+      ],
+      [
+        "Build technical depth",
+        "Choose buildings, utilities or renewables. Practise modelling, baseline measurement and technical-economic comparison."
+      ],
+      [
+        "Get supervised experience",
+        "Build a supervised audit or energy model using real or public data that shows savings assumptions and verification methods."
+      ],
+      [
+        "Enter the sector",
+        "Apply for graduate utilities, energy services or facilities roles. Check competency or licensing routes relevant to your scope."
+      ]
+    ],
+    "do": "Show uncertainty and how savings will be measured.",
+    "dont": "Avoid claiming savings from uncontrolled before-and-after comparisons.",
+    "sources": [
+      [
+        "Energy and Power skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/energyandpower"
+      ],
+      [
+        "Engineering Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
+      ]
+    ]
+  },
+  "automation_engineer": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study mechatronics, controls or electrical engineering. Learn sensors, actuators, interlocks and control fundamentals."
+      ],
+      [
+        "Build technical depth",
+        "Practise PLC and HMI programming in simulation, industrial networking, fault diagnosis and controlled documentation."
+      ],
+      [
+        "Get supervised experience",
+        "Build a simulator or supervised system with alarms, a safe test plan and a commissioning checklist reviewed by a mentor."
+      ],
+      [
+        "Enter the sector",
+        "Target controls, integration or manufacturing graduate roles. Learn site procedures and required safety authorisations."
+      ]
+    ],
+    "do": "Include failure modes and sign-off steps in commissioning evidence.",
+    "dont": "Avoid bypassing interlocks or testing unauthorised equipment.",
+    "sources": [
+      [
+        "Precision Engineering skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/pe"
+      ],
+      [
+        "Engineering Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
+      ]
+    ]
+  },
+  "research_scientist": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Choose a research area and study the relevant science or engineering degree. Compare postgraduate requirements for target roles."
+      ],
+      [
+        "Build core methods",
+        "Build statistics, scientific writing, responsible data management and literature review habits through supervised research."
+      ],
+      [
+        "Get supervised experience",
+        "Complete a supervised project with a question, documented methods, ethical approvals where needed and reproducible analysis."
+      ],
+      [
+        "Enter the profession",
+        "Consider research assistant roles or funded postgraduate training, depending on the discipline and typical entry requirements."
+      ]
+    ],
+    "do": "Discuss mentoring, funding and expected outputs before committing.",
+    "dont": "Avoid assuming every research career requires the same degree.",
+    "sources": [
+      [
+        "SkillsFuture Work-Study Degree",
+        "https://www.skillsfuture.gov.sg/workstudy/wsdeg"
+      ]
+    ]
+  },
+  "chemist": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study chemistry or a related degree. Learn quantitative analysis and laboratory safety through supervised coursework."
+      ],
+      [
+        "Build core methods",
+        "Choose analytical, materials or quality work; practise reviewing instrumentation data, controls and quality documentation."
+      ],
+      [
+        "Get supervised experience",
+        "Complete supervised lab experience and produce a report covering uncertainty, calibration records and traceability."
+      ],
+      [
+        "Enter the profession",
+        "Apply for laboratory analyst, quality control or assistant chemist roles, depending on sector and education."
+      ]
+    ],
+    "do": "Check data integrity and reporting limits with supervisors.",
+    "dont": "Avoid operating unfamiliar equipment outside approved procedures.",
+    "sources": [
+      [
+        "Energy and Chemicals skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/energyandchemicals"
+      ],
+      [
+        "SkillsFuture Work-Study Degree",
+        "https://www.skillsfuture.gov.sg/workstudy/wsdeg"
+      ]
+    ]
+  },
+  "biomedical_scientist": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study biomedical science or a related qualification. Distinguish research and industry work from regulated clinical roles."
+      ],
+      [
+        "Build core methods",
+        "Build research literacy, statistics, data stewardship, biosafety awareness and quality documentation through taught study."
+      ],
+      [
+        "Get supervised experience",
+        "Seek supervised research or industry placement; document project contribution and communicate results without confidential details."
+      ],
+      [
+        "Enter the profession",
+        "Apply for research assistant or quality-track roles, or consider postgraduate study if your target asks for it."
+      ]
+    ],
+    "do": "Check the real job’s scope and qualifications before applying.",
+    "dont": "Avoid claiming clinical practice credentials from a research qualification.",
+    "sources": [
+      [
+        "Biopharma Manufacturing skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/biopharmmfg"
+      ],
+      [
+        "SkillsFuture Work-Study Degree",
+        "https://www.skillsfuture.gov.sg/workstudy/wsdeg"
+      ]
+    ]
+  },
+  "food_scientist": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study food science or technology. Learn food chemistry, sensory evaluation, product development and food safety fundamentals."
+      ],
+      [
+        "Build core methods",
+        "Practise quality documentation, consumer research and interpreting Singapore food labelling and safety guidance."
+      ],
+      [
+        "Get supervised experience",
+        "Complete a supervised product or quality project and document sensory evidence, validated claims and packaging decisions."
+      ],
+      [
+        "Enter the profession",
+        "Seek product development, QA or food manufacturing trainee roles; follow employer and Singapore Food Agency requirements."
+      ]
+    ],
+    "do": "Connect product decisions to safety, quality and consumer evidence.",
+    "dont": "Avoid making unsupported nutrition or shelf-life claims.",
+    "sources": [
+      [
+        "Food Manufacturing skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/foodmfg"
+      ],
+      [
+        "SkillsFuture Work-Study Degree",
+        "https://www.skillsfuture.gov.sg/workstudy/wsdeg"
+      ]
+    ]
+  },
+  "materials_scientist": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Study materials science, physics or engineering. Learn how composition, structure, processing and properties connect."
+      ],
+      [
+        "Build core methods",
+        "Choose metals, polymers, ceramics or electronic materials. Practise data interpretation, failure analysis and documentation."
+      ],
+      [
+        "Get supervised experience",
+        "Build a supervised materials selection or investigation case with measured properties, constraints and trade-offs."
+      ],
+      [
+        "Enter the profession",
+        "Apply for research, quality, characterisation or failure analysis roles; consider graduate study for research-intensive posts."
+      ]
+    ],
+    "do": "Explain where the data supports a conclusion and where it does not.",
+    "dont": "Avoid extrapolating test results beyond the conditions tested.",
+    "sources": [
+      [
+        "Precision Engineering skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/pe"
+      ],
+      [
+        "SkillsFuture Work-Study Degree",
+        "https://www.skillsfuture.gov.sg/workstudy/wsdeg"
+      ]
+    ]
+  },
+  "clinical_research": {
+    "stages": [
+      [
+        "Choose a study route",
+        "Pursue a relevant life science or healthcare qualification. Learn clinical study terminology, ethics and good clinical practice."
+      ],
+      [
+        "Build core methods",
+        "Practise document control, scheduling, data quality and privacy. Seek hospital or trial-office work within approved scope."
+      ],
+      [
+        "Get supervised experience",
+        "Support a supervised research project and learn how approvals, reporting and participant protections are documented."
+      ],
+      [
+        "Enter the profession",
+        "Apply for clinical research coordinator or assistant roles and check employer-specific training and certification expectations."
+      ]
+    ],
+    "do": "Escalate deviations and protect participant confidentiality.",
+    "dont": "Avoid accessing participant data or taking on clinical duties without authorisation.",
+    "sources": [
+      [
+        "HSA clinical trial regulatory overview",
+        "https://www.hsa.gov.sg/other-regulations/clinical-trials/overview/"
+      ],
+      [
+        "SkillsFuture Work-Study Degree",
+        "https://www.skillsfuture.gov.sg/workstudy/wsdeg"
+      ]
+    ]
+  },
+  "sustainability": {
+    "stages": [
+      [
+        "Build foundations",
+        "Build knowledge of climate, resource efficiency, governance and reporting through environmental, engineering or business study."
+      ],
+      [
+        "Learn practical methods",
+        "Practise greenhouse-gas inventory fundamentals, source checking and scenario analysis. Learn which disclosures apply in your sector."
+      ],
+      [
+        "Prove the work",
+        "Create a sustainability proposal with a baseline, actions, costs and evidence of expected outcomes."
+      ],
+      [
+        "Enter the profession",
+        "Apply for sustainability analyst or coordinator roles. Compare corporate, operations and advisory work before specialising."
+      ]
+    ],
+    "do": "State reporting boundaries and assumptions clearly.",
+    "dont": "Avoid presenting an unverified target as achieved impact.",
+    "sources": [
+      [
+        "SGX sustainability reporting guide",
+        "https://rulebook.sgx.com/rulebook/practice-note-7f-sustainability-reporting-guide"
+      ],
+      [
+        "Environmental Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/environmental-services"
+      ]
+    ]
+  },
+  "environmental_scientist": {
+    "stages": [
+      [
+        "Build foundations",
+        "Study environmental science or a related discipline. Build ecology, statistics, GIS and environmental regulation literacy."
+      ],
+      [
+        "Learn practical methods",
+        "Practise field-data quality review, spatial analysis and technical reporting in coursework or supervised projects."
+      ],
+      [
+        "Prove the work",
+        "Support a supervised monitoring or assessment case and explain sampling limits, uncertainty and mitigation options."
+      ],
+      [
+        "Enter the profession",
+        "Seek graduate environment, compliance or research roles. Check role-specific requirements before planning specialisation."
+      ]
+    ],
+    "do": "Report data limitations and fieldwork constraints.",
+    "dont": "Avoid implying that a small dataset establishes a long-term trend.",
+    "sources": [
+      [
+        "NParks conservation masterplan",
+        "https://www.nparks.gov.sg/nature/nature-conservation-masterplan"
+      ],
+      [
+        "Environmental Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/environmental-services"
+      ]
+    ]
+  },
+  "marine_biologist": {
+    "stages": [
+      [
+        "Build foundations",
+        "Study biology, ecology or marine science. Develop field observation, scientific writing and conservation fundamentals."
+      ],
+      [
+        "Learn practical methods",
+        "Practise GIS and statistics with public marine datasets, and review Singapore coastal habitats and conservation guidance."
+      ],
+      [
+        "Prove the work",
+        "Join a supervised conservation or research placement; document survey interpretation, data quality and limitations."
+      ],
+      [
+        "Enter the profession",
+        "Apply to research, conservation or environmental assessment roles and check when postgraduate training is expected."
+      ]
+    ],
+    "do": "Follow permissions, habitat protection and team safety guidance.",
+    "dont": "Avoid collecting organisms independently or disturbing protected sites.",
+    "sources": [
+      [
+        "NParks conservation masterplan",
+        "https://www.nparks.gov.sg/nature/nature-conservation-masterplan"
+      ],
+      [
+        "Environmental Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/environmental-services"
+      ]
+    ]
+  },
+  "agritech": {
+    "stages": [
+      [
+        "Build foundations",
+        "Study engineering, agriculture or food systems. Learn farm economics, sensor data and operations fundamentals."
+      ],
+      [
+        "Learn practical methods",
+        "Compare growing environments, resource monitoring and data dashboards through supervised projects or coursework."
+      ],
+      [
+        "Prove the work",
+        "Build a safe demonstration for energy, water or yield monitoring using public or non-sensitive data."
+      ],
+      [
+        "Enter the profession",
+        "Seek farm operations, data or equipment roles and check Singapore Food Agency licensing requirements when relevant."
+      ]
+    ],
+    "do": "Measure costs and reliability together with productivity.",
+    "dont": "Avoid claiming pilot results represent full-scale production.",
+    "sources": [
+      [
+        "Environmental Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/environmental-services"
+      ]
+    ]
+  },
+  "wildlife_keeper": {
+    "stages": [
+      [
+        "Build foundations",
+        "Explore animal care education or supervised volunteer experience. Learn welfare, observation and work routines."
+      ],
+      [
+        "Learn practical methods",
+        "Practise accurate records, hygiene awareness, visitor communication and emergency reporting through formal training."
+      ],
+      [
+        "Prove the work",
+        "Develop supervised experience with qualified keepers and document reliability, safe practice and welfare observations."
+      ],
+      [
+        "Enter the profession",
+        "Apply for animal care assistant or trainee roles. Check employer requirements and realise work includes routine physical tasks."
+      ]
+    ],
+    "do": "Follow animal welfare, biosecurity and supervisor instructions.",
+    "dont": "Avoid approaching or handling animals without explicit training and authority.",
+    "sources": [
+      [
+        "NParks conservation masterplan",
+        "https://www.nparks.gov.sg/nature/nature-conservation-masterplan"
+      ],
+      [
+        "Environmental Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/environmental-services"
+      ]
+    ]
+  },
+  "esg_analyst": {
+    "stages": [
+      [
+        "Build foundations",
+        "Study finance, sustainability or data analysis. Learn ESG metrics, corporate disclosures and materiality concepts."
+      ],
+      [
+        "Learn practical methods",
+        "Practise reviewing annual reports, reconciling measures and tracing reported claims to evidence; learn SGX reporting context."
+      ],
+      [
+        "Prove the work",
+        "Build a comparative company report using public data with methodology, uncertainty and explicit data gaps."
+      ],
+      [
+        "Enter the profession",
+        "Seek entry ESG, investment research or disclosure support roles. Deepen sector knowledge before selecting optional credentials."
+      ]
+    ],
+    "do": "Separate company disclosures from independently verified results.",
+    "dont": "Avoid treating third-party scores as complete or directly comparable.",
+    "sources": [
+      [
+        "SGX sustainability reporting guide",
+        "https://rulebook.sgx.com/rulebook/practice-note-7f-sustainability-reporting-guide"
+      ],
+      [
+        "Environmental Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/environmental-services"
+      ]
+    ]
+  },
+  "chef": {
+    "stages": [
+      [
+        "Check training and entry",
+        "Compare culinary training, work-study and supervised kitchen routes. Check food handler training required by SFA."
+      ],
+      [
+        "Practise the work",
+        "Practise station organisation, food safety, basic cooking, portions and timing with supervision in a working kitchen."
+      ],
+      [
+        "Build work evidence",
+        "Build a menu or service case with yields, ingredient cost, hygiene checks and feedback from supervisors."
+      ],
+      [
+        "Enter the industry",
+        "Apply for commis or trainee roles. Rotate stations, log feedback and move to supervision only after reliable service experience."
+      ]
+    ],
+    "do": "Check allergens, quality and safe handling on every shift.",
+    "dont": "Avoid treating a cooking course as a substitute for service experience.",
+    "sources": [
+      [
+        "SFA food handler requirements",
+        "https://www.sfa.gov.sg/food-handler-hygiene-officer/requirements-for-food-handler-hygiene-officer/requirements-for-food-handlers"
+      ],
+      [
+        "Food Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/food-services"
+      ],
+      [
+        "Tourism skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/tourism"
+      ]
+    ]
+  },
+  "hospitality_manager": {
+    "stages": [
+      [
+        "Check training and entry",
+        "Study hospitality or enter through guest service or operations. Learn front-office, housekeeping and revenue fundamentals."
+      ],
+      [
+        "Practise the work",
+        "Practise property management systems, service recovery, staffing forecasts and cross-department handoffs."
+      ],
+      [
+        "Build work evidence",
+        "Run a service improvement project with guest feedback, occupancy or quality metrics and clear follow-through."
+      ],
+      [
+        "Enter the industry",
+        "Progress from front office or operations supervisor into management. Ask about shift, budget and team responsibilities."
+      ]
+    ],
+    "do": "Develop frontline and back-of-house experience.",
+    "dont": "Avoid chasing occupancy at the expense of service or staff wellbeing.",
+    "sources": [
+      [
+        "Hotel and Accommodation framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/has"
+      ],
+      [
+        "Tourism skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/tourism"
+      ]
+    ]
+  },
+  "event_manager": {
+    "stages": [
+      [
+        "Check training and entry",
+        "Learn event scoping, budgeting, accessibility, programme planning and supplier coordination. Start with small supervised events."
+      ],
+      [
+        "Practise the work",
+        "Build a venue brief, vendor schedule, run sheet and risk plan; check permits, insurance and emergency responsibilities."
+      ],
+      [
+        "Build work evidence",
+        "Deliver a small event and create a debrief with attendance, budget variance, incident handling and attendee feedback."
+      ],
+      [
+        "Enter the industry",
+        "Seek events coordinator, venue or production roles. Grow supplier and event complexity with experience."
+      ]
+    ],
+    "do": "Put responsibilities and contingency plans in writing.",
+    "dont": "Avoid booking major commitments before confirming budgets and permits.",
+    "sources": [
+      [
+        "Tourism skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/tourism"
+      ]
+    ]
+  },
+  "baker": {
+    "stages": [
+      [
+        "Check training and entry",
+        "Explore baking training or a supervised production route. Check applicable food handler training and workplace hygiene rules."
+      ],
+      [
+        "Practise the work",
+        "Practise consistent scaling, timing, dough or batter handling, allergen separation and storage under supervision."
+      ],
+      [
+        "Build work evidence",
+        "Build a product portfolio and cost sheet. Include batch records, yields, quality checks and any packaging requirements."
+      ],
+      [
+        "Enter the industry",
+        "Apply as a bakery assistant or trainee; practise reliable production before specialising in bread, pastry or cake work."
+      ]
+    ],
+    "do": "Label allergens and track batch and yield records.",
+    "dont": "Avoid selling products without checking applicable food business requirements.",
+    "sources": [
+      [
+        "SFA food handler requirements",
+        "https://www.sfa.gov.sg/food-handler-hygiene-officer/requirements-for-food-handler-hygiene-officer/requirements-for-food-handlers"
+      ],
+      [
+        "Food Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/food-services"
+      ],
+      [
+        "Tourism skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/tourism"
+      ]
+    ]
+  },
+  "barista": {
+    "stages": [
+      [
+        "Check training and entry",
+        "Learn safe service, coffee basics, equipment care and customer service. Confirm food handler training for your role."
+      ],
+      [
+        "Practise the work",
+        "Practise consistent drink preparation, setting workflow and quality checks under the cafe’s supervision."
+      ],
+      [
+        "Build work evidence",
+        "Track beverage consistency, service times and feedback across different shifts, including peak service."
+      ],
+      [
+        "Enter the industry",
+        "Apply for trainee or junior barista posts. Add inventory, shift routines and coaching as your skills improve."
+      ]
+    ],
+    "do": "Keep equipment clean and communicate allergen risks.",
+    "dont": "Avoid prioritising latte art over consistent taste and safe service.",
+    "sources": [
+      [
+        "SFA food handler requirements",
+        "https://www.sfa.gov.sg/food-handler-hygiene-officer/requirements-for-food-handler-hygiene-officer/requirements-for-food-handlers"
+      ],
+      [
+        "Food Services skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/food-services"
+      ],
+      [
+        "Tourism skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/tourism"
+      ]
+    ]
+  },
+  "tour_guide": {
+    "stages": [
+      [
+        "Check the licensing route",
+        "Learn Singapore heritage, visitor needs and responsible storytelling. Explore STB tourist guide licensing and approved training."
+      ],
+      [
+        "Learn guiding and research",
+        "Practise route planning, accessibility, timekeeping and audience engagement; verify claims with trusted local sources."
+      ],
+      [
+        "Complete training and assessment",
+        "Prepare a guided itinerary, practise with feedback and complete any required training and assessments for a licence."
+      ],
+      [
+        "Get licensed before paid guiding",
+        "Apply for an STB Tourist Guide Licence where required before guiding for remuneration. Build partnerships and a specialty."
+      ]
+    ],
+    "do": "Keep routes accessible and adapt to visitor needs.",
+    "dont": "Avoid guiding for payment before meeting licensing requirements.",
+    "sources": [
+      [
+        "STB tourist guide licensing",
+        "https://www.stb.gov.sg/licensing-support/licenses/tourist-guide-licence/"
+      ],
+      [
+        "Tourism skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/tourism"
+      ]
+    ]
+  },
+  "flight_attendant": {
+    "stages": [
+      [
+        "Check airline eligibility",
+        "Check airline eligibility and application windows. Build spoken communication, service experience and teamwork evidence."
+      ],
+      [
+        "Prepare your application",
+        "Practise interview examples about care, conflict and judgment. Prepare employer-requested documents and medical information truthfully."
+      ],
+      [
+        "Complete selection",
+        "Apply directly to airline recruitment. Attend employer assessments and complete required safety and service training if selected."
+      ],
+      [
+        "Train before flying",
+        "Train and qualify to the airline’s standards before flying. Build experience in safety, service and irregular schedules."
+      ]
+    ],
+    "do": "Use verified airline recruitment sites.",
+    "dont": "Avoid paying intermediaries who promise a selection outcome.",
+    "sources": [
+      [
+        "Singapore Airlines cabin crew careers",
+        "https://www.singaporeair.com/en_UK/us/careers/cabin-crew-career/"
+      ],
+      [
+        "Air Transport skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/air-transport"
+      ],
+      [
+        "Tourism skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/tourism"
+      ]
+    ]
+  },
+  "travel_consultant": {
+    "stages": [
+      [
+        "Check training and entry",
+        "Learn itinerary planning, fare rules, customer service and destination research. Check sector guidelines for travel agencies."
+      ],
+      [
+        "Practise the work",
+        "Practise travel booking workflows, change conditions and customer communication. Learn data privacy and payment procedures."
+      ],
+      [
+        "Build work evidence",
+        "Build itineraries for distinct budgets and needs; include visa-check prompts, accessibility and rebooking scenarios."
+      ],
+      [
+        "Enter the industry",
+        "Start with a travel agency or reservations team. Verify supplier policies and know when decisions need supervisor approval."
+      ]
+    ],
+    "do": "Explain cancellation and visa conditions clearly.",
+    "dont": "Avoid guaranteeing availability, refunds or entry eligibility.",
+    "sources": [
+      [
+        "Tourism skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/tourism"
+      ]
+    ]
+  },
+  "logistics_manager": {
+    "stages": [
+      [
+        "Check the starting route",
+        "Study logistics, operations or supply chain; learn warehouse flow, transport planning, inventory and delivery metrics."
+      ],
+      [
+        "Practise key operations",
+        "Practise warehouse or transport management system workflows, shipment documentation and capacity planning in spreadsheets."
+      ],
+      [
+        "Build work evidence",
+        "Support a supervised process-improvement project with credible cost, delivery and safety outcomes."
+      ],
+      [
+        "Enter and grow",
+        "Gain experience in dispatch, operations or warehousing roles before moving into supervision or management."
+      ]
+    ],
+    "do": "Measure fulfilment quality and safety alongside cost.",
+    "dont": "Avoid improving dispatch time by bypassing stock or vehicle checks.",
+    "sources": [
+      [
+        "Logistics skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/logistics"
+      ]
+    ]
+  },
+  "supply_chain_analyst": {
+    "stages": [
+      [
+        "Check the starting route",
+        "Learn procurement, inventory, demand planning and logistics fundamentals through business or logistics study."
+      ],
+      [
+        "Practise key operations",
+        "Practise Excel, SQL and visualisation. Learn forecast error, lead-time variability, safety stock and data quality checks."
+      ],
+      [
+        "Build work evidence",
+        "Create a demand or inventory project with assumptions, service-level trade-offs and clear business implications."
+      ],
+      [
+        "Enter and grow",
+        "Apply for planning, inventory or supply chain analytics roles; choose employer-specific ERP skills after foundational work."
+      ]
+    ],
+    "do": "Explain how data limitations affect your recommendation.",
+    "dont": "Avoid judging forecasts purely on aggregate accuracy.",
+    "sources": [
+      [
+        "Logistics skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/logistics"
+      ]
+    ]
+  },
+  "delivery_driver": {
+    "stages": [
+      [
+        "Check the starting route",
+        "Verify the correct Singapore driving licence class, employer or platform requirements, and insurance for the vehicle and work."
+      ],
+      [
+        "Practise key operations",
+        "Learn safe route planning, load checks, delivery records and how to handle returns or failed deliveries."
+      ],
+      [
+        "Build work evidence",
+        "Gain supervised experience where available and track safe handling, reliable delivery and customer feedback."
+      ],
+      [
+        "Enter and grow",
+        "Apply for delivery or dispatch roles. Clarify shift length, vehicle arrangements and who pays running costs before signing."
+      ]
+    ],
+    "do": "Take breaks and follow road and load limits.",
+    "dont": "Avoid rushing deliveries or accepting terms that obscure costs.",
+    "sources": [
+      [
+        "SPF Singapore driving licence",
+        "https://www.police.gov.sg/knowledge-hub/traffic/traffic-matters/singapore-driving-licence"
+      ],
+      [
+        "Logistics skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/logistics"
+      ]
+    ]
+  },
+  "fitness_coach": {
+    "stages": [
+      [
+        "Plan your entry route",
+        "Study exercise fundamentals and safe coaching. Compare fitness qualifications accepted by the intended employer or sport."
+      ],
+      [
+        "Build safe practice",
+        "Develop programme design, cueing, screening and first-aid capability. Check SportSG registration or accreditation for your context."
+      ],
+      [
+        "Show practical experience",
+        "Coach supervised sessions and document consent, progressions and referral decisions; respect privacy and medical scope."
+      ],
+      [
+        "Enter and grow",
+        "Apply to fitness facilities or coaching roles, and check continuing education and insurance requirements for independent work."
+      ]
+    ],
+    "do": "Adapt sessions and refer medical concerns appropriately.",
+    "dont": "Avoid giving medical advice or training beyond your qualifications.",
+    "sources": [
+      [
+        "SportSG National Registry of Coaches",
+        "https://www.sportsingapore.gov.sg/support-resources/national-registry-of-coaches/"
+      ],
+      [
+        "CoachSG development resources",
+        "https://coachsg.sportsingapore.gov.sg/resources"
+      ]
+    ]
+  },
+  "athlete": {
+    "stages": [
+      [
+        "Choose a sport",
+        "Choose a sport and learn the pathway from a recognised local club or national sports association. Establish a performance baseline."
+      ],
+      [
+        "Train with a plan",
+        "Train with qualified coaches and build a sustainable plan for technique, recovery and school or work commitments."
+      ],
+      [
+        "Compete and document",
+        "Compete in recognised events and record progress, feedback and results. Learn the sport’s selection and anti-doping processes."
+      ],
+      [
+        "Review progression",
+        "Seek higher-performance pathways when results align with published criteria; maintain an education or employment plan."
+      ]
+    ],
+    "do": "Prioritise recovery, coaching and a broader career plan.",
+    "dont": "Avoid assuming medal results guarantee funding or a career.",
+    "sources": [
+      [
+        "CoachSG development resources",
+        "https://coachsg.sportsingapore.gov.sg/resources"
+      ]
+    ]
+  },
+  "yoga_instructor": {
+    "stages": [
+      [
+        "Plan your entry route",
+        "Develop a sustained practice and compare teacher training options relevant to the style and employer you want."
+      ],
+      [
+        "Build safe practice",
+        "Study sequencing, cueing, accessibility and basic first aid. Learn how to adapt sessions within your movement teaching scope."
+      ],
+      [
+        "Show practical experience",
+        "Assist or observe experienced teachers, then build supervised teaching hours, feedback and safe modification habits."
+      ],
+      [
+        "Enter and grow",
+        "Seek studio or community teaching work. Verify what training, insurance and emergency procedures a venue requires."
+      ]
+    ],
+    "do": "Offer options and obtain consent before touch-based cues.",
+    "dont": "Avoid giving injury diagnoses or forcing range of motion.",
+    "sources": [
+      [
+        "CoachSG development resources",
+        "https://coachsg.sportsingapore.gov.sg/resources"
+      ]
+    ]
+  },
+  "sports_scientist": {
+    "stages": [
+      [
+        "Plan your entry route",
+        "Study sports science, exercise science or a related degree. Build physiology, biomechanics and research-method foundations."
+      ],
+      [
+        "Build safe practice",
+        "Learn safe athlete assessment, statistical interpretation and reporting through supervised coursework or placement."
+      ],
+      [
+        "Show practical experience",
+        "Complete a performance analysis case using a suitable dataset, and document measurement error, privacy and practical implications."
+      ],
+      [
+        "Enter and grow",
+        "Apply to performance support, research or exercise science roles. Check where more specialised qualifications are required."
+      ]
+    ],
+    "do": "Report measurement limitations and coordinate with coaches.",
+    "dont": "Avoid making clinical claims based on performance data.",
+    "sources": [
+      [
+        "NTU Sport Science and Management",
+        "https://www.ntu.edu.sg/admissions/undergraduate/undergraduate-programme/bachelor-of-science-in-sport-science-management"
+      ],
+      [
+        "CoachSG development resources",
+        "https://coachsg.sportsingapore.gov.sg/resources"
+      ]
+    ]
+  },
+  "esports_player": {
+    "stages": [
+      [
+        "Plan your entry route",
+        "Choose a game and competition circuit. Learn official rules, competitive formats, performance baselines and team communication."
+      ],
+      [
+        "Build safe practice",
+        "Practise with deliberate review, scheduled recovery and a balanced education or employment plan."
+      ],
+      [
+        "Show practical experience",
+        "Join legitimate amateur competitions and track team results, decisions and feedback using match reviews."
+      ],
+      [
+        "Enter and grow",
+        "Explore competitive tryouts and related paths such as coaching, event operations or production; review team terms carefully."
+      ]
+    ],
+    "do": "Use reputable events and review written team terms.",
+    "dont": "Avoid assuming rankings or prize earnings will provide stable income.",
+    "sources": [
+      [
+        "CoachSG development resources",
+        "https://coachsg.sportsingapore.gov.sg/resources"
+      ]
+    ]
+  },
+  "mechanic": {
+    "stages": [
+      [
+        "Choose training",
+        "Explore ITE automotive or employer apprenticeship options. Learn service fundamentals, technical manuals and workshop safety."
+      ],
+      [
+        "Learn under supervision",
+        "Practise tools, inspections and diagnostic documentation under supervision; get appropriate instruction before working on EVs."
+      ],
+      [
+        "Document real practice",
+        "Complete a supervised placement and keep service or fault-diagnosis records that meet workshop quality standards."
+      ],
+      [
+        "Enter the trade",
+        "Apply for trainee automotive technician roles; follow employer training for vehicle types and specialised equipment."
+      ]
+    ],
+    "do": "Record checks before releasing a vehicle.",
+    "dont": "Avoid working on high-voltage vehicle systems without training.",
+    "sources": [
+      [
+        "ITE course prospectus",
+        "https://www.ite.edu.sg/prospectus/"
+      ]
+    ]
+  },
+  "hvac_technician": {
+    "stages": [
+      [
+        "Choose training",
+        "Explore ITE air-conditioning or facilities programmes and apprenticeships. Study refrigeration, ventilation and workplace safety."
+      ],
+      [
+        "Learn under supervision",
+        "Read drawings and maintenance schedules; practise inspections and fault diagnosis under a qualified supervisor."
+      ],
+      [
+        "Document real practice",
+        "Complete supervised service work and build a log of readings, equipment faults and safe handovers."
+      ],
+      [
+        "Enter the trade",
+        "Seek facilities or HVAC technician roles. Confirm task-specific training for refrigerant, electrical or work-at-height activities."
+      ]
+    ],
+    "do": "Follow isolation procedures and verify proper supervision.",
+    "dont": "Avoid handling refrigerants or live circuits beyond authorisation.",
+    "sources": [
+      [
+        "Built Environment skills framework",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_be_guide_to_occupations_and_skills_2020.pdf"
+      ],
+      [
+        "ITE course prospectus",
+        "https://www.ite.edu.sg/prospectus/"
+      ]
+    ]
+  },
+  "carpenter": {
+    "stages": [
+      [
+        "Choose training",
+        "Explore carpentry, joinery, design fabrication or apprenticeship pathways. Learn drawings, measurement and workshop safety."
+      ],
+      [
+        "Learn under supervision",
+        "Practise selecting timber, estimating materials, joinery and quality checks under qualified supervision."
+      ],
+      [
+        "Document real practice",
+        "Build a small approved project and document measurements, finish, tolerances and safe assembly decisions."
+      ],
+      [
+        "Enter the trade",
+        "Apply for workshop or site assistant roles. Confirm required training and build a record of installations and workmanship."
+      ]
+    ],
+    "do": "Measure twice and follow tool and dust-control procedures.",
+    "dont": "Avoid using machinery without instruction or bypassing guards.",
+    "sources": [
+      [
+        "Workplace safety skills framework",
+        "https://www.skillsfuture.gov.sg/skills-framework/wsh"
+      ],
+      [
+        "ITE course prospectus",
+        "https://www.ite.edu.sg/prospectus/"
+      ]
+    ]
+  },
+  "hairstylist": {
+    "stages": [
+      [
+        "Choose training",
+        "Explore hairstyling training or a salon apprenticeship. Learn hair and scalp observation, sanitation and client consultation."
+      ],
+      [
+        "Learn under supervision",
+        "Practise wash, cut, colour and styling under supervision. Follow manufacturer directions and required allergy checks."
+      ],
+      [
+        "Document real practice",
+        "Build a portfolio with client permission and document techniques, consultations and maintenance guidance."
+      ],
+      [
+        "Enter the trade",
+        "Apply for assistant or junior stylist roles and build repeat clients gradually through safe, consistent service."
+      ]
+    ],
+    "do": "Discuss expectations and perform required safety checks.",
+    "dont": "Avoid chemical services without training or consultation.",
+    "sources": [
+      [
+        "ITE Hairdressing and Salon Management",
+        "https://www.ite.edu.sg/course-finder/higher-nitec-in-hairdressing-and-salon-management/"
+      ],
+      [
+        "ITE course prospectus",
+        "https://www.ite.edu.sg/prospectus/"
+      ]
+    ]
+  }
+}

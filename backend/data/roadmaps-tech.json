@@ -1,0 +1,602 @@
+{
+  "software_engineer": {
+    "stages": [
+      [
+        "Programming foundations",
+        "Choose Java, TypeScript or Python for your target roles. Learn data structures, algorithms, debugging, Git, code review and Linux command-line basics."
+      ],
+      [
+        "Build a real application",
+        "Pick one stack, such as Java/Spring Boot with PostgreSQL. Build REST APIs with authentication, validation, SQL queries and migrations. Add a UI if targeting full stack."
+      ],
+      [
+        "Engineering quality",
+        "Write unit and integration tests. Practise CI, dependency updates and secure handling of secrets. Explain how you would debug errors, improve latency and review changes."
+      ],
+      [
+        "Deploy and operate",
+        "Containerise with Docker and deploy to one cloud. Add logs, health checks and a rollback plan. Learn queues, caching or Kubernetes when relevant to the role."
+      ],
+      [
+        "Show your work",
+        "Ship a tested app with setup instructions and an architecture sketch. Practise coding and design interviews and target internships, graduate roles or junior positions."
+      ]
+    ],
+    "do": "Check several Singapore postings for your target stack. Explain your own design decisions and show a deployed project.",
+    "dont": "Avoid collecting frameworks or relying on a certificate alone. Show how you test, deploy and maintain what you build.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA digital economy report",
+        "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-sgde-report-fy2024-2025.pdf"
+      ],
+      [
+        "Singapore software developer role example",
+        "https://www.mycareersfuture.gov.sg/job/software-developer-a-it-software-services-5aad5965eb1c8d5dc95f151c54978198"
+      ]
+    ]
+  },
+  "ai_engineer": {
+    "stages": [
+      [
+        "Build foundations",
+        "Study Python, SQL, Git, probability and statistics. Prepare data reproducibly and write tested code before training or integrating more complex models."
+      ],
+      [
+        "Train and evaluate",
+        "Start with a simple scikit-learn baseline. Use meaningful metrics and held-out data, then learn PyTorch for deep learning where the problem calls for it."
+      ],
+      [
+        "Deploy and monitor",
+        "Package inference as an API with Docker. Set up CI, model and data versioning, service metrics and drift checks. Practise on one cloud or managed platform."
+      ],
+      [
+        "Choose a specialty",
+        "Pick computer vision, language or another domain. For an LLM path, test retrieval and grounding, measure errors, and account for privacy, cost and latency."
+      ],
+      [
+        "Create evidence",
+        "Ship one end-to-end project and document its evaluation, limitations and deployment. Explore AI Singapore's apprenticeship and relevant graduate roles."
+      ]
+    ],
+    "do": "Compare simple models and explain who could be affected when your system fails.",
+    "dont": "Avoid equating prompt-writing with ML engineering or sending sensitive datasets to external services.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "AI Singapore apprenticeship",
+        "https://aisingapore.org/the-ai-apprenticeship-programme/"
+      ]
+    ]
+  },
+  "data_scientist": {
+    "stages": [
+      [
+        "Data and statistics",
+        "Build SQL and Python fluency with pandas. Practise probability, sampling, uncertainty, hypothesis tests and regression on realistic, messy datasets."
+      ],
+      [
+        "Model responsibly",
+        "Compare simple baselines with tree models. Use appropriate validation, guard against leakage and select metrics based on the actual decision and error costs."
+      ],
+      [
+        "Experiments and explanation",
+        "Learn experiment design, confidence intervals and confounding. Present clear charts, limitations and recommendations for a stakeholder who does not code."
+      ],
+      [
+        "Make analysis reproducible",
+        "Version code and environments, separate reusable code from notebooks and add data checks. Learn how models are handed off, monitored and revisited in practice."
+      ],
+      [
+        "Build a case study",
+        "Use a public Singapore dataset or an approved dataset. Explain the question, methods, evaluation and next decision. Look at analyst and junior data science routes."
+      ]
+    ],
+    "do": "Show where your conclusions hold and where more data or a better study design is needed.",
+    "dont": "Avoid presenting correlation as causation or reporting only the best model score.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "AI Singapore apprenticeship",
+        "https://aisingapore.org/the-ai-apprenticeship-programme/"
+      ],
+      [
+        "IMDA digital economy report",
+        "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-sgde-report-fy2024-2025.pdf"
+      ]
+    ]
+  },
+  "data_analyst": {
+    "stages": [
+      [
+        "Start with questions",
+        "Translate a business decision into a clear question and useful metrics. Use Excel or Sheets to clean data, reconcile results and document assumptions."
+      ],
+      [
+        "Query and prepare data",
+        "Learn SQL joins, aggregations, window functions and data validation. Use Python/pandas for repeatable cleaning when spreadsheets are no longer practical."
+      ],
+      [
+        "Create decision-ready views",
+        "Learn one BI tool such as Power BI or Tableau. Build a small data model, define measures clearly and design dashboards that answer specific questions."
+      ],
+      [
+        "Tell a credible story",
+        "Practise trends, rates, segmentation and basic statistics. Explain uncertainty, show where numbers came from and make one concrete recommendation."
+      ],
+      [
+        "Show analysis end to end",
+        "Publish a case study with your SQL, a dashboard and a short decision memo using public or approved data. Explore junior data, reporting and BI roles."
+      ]
+    ],
+    "do": "Cross-check metrics against source data and try your dashboard with its intended users.",
+    "dont": "Avoid dashboard clutter, unexplained metric definitions and guessing when the data is incomplete.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA digital economy report",
+        "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-sgde-report-fy2024-2025.pdf"
+      ],
+      [
+        "Singapore BI analyst role example",
+        "https://www.mycareersfuture.gov.sg/job/data-analyst-business-intelligence-platform-bank-singapore-b639dfc2e63fdf93c7053b465ffabb9e"
+      ]
+    ]
+  },
+  "data_engineer": {
+    "stages": [
+      [
+        "Data foundations",
+        "Learn SQL joins, window functions and query plans, plus Python, Git, Linux and PostgreSQL. Practise reading files and APIs and validating source data."
+      ],
+      [
+        "Model and move data",
+        "Learn normalisation, dimensional models, facts and dimensions, and warehouse design. Build ETL and ELT jobs with incremental loads and data quality checks."
+      ],
+      [
+        "Orchestrate and scale",
+        "Schedule repeatable jobs in Apache Airflow with retries and backfills. Practise batch transformations with Apache Spark and PySpark and learn Parquet basics."
+      ],
+      [
+        "Run on one cloud",
+        "Choose AWS, Azure or GCP. Use object storage, a warehouse and access controls. Add CI/CD, logging and alerts. Add streaming or dbt when target roles call for them."
+      ],
+      [
+        "Build evidence",
+        "Ship a pipeline from public data to documented warehouse tables. Show tests, lineage and failure recovery. Explore associate data engineer or analytics engineer roles."
+      ]
+    ],
+    "do": "Build one pipeline you can rerun and explain. Compare local postings for platform and tool expectations.",
+    "dont": "Avoid trying to learn all three clouds or treating Spark, Kafka or a vendor certificate as substitutes for SQL and modelling.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "Singapore data engineer role example",
+        "https://www.mycareersfuture.gov.sg/job/information-technology/m33-data-engineer-fpt-asia-pacific-df691e5088324e66e47fda0ccf4573d6"
+      ],
+      [
+        "Singapore data platform role example",
+        "https://www.mycareersfuture.gov.sg/job/information-technology/ai-data-engineer-fugro-singapore-marine-e3a25e8e114b42624532cb8d90597911"
+      ]
+    ]
+  },
+  "cybersecurity": {
+    "stages": [
+      [
+        "IT foundations",
+        "Build a working understanding of networks, Windows and Linux, identity, cloud fundamentals and basic scripting for organising operational data."
+      ],
+      [
+        "Defend systems",
+        "Study access control, secure configuration, patch management, logs, data protection and basic risk assessment. Work with defensive tools in a controlled setting."
+      ],
+      [
+        "Practise incident handling",
+        "Use authorised training data to practise alert triage, evidence handling and incident reporting. Study how teams communicate, escalate and recover safely."
+      ],
+      [
+        "Choose a first route",
+        "Compare security operations, governance or infrastructure security roles. Build a defensive portfolio and check entry routes such as CSA's development programme."
+      ]
+    ],
+    "do": "Practise only on your own systems or in explicitly authorised environments. Document decisions clearly.",
+    "dont": "Avoid testing real systems without permission or assuming a certificate alone proves readiness.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "CSA development programme",
+        "https://www.csa.gov.sg/about-csa/careers/cybersecurity-development-programme--csdp-/"
+      ],
+      [
+        "CSA workforce study",
+        "https://www.csa.gov.sg/resources/publications/building-singapore-cybersecurity-workforce-for-the-age-of-ai/"
+      ]
+    ]
+  },
+  "game_developer": {
+    "stages": [
+      [
+        "Learn a game engine",
+        "Pick Unity with C# or Unreal with C++ or Blueprints. Practise programming, version control, vectors and the frame loop by implementing a tiny playable mechanic."
+      ],
+      [
+        "Implement the experience",
+        "Build input, movement, collisions, UI, game state and audio. Work with art and design assets and use project conventions that make team handoffs easier."
+      ],
+      [
+        "Test and optimise",
+        "Playtest on the target device, track bugs and use engine profiling to spot bottlenecks. Learn resource budgets, accessible controls and release packaging."
+      ],
+      [
+        "Ship a small portfolio",
+        "Polish one small game, credit assets and show a playable build, video and code sample. Try game jams and look for internships or junior gameplay roles."
+      ]
+    ],
+    "do": "Finish a small game and explain how playtest feedback changed it.",
+    "dont": "Avoid making your first portfolio project an open-world multiplayer game or using assets without clear licences.",
+    "sources": [
+      [
+        "IMDA media skills framework",
+        "https://www.imda.gov.sg/-/media/imda/files/how-we-can-help/media-manpower-plan/skills-framework-for-media-2025.pdf"
+      ],
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ]
+    ]
+  },
+  "cloud_engineer": {
+    "stages": [
+      [
+        "Build operations basics",
+        "Learn Linux, TCP/IP, DNS, HTTP/TLS and basic shell or Python. Use Git to track changes and practise tracing a request from client to running service."
+      ],
+      [
+        "Learn one cloud",
+        "Choose AWS, Azure or GCP. Build with identity and least privilege, virtual networks, compute and storage, then understand redundancy and cost controls."
+      ],
+      [
+        "Automate securely",
+        "Use Terraform or native infrastructure as code. Use CI to validate changes, keep state and secrets protected, and document recovery and rollback procedures."
+      ],
+      [
+        "Operate and demonstrate",
+        "Deploy a small service, add metrics and alerting, test backups, and estimate running costs. Explore associate certification when relevant and seek junior cloud or support roles."
+      ]
+    ],
+    "do": "Design for least privilege and set a spending cap or alerts before experimenting.",
+    "dont": "Avoid learning three providers at once or exposing public services with broad access permissions.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA digital economy report",
+        "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-sgde-report-fy2024-2025.pdf"
+      ],
+      [
+        "Singapore cloud infrastructure role example",
+        "https://www.mycareersfuture.gov.sg/job/engineering/cloud-infrastructure-engineer-norges-bank-singapore-branch-9b1cdb65bd032ca7d9344b67994741ef"
+      ]
+    ]
+  },
+  "devops_engineer": {
+    "stages": [
+      [
+        "Learn how services run",
+        "Start with Linux, networking, Git, shell or Python. Build and run a small service locally so you can explain its dependencies, configuration and logs."
+      ],
+      [
+        "Automate delivery",
+        "Use one CI/CD tool to run builds, automated tests and artifact publishing. Containerise with Docker and practise secrets handling and rollback."
+      ],
+      [
+        "Manage infrastructure",
+        "Provision test infrastructure on one cloud with Terraform. Learn Kubernetes and Helm after containers and deployment basics, when the target role calls for them."
+      ],
+      [
+        "Build reliability practices",
+        "Use metrics, logs and traces to diagnose a failed deploy. Define useful alerts, write a runbook, and practise recovering service before considering the pipeline finished."
+      ],
+      [
+        "Show reproducible work",
+        "Publish a service with tested infrastructure, a pipeline and a simulated incident walkthrough. Consider platform support or junior cloud roles as entry routes."
+      ]
+    ],
+    "do": "Explain how changes are reviewed, promoted and rolled back. Document access and cost decisions.",
+    "dont": "Avoid adopting complex orchestration before you can build and operate a dependable small service.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA digital economy report",
+        "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-sgde-report-fy2024-2025.pdf"
+      ],
+      [
+        "Singapore DevOps role example",
+        "https://www.mycareersfuture.gov.sg/job/information-technology/devops-engineer-scientec-consulting-1dd5cffc220c2881bd7118a89fefa87e"
+      ]
+    ]
+  },
+  "mobile_developer": {
+    "stages": [
+      [
+        "Choose a platform",
+        "Pick native Android with Kotlin, native iOS with Swift, or Flutter for cross-platform work. Learn Git, debugging and the chosen platform's UI conventions."
+      ],
+      [
+        "Build an app around data",
+        "Practise navigation, state, async API requests and local storage. Handle missing network, app lifecycle and permissions. Keep login and sensitive data secure."
+      ],
+      [
+        "Test on real devices",
+        "Add unit and UI tests, check accessibility and responsive layouts, and use profiling and crash reports. Learn app signing, release tracks and store review basics."
+      ],
+      [
+        "Create a release-ready demo",
+        "Ship a small app with sensible offline behaviour and a README or short walkthrough. Compare portfolio expectations in local Android, iOS or cross-platform roles."
+      ]
+    ],
+    "do": "Test your app on a real device with slow data and accessibility features enabled.",
+    "dont": "Avoid attempting Android, iOS and cross-platform development simultaneously or adding permissions you do not need.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA digital economy report",
+        "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-sgde-report-fy2024-2025.pdf"
+      ]
+    ]
+  },
+  "web_developer": {
+    "stages": [
+      [
+        "Learn web foundations",
+        "Build accessible pages with semantic HTML, CSS and JavaScript. Use browser developer tools and Git. Learn how HTTP, forms, requests and responsive layouts work."
+      ],
+      [
+        "Pick a web stack",
+        "Learn React, Vue or another framework used in target roles. Practise TypeScript, state, forms and APIs. For full stack, add one server framework and SQL."
+      ],
+      [
+        "Make it reliable",
+        "Test key interactions with unit and browser tests. Handle authentication and validation safely, and improve accessibility, loading performance and error states."
+      ],
+      [
+        "Deploy a portfolio project",
+        "Use CI and a hosted build to deploy a working project with monitoring and clear instructions. Show what you built, tested and changed after feedback."
+      ]
+    ],
+    "do": "Check the keyboard-only flow, use a real small screen and rehearse explaining trade-offs.",
+    "dont": "Avoid skipping HTML and CSS fundamentals or relying on unaudited copied code.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA digital economy report",
+        "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-sgde-report-fy2024-2025.pdf"
+      ],
+      [
+        "Singapore full-stack role example",
+        "https://www.mycareersfuture.gov.sg/job/information-technology/fullstack-developer-encora-technologies-54c3cc18adedc95505413b23cb078366"
+      ]
+    ]
+  },
+  "it_support": {
+    "stages": [
+      [
+        "Learn desktop fundamentals",
+        "Practise Windows and macOS basics, hardware, peripherals and endpoint setup. Learn what IP addresses, DNS, DHCP, Wi-Fi and account permissions do."
+      ],
+      [
+        "Practise structured support",
+        "Use a ticket queue to record symptoms and steps, group incidents by impact, troubleshoot methodically and write a clear escalation when needed."
+      ],
+      [
+        "Support business systems",
+        "Learn basics of Microsoft 365, directory accounts, MFA, device management and remote support. Work through approved access and service desk procedures."
+      ],
+      [
+        "Show reliable service",
+        "Create anonymised troubleshooting guides and examples of clear handovers. Consider an entry-level certification if target employers value it and apply for service desk roles."
+      ]
+    ],
+    "do": "Communicate plainly with users and escalate security or privacy incidents through approved channels.",
+    "dont": "Avoid sharing credentials or switching off controls to close a ticket quickly.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA company-led training",
+        "https://www.imda.gov.sg/how-we-can-help/techskills-accelerator-tesa/company-led-training-programme-clt"
+      ]
+    ]
+  },
+  "network_engineer": {
+    "stages": [
+      [
+        "Build network fundamentals",
+        "Learn TCP/IP, subnetting, DNS, DHCP and Ethernet. Use an isolated simulator to practise reading diagrams and understanding how packets travel."
+      ],
+      [
+        "Design and configure",
+        "Practise VLANs, routing, redundancy and wireless basics in an authorised lab. Learn firewall concepts and produce diagrams and documented configurations."
+      ],
+      [
+        "Operate and troubleshoot",
+        "Use network logs and monitoring to diagnose reachability and performance. Practise change control, incident communication, backups and rollback."
+      ],
+      [
+        "Choose an access route",
+        "Learn cloud networking and consider a vendor certification such as CCNA where job ads call for it. Show a small lab and look at NOC or junior infrastructure roles."
+      ]
+    ],
+    "do": "Show that you can explain your design, trace a problem and restore the previous configuration.",
+    "dont": "Avoid copying production configurations into a portfolio or changing devices outside an agreed change plan.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA digital economy report",
+        "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-sgde-report-fy2024-2025.pdf"
+      ]
+    ]
+  },
+  "qa_engineer": {
+    "stages": [
+      [
+        "Learn to design tests",
+        "Read requirements and user journeys, then write risk-based, boundary and exploratory tests. Report issues with clear reproduction details and expected behaviour."
+      ],
+      [
+        "Test data and services",
+        "Practise API checks and elementary SQL using approved test data. Learn to isolate fixtures, seed reliable data and verify the UI and the service independently."
+      ],
+      [
+        "Automate key paths",
+        "Use one framework such as Playwright, Cypress or Selenium. Add reliable regression cases to CI, collect evidence and fix flaky tests instead of suppressing them."
+      ],
+      [
+        "Show release judgement",
+        "Build a small tested portfolio product with an automation suite and a defect report. Document coverage, unresolved risks, accessibility and basic performance findings."
+      ]
+    ],
+    "do": "Explain which cases are worth automating and what still needs human exploration.",
+    "dont": "Avoid judging quality by test count alone or treating passing checks as proof that all product risks are covered.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA digital economy report",
+        "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-sgde-report-fy2024-2025.pdf"
+      ]
+    ]
+  },
+  "blockchain_developer": {
+    "stages": [
+      [
+        "Start with software engineering",
+        "Learn programming, Git, testing, APIs and databases. Understand transactions, signatures, consensus and why a shared ledger may or may not fit a problem."
+      ],
+      [
+        "Choose one platform",
+        "Use a local test network to learn one stack, such as Ethereum and Solidity. Study transaction costs, contract interfaces and off-chain application integration."
+      ],
+      [
+        "Build for reliability",
+        "Write unit and integration tests using synthetic assets. Consider key management, upgradeability, audit dependencies and how to respond to system failures."
+      ],
+      [
+        "Demonstrate a business use",
+        "Ship a small test-only app and explain its risks and trade-offs. Compare fintech or distributed-systems roles and check relevant Singapore sector guidance."
+      ]
+    ],
+    "do": "Use test assets and consider whether a conventional database would solve the same problem efficiently.",
+    "dont": "Avoid deploying unaudited code or presenting a demo as suitable for handling real funds.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IBF blockchain course reference",
+        "https://www.ibf.org.sg/home/for-individuals/skills-and-jobs-development/upskill/programme-finder/tgs-2023040458_wbt101-web3-0-and-blockchain-fundamentals-for-financial-services"
+      ]
+    ]
+  },
+  "it_project_manager": {
+    "stages": [
+      [
+        "Understand delivery",
+        "Learn the software lifecycle and practise gathering requirements, defining acceptance criteria and clarifying scope with technical and business stakeholders."
+      ],
+      [
+        "Plan a small delivery",
+        "Build a schedule and budget with milestones, risks and dependencies. Try agile or hybrid delivery in one issue tracker and practise change control."
+      ],
+      [
+        "Manage outcomes",
+        "Run a progress review, record decisions and follow risks through to resolution. Plan user acceptance testing, rollout communications and operational handover."
+      ],
+      [
+        "Build experience first",
+        "Start with project coordination, business analysis or delivery ownership. Keep a portfolio of plans, decisions and outcomes. Consider CAPM or PMP where relevant and eligible."
+      ]
+    ],
+    "do": "Practise explaining trade-offs and escalate schedule or technology risks before they block delivery.",
+    "dont": "Avoid treating a certificate or tracker as a substitute for successful delivery with a real team.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA company-led training",
+        "https://www.imda.gov.sg/how-we-can-help/techskills-accelerator-tesa/company-led-training-programme-clt"
+      ]
+    ]
+  },
+  "database_admin": {
+    "stages": [
+      [
+        "Learn relational foundations",
+        "Practise SQL, schema design, indexes, transactions and locking with PostgreSQL, SQL Server or another engine relevant to your target roles."
+      ],
+      [
+        "Operate a database",
+        "Set up roles, access controls and backups. Rehearse restore and point-in-time recovery in a private environment and document recovery time and data loss trade-offs."
+      ],
+      [
+        "Improve performance",
+        "Read execution plans, monitor slow queries and capacity, and test index or configuration changes. Learn replication and basic failover for your chosen engine."
+      ],
+      [
+        "Demonstrate safe changes",
+        "Write a migration with validation and rollback. Set up dashboards and a restore drill. Explore database support or operations roles and one managed cloud service."
+      ]
+    ],
+    "do": "Test restores regularly and put access, migrations and operational knowledge under review.",
+    "dont": "Avoid running untested commands on live databases or assuming a successful backup means a restore will work.",
+    "sources": [
+      [
+        "IMDA ICT skills map",
+        "https://www.imda.gov.sg/-/media/imda/images/programmes/skills-framework-for-ict/consolidated-career-maps.pdf"
+      ],
+      [
+        "IMDA digital economy report",
+        "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-sgde-report-fy2024-2025.pdf"
+      ]
+    ]
+  }
+}

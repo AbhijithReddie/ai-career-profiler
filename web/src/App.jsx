@@ -3,7 +3,7 @@ import { useCareerTranslations, useLanguage } from "./language.jsx";
 AI Career Profiler - React frontend (Task 4: Build the Final Experience)
 
 Flow:  Welcome -> About you -> Questions (6-7, adaptive, 8 options each) -> AI picks your careers
-       -> Your match -> Your career plan (4 parts)
+       -> Your match -> Your career plan summary
 
 The game state lives in one object that is saved to sessionStorage, so a refresh resumes the game,
 and every screen gets a browser history entry, so the Back button works inside the game.
@@ -14,19 +14,15 @@ import { Alert, TextInput } from "./components/ui.jsx";
 import { JourneyBrand } from "./components/Journey.jsx";
 import { EMPTY_FORM, START, clearGame, isWorking, loadGame, saveGame } from "./game.js";
 import About from "./screens/About.jsx";
+import Hero from "./screens/Hero.jsx";
 import Matching from "./screens/Matching.jsx";
 import Plan, { PlanLoading } from "./screens/Plan.jsx";
 import Quiz from "./screens/Quiz.jsx";
 import Reveal from "./screens/Reveal.jsx";
 import Welcome from "./screens/Welcome.jsx";
 
-const JOBS_UNAVAILABLE = {
-  jobs: [], total_found: 0, search_term: "", search_url: "https://www.mycareersfuture.gov.sg/",
-  message: "Job search is not available right now.",
-};
-
 function viewOf(game) {
-  return { page: game.page, part: game.part, guess: game.guess, answers: game.answers.length };
+  return { page: game.page, guess: game.guess, answers: game.answers.length };
 }
 
 export default function App() {
@@ -40,7 +36,6 @@ export default function App() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [matchFailed, setMatchFailed] = useState(false);
-  const [resultStep, setResultStep] = useState(0);
   const [resultFailed, setResultFailed] = useState(false);
   useCareerTranslations(game, health?.ai === "groq");
 
@@ -60,7 +55,7 @@ export default function App() {
 
   const fromHistory = useRef(false);
   const view = viewOf(game);
-  const viewKey = `${view.page}|${view.part}|${view.guess}|${view.answers}`;
+  const viewKey = `${view.page}|${view.guess}|${view.answers}`;
   useEffect(() => {
     if (fromHistory.current) { fromHistory.current = false; return; }
     const entry = { careerProfiler: viewOf(gameRef.current) };
@@ -77,6 +72,7 @@ export default function App() {
       const now = gameRef.current;
       fromHistory.current = true;
       if (!target || target.page === "welcome") { playAgain(); return; }
+      if (target.page === "boarding") { update({ page: "boarding" }); return; }
       if (target.page === "about" && now.aboutOptions) { update({ page: "about" }); return; }
       if (target.page === "quiz" && now.current) {
         if (target.answers < now.answers.length) loadNext(now.answers.slice(0, target.answers));
@@ -84,7 +80,7 @@ export default function App() {
         return;
       }
       if (target.page === "reveal" && now.match) { update({ page: "reveal", guess: Math.min(target.guess, 3) }); return; }
-      if (target.page === "result" && now.result) { update({ page: "result", part: target.part }); return; }
+      if (target.page === "result" && now.result) { update({ page: "result" }); return; }
       fromHistory.current = false;
     }
     window.addEventListener("popstate", onBack);
@@ -112,7 +108,8 @@ export default function App() {
   // One request at a time, so double taps cannot answer twice
   async function loadNext(answers, about = gameRef.current.about) {
     setBusy(true); setError("");
-    const data = await api("/api/next", { stage: gameRef.current.stage, about, answers });
+    const { stage, flow } = gameRef.current;
+    const data = await api("/api/next", { stage, flow, about, answers });
     setBusy(false);
     if (!data) return;
     if (data.done) {
@@ -156,13 +153,15 @@ export default function App() {
   }
 
   function confirm(careerId) {
-    setResultFailed(false); setResultStep(0); setError("");
-    update({ chosenId: careerId, result: null, jobData: null, part: "fit", page: "result" });
+    setResultFailed(false); setError("");
+    update({ chosenId: careerId, result: null, page: "result" });
   }
 
   function playAgain() {
     clearGame();
     prefetch.current = null;
+    resultRun.current++;
+    matchRun.current++;
     setError("");
     setGame(START);
   }
@@ -181,7 +180,7 @@ export default function App() {
     const run = ++matchRun.current;
     const now = gameRef.current;
     setMatchFailed(false); setError("");
-    const data = await api("/api/match", { stage: now.stage, about: now.about, answers: now.answers });
+    const data = await api("/api/match", { stage: now.stage, flow: now.flow, about: now.about, answers: now.answers });
     if (run !== matchRun.current) return;
     if (!data) { setMatchFailed(true); return; }
     update({ match: data, guess: 0, page: "reveal" });
@@ -196,13 +195,13 @@ export default function App() {
   function requestPlan(careerId) {
     const now = gameRef.current;
     return callApi("/api/result", {
-      name: now.name, stage: now.stage, answers: now.answers, career_id: careerId, about: now.about,
+      name: now.name, stage: now.stage, flow: now.flow, answers: now.answers, career_id: careerId, about: now.about,
       matches: now.match.matches, signature: now.match.signature,
     });
   }
   useEffect(() => {
     const first = game.match?.matches?.[0];
-    if (game.page !== "reveal" || game.guess !== 0 || !first) return;
+    if (game.flow !== "classic" || game.page !== "reveal" || game.guess !== 0 || !first) return;
     const key = `${first.id}|${game.match.signature}`;
     if (prefetch.current?.key !== key) prefetch.current = { key, request: requestPlan(first.id) };
   }, [game.page, game.guess, game.match]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -211,7 +210,7 @@ export default function App() {
   async function runResult() {
     const run = ++resultRun.current;
     const now = gameRef.current;
-    setResultFailed(false); setResultStep(0); setError("");
+    setResultFailed(false); setError("");
     const key = `${now.chosenId}|${now.match?.signature}`;
     const pending = prefetch.current?.key === key ? prefetch.current.request : requestPlan(now.chosenId);
     prefetch.current = null;
@@ -219,13 +218,8 @@ export default function App() {
     if (run !== resultRun.current) return;
     if (reply.locked) { setToken(""); setUnlocked(false); }
     if (!reply.data) { setError(reply.error || "Something went wrong."); setResultFailed(true); return; }
-    setResultStep(1);
-    const jobsReply = reply.data.profile_id ? await callApi("/api/jobs", { profile_id: reply.data.profile_id }) : {};
-    if (run !== resultRun.current) return;
-    update({
-      result: reply.data,
-      jobData: jobsReply.data || { ...JOBS_UNAVAILABLE, message: jobsReply.error || JOBS_UNAVAILABLE.message },
-    });
+    update({ result: reply.data });
+    if (reply.data.profile_id) void callApi("/api/jobs", { profile_id: reply.data.profile_id });
   }
   useEffect(() => {
     if (game.page === "result" && !game.result && game.match) runResult();
@@ -259,13 +253,15 @@ export default function App() {
   } else if (game.page === "matching") {
     screen = <Matching count={game.answers.length} failed={matchFailed} error={error} onRetry={runMatch} />;
   } else if (game.page === "reveal" && game.match) {
-    screen = <Reveal game={game} onConfirm={confirm} onGuessAgain={() => update({ guess: game.guess + 1 })} />;
+    screen = <Reveal game={game} onConfirm={confirm} />;
   } else if (game.page === "result" && game.result) {
-    screen = <Plan game={game} onPart={(part) => update({ part })} onPlayAgain={playAgain} />;
+    screen = <Plan result={game.result} onPlayAgain={playAgain} />;
   } else if (game.page === "result") {
-    screen = <PlanLoading step={resultStep} failed={resultFailed} error={error} onRetry={runResult} />;
-  } else {
+    screen = <PlanLoading failed={resultFailed} error={error} onRetry={runResult} />;
+  } else if (game.page === "boarding") {
     screen = <Welcome health={health} busy={busy} onStart={start} />;
+  } else {
+    return <main className="booth-home"><Hero onPlay={() => update({ page: "boarding" })} /></main>;
   }
 
   return (

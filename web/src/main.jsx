@@ -11,6 +11,7 @@ import { LanguageProvider } from "./language.jsx";
 import "./styles.css";
 import "./journey.css";
 import "./stories/illustration.css";
+import "./booth.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

@@ -20,6 +20,40 @@ from app import app  # noqa: E402
 client = app.test_client()
 
 
+def test_short_booth_is_repeatable_and_binds_the_result_to_the_original_profile():
+    payload = {"flow": "booth-v2", "stage": "fresher", "about": ABOUT_FRESHER, "answers": []}
+    for number in range(1, 7):
+        item = client.post("/api/next", json=payload).get_json()
+        assert item["number"] == number and item["max"] == 6
+        assert 4 <= len(item["question"]["options"]) <= 6
+        assert item["question"]["art_id"]
+        payload["answers"].append({"q": item["question"]["id"], "o": [0, 0, 0, 2, 3, 3][number - 1]})
+    assert client.post("/api/next", json=payload).get_json()["done"]
+    match = client.post("/api/match", json=payload).get_json()
+    assert match == client.post("/api/match", json=payload).get_json()
+    assert len(match["matches"]) == 3
+    assert all("fit" not in item and item["check_title"] and item["try_next"] for item in match["matches"])
+    chosen = match["matches"][0]
+    result_request = {**payload, "career_id": chosen["id"], "signature": match["signature"]}
+    assert client.post("/api/result", json={**result_request, "career_id": "doctor"}).status_code == 400
+    changed_about = {**payload["about"], "field": "business"}
+    assert client.post("/api/result", json={**result_request, "about": changed_about}).status_code == 400
+    response = client.post("/api/result", json=result_request)
+    assert response.status_code == 200
+    result = response.get_json()
+    assert result["profile"]["chosen"] == chosen and result["next_milestone"]
+    pamphlet = client.get(f"/r/{result['profile_id']}").get_data(as_text=True)
+    assert "Sponsored learning options" in pamphlet
+    assert "Overall fit" not in pamphlet and "Skills readiness" not in pamphlet
+
+
+def test_short_booth_rejects_invalid_choices_without_a_server_error():
+    payload = {"flow": "booth-v2", "stage": "fresher", "about": ABOUT_FRESHER}
+    for answers in ([{"q": "booth_value", "o": 0}], [{"q": "booth_scenario", "o": True}],
+                    [{"q": "booth_scenario", "o": 7}]):
+        assert client.post("/api/next", json={**payload, "answers": answers}).status_code == 400
+
+
 def make_result(stage="fresher", about=ABOUT_FRESHER, target="data_analyst"):
     answers, done = play_game(client, stage, target, about=about)
     reply = client.post("/api/result", json={"name": "Tester", "stage": stage, "answers": answers,
@@ -368,7 +402,11 @@ def test_report_link_opens_mobile_page_and_pdf():
     page = client.get(path)
     assert page.status_code == 200 and page.mimetype == "text/html"
     assert result["profile"]["chosen"]["name"] in page.get_data(as_text=True)
-    assert "report.pdf" in page.get_data(as_text=True)
+    html = page.get_data(as_text=True)
+    assert "report.pdf" in html and "BELLS Tech" in html and "Your learning roadmap" in html
+    assert "Download the two-page PDF" in html and "Don’t" in html
+    assert "https://bellstech.sg/course/" in html and "<script" not in html
+    assert page.headers["Cache-Control"] == "private, no-store"
     pdf = client.get(path + "/report.pdf")
     assert pdf.status_code == 200 and pdf.mimetype == "application/pdf"
     assert pdf.data.startswith(b"%PDF") and len(pdf.data) > 3000

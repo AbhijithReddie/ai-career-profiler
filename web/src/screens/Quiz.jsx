@@ -8,6 +8,7 @@ export default function Quiz({ game, busy, onChoose, onUndo }) {
   const { t } = useLanguage();
   const { current, answers } = game;
   const question = current.question;
+  const booth = Boolean(question.art_id);
   const heading = useRef(null);
 
   useEffect(() => {
@@ -17,7 +18,7 @@ export default function Quiz({ game, busy, onChoose, onUndo }) {
   return (
     <>
       <StepsBar active={1} />
-      <ScenarioProgress number={current.number} max={current.max} count={answers.length} />
+      <ScenarioProgress number={current.number} max={current.max} count={answers.length} booth={booth} />
       <section className="mission" key={question.id} aria-labelledby="scenario-question" aria-busy={busy}>
         <div className="qcard">
           <div className="scenario-art">
@@ -25,7 +26,7 @@ export default function Quiz({ game, busy, onChoose, onUndo }) {
           </div>
           <div className="scenario-copy">
             <h1 id="scenario-question" className="text" ref={heading} tabIndex={-1}>{t(question.text)}</h1>
-            <p>{t("Pick what you would naturally do.")}</p>
+            {!booth && <p>{t("Pick what you would naturally do.")}</p>}
           </div>
         </div>
         <div className="options">

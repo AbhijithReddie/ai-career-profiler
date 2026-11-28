@@ -54,12 +54,12 @@ export function Passport({ count, complete = false }) {
   );
 }
 
-export function ScenarioProgress({ number, max, count }) {
+export function ScenarioProgress({ number, max, count, booth }) {
   const { t } = useLanguage();
   return (
     <section className="scenario-progress" aria-label={t("Scenario progress")}>
       <div className="scenario-counter" aria-live="polite">
-        {t("Question {number} · the AI may guess early 👀", { number })}
+        {t(booth ? "Question {number} of {total}" : "Question {number} · the AI may guess early 👀", { number, total: max })}
       </div>
       <ol className="station-track" aria-label={t("Question stops")}>
         {Array.from({ length: max }, (_, index) => (

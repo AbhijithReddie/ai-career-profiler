@@ -7,7 +7,7 @@ const MATCHES = ["Data Analyst", "Teacher", "Chef"].map((name, i) => ({
   reason: `Reason ${i}`, path: { type: "open", label: "🟢 Open to everyone", note: "Anyone can start." },
 }));
 const card = (m) => ({ ...m, overall_fit: 70, personality_fit: m.fit, skills_ready: 50, have_skills: ["Excel"],
-                      missing_skills: ["SQL"], route: "A course." });
+                      missing_skills: ["SQL"], route: "A course.", evidence_option: "Investigate data", try_next: "Use a public dataset" });
 
 async function mockApi(page) {
   await page.route("http://api.test/**", async (route) => {
@@ -25,7 +25,7 @@ async function mockApi(page) {
     }
     if (path === "/api/match") return json({ matches: MATCHES, ai_used: true, traits: ["💻 Tech builder"], dream: null, signature: "s" });
     if (path === "/api/result") {
-      return json({ profile_id: "p1", report_url: "http://api.test/r/p1",
+      return json({ profile_id: "p1", report_url: "http://api.test/r/p1", next_milestone: "Learn data foundations",
         profile: { name: "Ana", chosen: card(MATCHES[0]), matches: MATCHES.map(card), education: { field: "IT" },
                    interests: { Tech: 90 }, soft_skills: { Teamwork: 60 } },
         analysis: { headline: "Data fan", summary: "You like data.", ai_used: true,
@@ -41,6 +41,9 @@ async function mockApi(page) {
 async function toQuiz(page) {
   await mockApi(page);
   await page.goto("/");
+  await expect(page.getByRole("heading", { name: "AI Career Profiler" })).toBeVisible();
+  await expect(page.getByRole("button")).toHaveCount(1);
+  await page.getByRole("button", { name: "Play" }).click();
   await page.getByRole("button", { name: /Fresh graduate/ }).click();
   await page.getByRole("button", { name: "Bachelor's degree" }).click();
   await page.getByRole("button", { name: "IT / Engineering" }).click();
@@ -60,10 +63,12 @@ test("a player goes from welcome to the QR code", async ({ page }) => {
   await toQuiz(page);
   await answer(page, 6);
   await expect(page.getByRole("heading", { name: "Data Analyst" })).toBeVisible();
-  await page.getByRole("button", { name: /Yes, that's me/ }).click();
-  await expect(page.getByText(/Your plan has/)).toBeVisible();
-  await page.getByRole("button", { name: /Take it home/ }).click();
+  await page.getByRole("button", { name: "See roadmap for Data Analyst" }).click();
   await expect(page.getByAltText("QR code for your career report")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Open career pamphlet/ })).toHaveAttribute("href", "http://api.test/r/p1");
+  await expect(page.locator(".booth-points li")).toHaveCount(4);
+  await page.getByRole("button", { name: "Back to Home" }).click();
+  await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
 });
 
 test("the Back button goes to the previous question instead of leaving the site", async ({ page }) => {
