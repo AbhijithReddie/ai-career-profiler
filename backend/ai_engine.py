@@ -124,21 +124,51 @@ PROMPT = ChatPromptTemplate.from_messages([
 ])
 
 
-def build_chain(max_tokens=3000):
+def build_chain(max_tokens=3000, timeout=25, max_retries=1):
     """LangChain pipeline: prompt -> Groq chat model (JSON mode) -> JSON parser."""
     settings = dict(
         model=MODEL,
         api_key=os.environ["GROQ_API_KEY"],
         temperature=0.5,
         max_tokens=max_tokens,       # gpt-oss also spends tokens on (hidden) reasoning, so leave room
-        timeout=25,
-        max_retries=1,
+        timeout=timeout,
+        max_retries=max_retries,
     )
     if MODEL.startswith("openai/gpt-oss"):
         settings["reasoning_effort"] = "low"   # fast answers - the booth needs results in seconds
     llm = ChatGroq(**settings)
     json_llm = llm.bind(response_format={"type": "json_object"})
     return PROMPT | json_llm | JsonOutputParser()
+
+
+def booth_reveal_message(profile):
+    if not os.environ.get("GROQ_API_KEY"):
+        return ""
+    chosen = profile["chosen"]
+    facts = {
+        "career": chosen["name"],
+        "stage": profile["stage_label"],
+        "selected_answer": chosen["evidence_option"],
+        "answer_type": chosen["evidence_type"],
+        "suggested_activity": chosen["try_next"],
+    }
+    instructions = (
+        "Write an upbeat message from a Singapore career quiz, in English. Congratulate the player on "
+        "finishing and invite them to explore the supplied career. Use up to two short sentences and "
+        "at most 300 characters. Refer to one specific selected answer when present. "
+        "A preference is an interest, not a demonstrated ability. When evidence is absent, invite "
+        "exploration without describing personal strengths. Use only the supplied facts. Do not "
+        "promise success, eligibility, or a job. Return a JSON object with one string key: message."
+    )
+    try:
+        reply = invoke_logged("booth_reveal", build_chain(max_tokens=720, timeout=4, max_retries=0), instructions, facts)
+        if isinstance(reply, dict):
+            message = text(reply.get("message"), 321)
+            if 0 < len(message) <= 320:
+                return message
+    except Exception:
+        print("AI booth reveal unavailable; using the quiz summary.")
+    return ""
 
 
 def ask_groq(profile):

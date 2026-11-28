@@ -1,16 +1,9 @@
 // The game's state in one place, so it can be saved and restored after a refresh.
 
-export const STAGES = {
-  student: "🎒 Student",
-  fresher: "🎓 Fresh graduate",
-  working: "💼 Working",
-  switcher: "🔄 Switching careers",
-};
-
-export const EMPTY_FORM = { education: null, field: null, skillsByField: {}, other_skills: "", experience: null, years: null, role: "" };
+export const EMPTY_FORM = { education: null, field: null, stage: null };
 
 export const START = {
-  flow: "booth-v2",
+  flow: "booth-v5",
   page: "welcome",        // welcome | boarding | about | quiz | matching | reveal | result
   name: "",
   stage: null,
@@ -25,10 +18,6 @@ export const START = {
   result: null,
 };
 
-export function isWorking(stage) {
-  return stage === "working" || stage === "switcher";
-}
-
 // ---------- Saving progress for this browser tab ----------
 
 const SAVE_KEY = "career_profiler_game";
@@ -41,6 +30,12 @@ export function loadGame() {
       return galleryLink ? { ...START, page: "boarding" } : START;
     }
     const game = { ...START, ...saved, flow: saved.flow ?? "classic" };
+    if (game.flow !== START.flow) {
+      if (game.page === "result" && game.result) {
+        return { ...START, page: "result", chosenId: game.chosenId, result: game.result };
+      }
+      return { ...START, name: game.name, page: game.page === "welcome" ? "welcome" : "boarding" };
+    }
     // A screen whose data did not get saved goes back to a safe point
     if (game.page === "quiz" && !game.current) game.page = game.about ? "about" : "welcome";
     if (game.page === "about" && !game.aboutOptions) game.page = "welcome";

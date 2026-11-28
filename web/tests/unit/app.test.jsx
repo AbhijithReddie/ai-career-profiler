@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import App from "../../src/App.jsx";
@@ -28,6 +28,7 @@ function careerCard(match) {
 }
 
 const STORY = {
+  reveal_message: "Congratulations on finishing! Try a small data project to see what you enjoy.",
   headline: "Numbers person with a plan", summary: "You like data.", ai_used: true,
   strengths: [{ title: "Analytical", detail: "You chose the data options." }],
   transferable_skills: ["Excel", "Communication"],
@@ -46,8 +47,10 @@ function fakeBackend(overrides = {}) {
     if (overrides[path]) return overrides[path](body, reply, calls);
     if (path === "/api/health") return reply({ status: "ok", ai: "groq", locked: false });
     if (path === "/api/about") {
-      return reply({ education: { degree: "Bachelor's degree" }, field: { it_eng: "IT / Engineering" },
-                     experience: { internship: "Internship" }, skills: { it_eng: ["SQL", "Python"] } });
+      return reply({ education: { degree: "Bachelor's degree", ite_diploma: "ITE / Polytechnic Diploma" },
+                     field: { it_eng: "IT / Engineering" }, stage_education: ["degree", "postgrad"],
+                     stages: { student: "Student", fresher: "Fresher", working: "Working professional" },
+                     education_only_stage: "education_only" });
     }
     if (path === "/api/next") {
       const n = body.answers.length;
@@ -59,7 +62,8 @@ function fakeBackend(overrides = {}) {
     if (path === "/api/result") {
       const chosen = careerCard(MATCHES.find((m) => m.id === body.career_id) || MATCHES[0]);
       return reply({ profile_id: "p1", report_url: "https://api.example/r/p1", analysis: STORY,
-        profile: { name: body.name, chosen, matches: MATCHES.map(careerCard), education: { field: "IT / Engineering" },
+        profile: { name: body.name, chosen, matches: MATCHES.map(careerCard),
+                   education: { level: "Bachelor's degree", field: "IT / Engineering" }, career_skills: ["SQL"],
                    interests: { "💻 Tech builder": 90 }, soft_skills: { Teamwork: 60 } } });
     }
     if (path === "/api/jobs") {
@@ -75,14 +79,14 @@ function fakeBackend(overrides = {}) {
 async function startGame(user) {
   render(<ErrorBoundary><App /></ErrorBoundary>);
   await user.click(await screen.findByRole("button", { name: "Play" }));
-  await user.click(await screen.findByRole("button", { name: /Fresh graduate/ }));
+  await user.click(await screen.findByRole("button", { name: "Continue" }));
   await screen.findByText(/First, a little about you/);
 }
 
 async function fillAbout(user) {
   await user.click(screen.getByRole("button", { name: "Bachelor's degree" }));
   await user.click(screen.getByRole("button", { name: "IT / Engineering" }));
-  await user.click(screen.getByRole("button", { name: "Internship" }));
+  await user.click(screen.getByRole("button", { name: "Fresher" }));
   await user.click(screen.getByRole("button", { name: /Start the questions/ }));
 }
 
@@ -107,6 +111,12 @@ describe("AI Career Profiler", () => {
     await user.click(degree);
     expect(degree).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(within(screen.getByRole("group", { name: "Your current status" })).getAllByRole("button")).toHaveLength(3);
+    await user.click(screen.getByRole("button", { name: "ITE / Polytechnic Diploma" }));
+    expect(screen.queryByRole("group", { name: "Your current status" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "IT / Engineering" }));
+    await user.click(screen.getByRole("button", { name: /Start the questions/ }));
+    expect(await screen.findByRole("heading", { name: /Question about/ })).toBeInTheDocument();
   });
 
   it("plays a full game: questions, AI guess, career plan and QR part", async () => {
@@ -116,12 +126,20 @@ describe("AI Career Profiler", () => {
     await fillAbout(user);
     await answerAll(user);
     expect(await screen.findByRole("heading", { name: "Data Analyst" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Careers worth exploring" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "See roadmap for Data Analyst" }));
+    expect(screen.getByText("Your strongest match")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Yes, that's me!" }));
     expect(await screen.findByRole("heading", { name: "Scan for your full plan" })).toBeInTheDocument();
     // the plan request carries the server's signature for the AI picks
     expect(calls.find((c) => c.path === "/api/result").body.signature).toBe("sig");
     expect(screen.getByRole("link", { name: /Open career pamphlet/ })).toBeInTheDocument();
+    const plan = within(screen.getByRole("region", { name: "Data Analyst" }));
+    expect(plan.getByText(STORY.reveal_message)).toBeInTheDocument();
+    const skills = plan.getByRole("region", { name: "Primary skills" });
+    expect(within(skills).getByRole("listitem")).toHaveTextContent("SQL");
+    expect(within(skills).queryByRole("button")).not.toBeInTheDocument();
+    const qrHeading = plan.getByRole("heading", { name: "Scan for your full plan" });
+    expect(skills.compareDocumentPosition(qrHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(calls.find((c) => c.path === "/api/match").body.about).toEqual({ education: "degree", field: "it_eng" });
     await user.click(screen.getByRole("button", { name: "Back to Home" }));
     expect(screen.getByRole("heading", { name: "AI Career Profiler" })).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toEqual([screen.getByRole("button", { name: "Play" })]);
@@ -135,9 +153,11 @@ describe("AI Career Profiler", () => {
     await answerAll(user);
     await screen.findByRole("heading", { name: "Data Analyst" });
     expect(calls.filter((c) => c.path === "/api/result")).toHaveLength(0);
-    await user.click(screen.getByRole("button", { name: "See roadmap for Data Analyst" }));
+    await user.click(screen.getByRole("button", { name: "Show another match" }));
+    expect(calls.filter((c) => c.path === "/api/result")).toHaveLength(0);
+    await user.click(screen.getByRole("button", { name: "Yes, that's me!" }));
     await screen.findByText("Scan for your full plan");
-    expect(calls.filter((c) => c.path === "/api/result")).toHaveLength(1);
+    expect(calls.filter((c) => c.path === "/api/result").map((c) => c.body.career_id)).toEqual(["teacher"]);
   });
 
   it("ignores a double tap on an answer", async () => {
@@ -167,15 +187,23 @@ describe("AI Career Profiler", () => {
     expect(await screen.findByText("Question 2 · the AI may guess early 👀")).toBeInTheDocument();
   });
 
-  it("shows multiple career ideas at once", async () => {
+  it("reveals ranked careers one at a time and lets the visitor review them", async () => {
     const user = userEvent.setup();
     fakeBackend();
     await startGame(user);
     await fillAbout(user);
     await answerAll(user);
     await screen.findByRole("heading", { name: "Data Analyst" });
+    expect(screen.queryByRole("heading", { name: "Teacher" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Chef" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Show another match" }));
     expect(screen.getByRole("heading", { name: "Teacher" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Data Analyst" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Show another match" }));
     expect(screen.getByRole("heading", { name: "Chef" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Teacher" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Review from the first match" }));
+    expect(screen.getByRole("heading", { name: "Data Analyst" })).toBeInTheDocument();
   });
 
   it("offers Try again when the AI matching fails", async () => {
@@ -198,12 +226,13 @@ describe("AI Career Profiler", () => {
     fakeBackend({
       "/api/result": (body, reply) => reply({ profile_id: null, report_url: null, analysis: STORY,
         profile: { name: "", chosen: careerCard(MATCHES[0]), matches: MATCHES.map(careerCard),
-                   education: { field: "IT" }, interests: {}, soft_skills: {} } }),
+                   education: { level: "Bachelor's degree", field: "IT" }, skills: [],
+                   experience: { summary: "Internship" }, interests: {}, soft_skills: {} } }),
     });
     await startGame(user);
     await fillAbout(user);
     await answerAll(user);
-    await user.click(await screen.findByRole("button", { name: "See roadmap for Data Analyst" }));
+    await user.click(await screen.findByRole("button", { name: "Yes, that's me!" }));
     expect(await screen.findByText("Your career pamphlet could not be saved.")).toBeInTheDocument();
   });
 

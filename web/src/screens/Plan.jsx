@@ -45,26 +45,31 @@ export default function Plan({ result, onPlayAgain }) {
   const { t } = useLanguage();
   const { profile, report_url: reportUrl } = result;
   const { chosen } = profile;
-  const alternatives = profile.matches.filter(({ id }) => id !== chosen.id).slice(0, 2);
-  const points = [
-    ["Your answer", chosen.evidence_option ? t(chosen.evidence_option) : ""],
-    ["First step", result.next_milestone ? t(result.next_milestone) : ""],
-    ["Also explore", alternatives.map(({ name }) => t(name)).join(" · ")],
-    ["Try next", chosen.try_next ? t(chosen.try_next) : ""],
-  ].filter(([, value]) => value);
+  const message = result.analysis?.reveal_message
+    ? t(result.analysis.reveal_message)
+    : chosen.evidence_option
+      ? t("Congrats on finishing! Your answer “{answer}” helped bring this career into view.", { answer: t(chosen.evidence_option) })
+      : t("Congrats on finishing! Explore this career to see how the day-to-day work feels.");
 
   return (
-    <section className="booth-result" aria-labelledby="booth-result-title">
-      <div className="booth-result-heading">
-        <CareerPicture id={chosen.id} size={88} />
-        <div>
-          <div className="eyebrow">{t("Your career plan")}</div>
-          <h1 id="booth-result-title">{t(chosen.name)}</h1>
+    <section className="booth-result booth-final" aria-labelledby="booth-result-title">
+      <div className="booth-finale-banner">
+        <div className="booth-finale-art" aria-hidden="true">
+          <span>✦</span><span>✧</span><span>✦</span>
+          <CareerPicture id={chosen.id} size={150} />
         </div>
+        <div className="eyebrow">{t("A career worth exploring")}</div>
+        <h1 id="booth-result-title">{t(chosen.name)}</h1>
       </div>
-      <ul className="booth-points">
-        {points.map(([label, value]) => <li key={label}><b>{t(label)}</b><span>{value}</span></li>)}
-      </ul>
+      <p className="booth-finale-message">{message}</p>
+      {profile.career_skills?.length > 0 && (
+        <section className="booth-primary-skills" aria-labelledby="booth-skills-title">
+          <h2 id="booth-skills-title">{t("Primary skills")}</h2>
+          <ul>
+            {profile.career_skills.map((skill) => <li key={skill}>{t(skill)}</li>)}
+          </ul>
+        </section>
+      )}
       {reportUrl ? <ReportCode key={reportUrl} reportUrl={reportUrl} /> :
         <Alert kind="info">{t("Your career pamphlet could not be saved.")}</Alert>}
       <button type="button" className="booth-button booth-return" onClick={onPlayAgain}>{t("Back to Home")}</button>

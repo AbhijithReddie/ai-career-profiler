@@ -91,6 +91,8 @@ export function useCareerTranslations(game, enabled) {
       if (item) collect([item.name, item.evidence_option, item.check_title, item.check_detail, item.try_next]);
     }
     collect(result?.next_milestone);
+    collect(result?.analysis?.reveal_message);
+    collect(result?.profile?.career_skills);
     const pending = [...values].filter((text) => text.trim() && text.length <= 600
       && !Object.hasOwn(catalogue, text) && !requested.current.has(language + "\0" + text));
     if (!pending.length) return;

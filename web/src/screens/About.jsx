@@ -1,56 +1,37 @@
 import { useLanguage } from "../language.jsx";
-import { Button, Pills, StepsBar, TextInput } from "../components/ui.jsx";
+import { Button, Pills, StepsBar } from "../components/ui.jsx";
 import { CareerScene } from "../components/Journey.jsx";
-import { isWorking } from "../game.js";
 
 export default function About({ game, busy, onChange, onSubmit }) {
   const { t } = useLanguage();
   const options = game.aboutOptions;
   const form = game.form;
+  const asksStage = options.stage_education.includes(form.education);
   const update = (changes) => onChange({ ...form, ...changes });
   return (
     <>
       <StepsBar active={0} />
       <section className="chapter">
-        <CareerScene scene={isWorking(game.stage) ? "switch" : "crossroads"} />
+        <CareerScene scene={form.stage === "working" ? "switch" : "crossroads"} />
         <div className="chapter-copy">
           <div className="eyebrow">{t("Your starting point")}</div>
           <h1>{t("First, a little about you")}</h1>
-          <p>{t("Your studies, experience and skills help us find paths you can begin exploring.")}</p>
         </div>
       </section>
 
       <p><b>{t("🎓 Your highest education *")}</b></p>
       <Pills label={t("Your highest education")} options={options.education} value={form.education}
-             onChange={(value) => update({ education: value })} />
+             onChange={(value) => update({ education: value, stage: null })} />
       <p><b>{t("📚 Field of study *")}</b></p>
       <Pills label={t("Field of study")} options={options.field} value={form.field}
              onChange={(value) => update({ field: value })} />
 
-      {isWorking(game.stage) ? (
+      {asksStage && (
         <>
-          <p><b>{t("💼 Years of work experience *")}</b></p>
-          <Pills label={t("Years of work experience")} options={options.years} value={form.years}
-                 onChange={(value) => update({ years: value })} />
+          <p><b>{t("Your current status")} *</b></p>
+          <Pills label={t("Your current status")} options={options.stages} value={form.stage}
+                 onChange={(value) => update({ stage: value })} />
         </>
-      ) : (
-        <>
-          <p><b>{t("💼 Your experience so far *")}</b></p>
-          <Pills label={t("Your experience so far")} options={options.experience} value={form.experience}
-                 onChange={(value) => update({ experience: value })} />
-        </>
-      )}
-
-      {form.field && (
-        <details className="booth-extra">
-          <summary>{t("Add skills (optional)")}</summary>
-          <Pills multi label={t("Skills you already have")} options={options.skills[form.field]}
-                 value={form.skillsByField[form.field]}
-                 onChange={(value) => update({ skillsByField: { ...form.skillsByField, [form.field]: value } })} />
-          <TextInput label={t("Other skills")} hideLabel value={form.other_skills} maxLength={200}
-                     onChange={(value) => update({ other_skills: value })}
-                     placeholder={t("Other skills, comma separated (optional)")} />
-        </details>
       )}
 
       <div className="big-btn" style={{ marginTop: ".5rem" }}>

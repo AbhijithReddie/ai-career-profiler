@@ -3,11 +3,16 @@
 import quiz
 from roadmaps import roadmap_for
 
-FLOW = "booth-v2"
+FLOW = "booth-v5"
+REVEAL_FLOW = "booth-v4"
+LEGACY_FLOW = "booth-v2"
+STAGE_EDUCATION = ("degree", "postgrad")
+STAGE_CHOICES = {"student": "Student", "fresher": "Fresher", "working": "Working professional"}
+EDUCATION_ONLY = "education_only"
 
 # Interests, recent behaviour and preferred work are different signals. The playful
 # opener has the lowest weight, and the study preference is kept out of trait totals.
-ITEMS = [
+LEGACY_ITEMS = [
     ("booth_scenario", "saturday", "On a free Saturday, what would you try first?", 1, [
         ("Build or fix something", {"tech": 2, "hands": 2}),
         ("Make a video, photo or design", {"creative": 2, "words": 1}),
@@ -54,24 +59,105 @@ ITEMS = [
         ("I’m open to different routes", {}),
     ]),
 ]
-BY_ID = {item[0]: item for item in ITEMS}
+V3_ITEMS = [
+    ("booth_scenario", "saturday", "On a free Saturday, what would you try first?", 1, [
+        ("Build or fix something", {"tech": 2, "hands": 2}),
+        ("Make a video, photo or design", {"creative": 2, "words": 1}),
+        ("Help someone learn or solve a problem", {"people": 2}),
+        ("Investigate a question that interests me", {"science": 2, "analytic": 1}),
+    ]),
+    ("booth_done", "school_project", "Which of these have you done before?", 1.5, [
+        ("Wrote code or built something digital", {"tech": 3, "analytic": 1}),
+        ("Used data or research to answer a question", {"analytic": 2, "science": 2}),
+        ("Wrote, designed or made something for an audience", {"creative": 2, "words": 2}),
+        ("None yet, or I’m unsure", {}),
+    ]),
+    ("booth_done_people", "volunteer", "What have you helped do at school, at work or in your community?", 1.5, [
+        ("Taught, supported or cared for someone", {"people": 3}),
+        ("Built or repaired something physical", {"hands": 3, "active": 1}),
+        ("Organised a team, event or shared task", {"lead": 2, "order": 2}),
+        ("None yet, or I’m unsure", {}),
+    ]),
+    ("booth_keep", "best_workday", "Which part of a team task would you most enjoy?", 1.3, [
+        ("Finding a pattern or checking a result", {"analytic": 2, "science": 2}),
+        ("Creating something and improving it", {"creative": 2, "words": 1}),
+        ("Helping someone make progress", {"people": 3}),
+        ("Keeping a team or activity on track", {"lead": 2, "order": 2}),
+    ]),
+    ("booth_day", "office", "What would you like more of in a typical workday?", 1.3, [
+        ("Working with people face to face", {"people": 2, "words": 1}),
+        ("Making, fixing or working on site", {"hands": 2, "active": 2}),
+        ("Working with software or data", {"tech": 2, "analytic": 2}),
+        ("Designing, writing or performing", {"creative": 2, "words": 2}),
+    ]),
+    ("booth_problem", "problem_style", "Your team faces an unfamiliar problem. What would you do first?", 1.3, [
+        ("Research what might be causing it", {"science": 3, "analytic": 1}),
+        ("Sketch a solution and build a quick test", {"tech": 2, "hands": 2}),
+        ("Ask the people affected what they need", {"people": 2, "words": 1}),
+        ("Break the work into steps and assign roles", {"order": 2, "lead": 2}),
+    ]),
+    ("booth_value", "job_offers", "Which trade-off would you choose right now?", 1, [
+        ("Clear routines and responsibilities", {"order": 2}),
+        ("Space to create and experiment", {"creative": 2, "science": 1}),
+        ("A chance to serve people or my community", {"people": 2, "active": 1}),
+        ("An opportunity to organise or lead", {"lead": 2, "order": 1}),
+    ]),
+    LEGACY_ITEMS[-1],  # Training choices are the same in both versions.
+]
 
 
-def valid_answers(answers):
-    return isinstance(answers, list) and len(answers) <= len(ITEMS) and all(
+NONE_CHOICE = ("None of these", {})
+
+
+def current_items():
+    items = []
+    for id_, art, label, weight, choices in V3_ITEMS:
+        if id_ == "booth_keep":
+            continue  # The workday and problem scenarios already cover preferred tasks.
+        if id_ == "booth_done":
+            choices = [*choices[:3], ("Planned a budget or tracked expenses", {"analytic": 2, "order": 2})]
+        if id_ == "booth_done_people":
+            choices = [*choices[:3], ("Helped a customer with a question or complaint", {"people": 2, "words": 2})]
+        items.append((id_, art, label, weight, [*choices, NONE_CHOICE]))
+    return items
+
+
+ITEMS = current_items()
+
+
+def items_for(flow):
+    if flow in (FLOW, REVEAL_FLOW):
+        return ITEMS
+    if flow == LEGACY_FLOW:
+        return LEGACY_ITEMS
+    if flow == "booth-v3":
+        return V3_ITEMS
+    return None
+
+
+def experience_ids(items):
+    return {"booth_done", "booth_keep" if items is LEGACY_ITEMS else "booth_done_people"}
+
+
+def valid_answers(answers, items):
+    return isinstance(answers, list) and len(answers) <= len(items) and all(
         isinstance(answer, dict) and answer.get("q") == item[0] and type(answer.get("o")) is int
-        and 0 <= answer["o"] < len(item[4]) for answer, item in zip(answers, ITEMS)
+        and 0 <= answer["o"] < len(item[4]) for answer, item in zip(answers, items)
     )
 
 
-def question_at(index):
-    id_, art, label, _, options = ITEMS[index]
+def question_at(index, items):
+    id_, art, label, _, options = items[index]
     return {"id": id_, "art_id": art, "text": label, "options": [option[0] for option in options]}
 
 
-def readable_answers(answers):
-    return [{"question": BY_ID[answer["q"]][2], "answer": BY_ID[answer["q"]][4][answer["o"]][0]}
-            for answer in answers]
+def readable_answers(answers, items):
+    return [{"question": item[2], "answer": item[4][answer["o"]][0]} for answer, item in zip(answers, items)]
+
+
+def limited_experience(answers, items):
+    ids = experience_ids(items)
+    return not any(item[4][answer["o"]][1] for answer, item in zip(answers, items) if item[0] in ids)
 
 
 def preference(answers):
@@ -98,14 +184,13 @@ ROLE_TESTS = {
 }
 
 
-def suggestions(answers, about, stage, skills):
+def suggestions(answers, about, stage, skills, items):
     totals = dict.fromkeys(quiz.TRAITS, 0)
     signals = []
-    for index, answer in enumerate(answers):
-        _, _, _, weight, options = ITEMS[index]
+    for answer, (question_id, _, _, weight, options) in zip(answers, items):
         label, traits = options[answer["o"]]
         if weight and traits:
-            signals.append((index, label, traits, weight))
+            signals.append((question_id, label, traits, weight))
             for trait, value in traits.items():
                 totals[trait] += weight * value
 
@@ -117,7 +202,7 @@ def suggestions(answers, about, stage, skills):
         have, _ = quiz.skill_gap(id_, skills)
         related_studies = about["field"] in fields
         score = alignment + min(len(have), 3) * .025
-        if stage != "student" and related_studies:
+        if stage not in ("student", EDUCATION_ONLY) and related_studies:
             score += .035
         if training in (0, 1) and kind in {"degree", "bridge"}:
             score -= (.17 if kind == "degree" else .08) if training == 0 else (.12 if kind == "degree" else .035)
@@ -133,17 +218,17 @@ def suggestions(answers, about, stage, skills):
             picked[-1] = alternative
 
     result = []
+    past_experience = experience_ids(items)
     for id_ in picked:
         career = quiz.CAREERS[id_]
         category = career["category"]
         entry = {"id": id_, "name": career["name"], "emoji": career["emoji"],
                  "category": quiz.CATEGORIES[category], "category_id": category}
-        route = roadmap_for({"chosen": entry, "stage_label": "Student" if stage == "student" else "",
+        route = roadmap_for({"chosen": entry, "stage": stage, "stage_label": "Student" if stage == "student" else "",
                              "education": {"level": quiz.EDUCATION[about["education"]]}})
-        relevant = max(signals, key=lambda signal: quiz.cosine(signal[2], career["traits"]) * signal[3])
-        similarity = quiz.cosine(relevant[2], career["traits"])
-        entry["evidence_option"] = relevant[1] if similarity >= .45 else ""
-        entry["evidence_type"] = "experience" if relevant[0] in (1, 2) and entry["evidence_option"] else "preference"
+        relevant = max(signals, key=lambda signal: quiz.cosine(signal[2], career["traits"]) * signal[3], default=None)
+        entry["evidence_option"] = relevant[1] if relevant and quiz.cosine(relevant[2], career["traits"]) >= .45 else ""
+        entry["evidence_type"] = "experience" if entry["evidence_option"] and relevant[0] in past_experience else "preference"
         milestone = route["starting_point"] or route["stages"][0]
         entry["check_title"], entry["check_detail"] = milestone
         entry["try_next"] = ROLE_TESTS.get(id_) or QUICK_TESTS.get(

@@ -37,7 +37,8 @@ def roadmap_for(profile):
     chosen = profile["chosen"]
     route = ROADMAPS.get(chosen["id"], FALLBACK)
     education = profile.get("education", {}).get("level", "").lower()
-    school = route.get("school") if profile.get("stage_label") == "Student" and "secondary" in education else None
+    school_stage = profile.get("stage_label") == "Student" or profile.get("stage") == "education_only"
+    school = route.get("school") if school_stage and "secondary" in education else None
     return {**route, "starting_point": school}
 
 

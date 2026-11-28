@@ -21,19 +21,29 @@ client = app.test_client()
 
 
 def test_short_booth_is_repeatable_and_binds_the_result_to_the_original_profile():
-    payload = {"flow": "booth-v2", "stage": "fresher", "about": ABOUT_FRESHER, "answers": []}
-    art = client.get("/api/about?stage=fresher&flow=booth-v2").get_json()["art_sequence"]
-    assert len(art) == len(set(art)) == 6
-    for number in range(1, 7):
+    intake = client.get("/api/about?flow=booth-v5").get_json()
+    assert list(intake["stages"]) == ["student", "fresher", "working"]
+    assert not {"skills", "experience", "years"} & intake.keys()
+    assert set(intake["stage_education"]) == {"degree", "postgrad"}
+    about = {"education": "degree", "field": "it_eng"}
+    payload = {"flow": "booth-v5", "stage": "fresher", "about": about, "answers": []}
+    art = intake["art_sequence"]
+    diploma = {**payload, "about": {**about, "education": "ite_diploma"}}
+    assert client.post("/api/next", json={**diploma, "stage": "education_only"}).status_code == 200
+    assert client.post("/api/next", json=diploma).status_code == 400
+    assert client.post("/api/next", json={**payload, "stage": "education_only"}).status_code == 400
+    assert len(art) == len(set(art)) == 7
+    for number in range(1, 8):
         item = client.post("/api/next", json=payload).get_json()
-        assert item["number"] == number and item["max"] == 6
-        assert 4 <= len(item["question"]["options"]) <= 6
+        assert item["number"] == number and item["max"] == 7
+        assert len(item["question"]["options"]) == 5 and item["question"]["options"][-1] == "None of these"
         assert item["question"]["art_id"] == art[number - 1]
         assert item["next_art_id"] == (art[number] if number < len(art) else None)
-        payload["answers"].append({"q": item["question"]["id"], "o": [0, 0, 0, 2, 3, 3][number - 1]})
+        payload["answers"].append({"q": item["question"]["id"], "o": [0, 0, 4, 2, 1, 3, 3][number - 1]})
     assert client.post("/api/next", json=payload).get_json()["done"]
     match = client.post("/api/match", json=payload).get_json()
-    assert match == client.post("/api/match", json=payload).get_json()
+    extras = {**about, "skills": ["Python"], "other_skills": "SQL", "experience": "internship", "years": "10_plus"}
+    assert match == client.post("/api/match", json={**payload, "about": extras}).get_json()
     assert len(match["matches"]) == 3
     assert all("fit" not in item and item["check_title"] and item["try_next"] for item in match["matches"])
     chosen = match["matches"][0]
@@ -41,20 +51,37 @@ def test_short_booth_is_repeatable_and_binds_the_result_to_the_original_profile(
     assert client.post("/api/result", json={**result_request, "career_id": "doctor"}).status_code == 400
     changed_about = {**payload["about"], "field": "business"}
     assert client.post("/api/result", json={**result_request, "about": changed_about}).status_code == 400
-    response = client.post("/api/result", json=result_request)
+    response = client.post("/api/result", json={**result_request, "about": extras})
     assert response.status_code == 200
     result = response.get_json()
     assert result["profile"]["chosen"] == chosen and result["next_milestone"]
+    assert result["profile"]["skills"] == [] and not result["profile"]["experience"]["summary"]
+    assert result["profile"]["career_skills"] == quiz.CAREERS[chosen["id"]]["skills"]
+    assert result["analysis"]["ai_used"] and chosen["name"] in result["analysis"]["reveal_message"]
     pamphlet = client.get(f"/r/{result['profile_id']}").get_data(as_text=True)
     assert "Sponsored learning options" in pamphlet
     assert "Overall fit" not in pamphlet and "Skills readiness" not in pamphlet
+    neutral = [{**answer, "o": 4} for answer in payload["answers"]]
+    match = client.post("/api/match", json={**payload, "answers": neutral}).get_json()
+    assert match["limited_experience"] and len(match["matches"]) == 3
+    assert all(not item["evidence_option"] for item in match["matches"])
 
 
 def test_short_booth_rejects_invalid_choices_without_a_server_error():
-    payload = {"flow": "booth-v2", "stage": "fresher", "about": ABOUT_FRESHER}
+    payload = {"flow": "booth-v5", "stage": "fresher", "about": {"education": "degree", "field": "it_eng"}}
     for answers in ([{"q": "booth_value", "o": 0}], [{"q": "booth_scenario", "o": True}],
-                    [{"q": "booth_scenario", "o": 7}]):
+                    [{"q": "booth_scenario", "o": 5}]):
         assert client.post("/api/next", json={**payload, "answers": answers}).status_code == 400
+
+
+def test_legacy_booth_preserves_its_question_order_and_choice_indexes():
+    payload = {"flow": "booth-v2", "stage": "fresher", "about": ABOUT_FRESHER,
+               "answers": [{"q": "booth_scenario", "o": 4}, {"q": "booth_done", "o": 5}]}
+    response = client.post("/api/next", json=payload)
+    assert response.status_code == 200
+    item = response.get_json()
+    assert item["number"] == 3 and item["max"] == 6
+    assert item["question"]["id"] == "booth_keep" and len(item["question"]["options"]) == 6
 
 
 def make_result(stage="fresher", about=ABOUT_FRESHER, target="data_analyst"):
