@@ -74,6 +74,7 @@ function fakeBackend(overrides = {}) {
 
 async function startGame(user) {
   render(<ErrorBoundary><App /></ErrorBoundary>);
+  await user.click(await screen.findByRole("button", { name: "Play" }));
   await user.click(await screen.findByRole("button", { name: /Fresh graduate/ }));
   await screen.findByText(/First, a little about you/);
 }
@@ -115,27 +116,27 @@ describe("AI Career Profiler", () => {
     await fillAbout(user);
     await answerAll(user);
     expect(await screen.findByRole("heading", { name: "Data Analyst" })).toBeInTheDocument();
-    expect(screen.getByText("Why the AI picked this")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Yes, that's me/ }));
-    expect(await screen.findByText(/Your plan has/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Careers worth exploring" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "See roadmap for Data Analyst" }));
+    expect(await screen.findByRole("heading", { name: "Scan for your full plan" })).toBeInTheDocument();
     // the plan request carries the server's signature for the AI picks
     expect(calls.find((c) => c.path === "/api/result").body.signature).toBe("sig");
-    for (const next of ["Path & roadmap", "Jobs", "Take it home"]) {
-      await user.click(screen.getByRole("button", { name: new RegExp(`Next: .*${next}`) }));
-    }
-    expect(screen.getByText("Scan to download your career plan")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Open career pamphlet/ })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Back to Home" }));
+    expect(screen.getByRole("heading", { name: "AI Career Profiler" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button")).toEqual([screen.getByRole("button", { name: "Play" })]);
   });
 
-  it("writes the first guess's plan in the background, so accepting it needs no second AI call", async () => {
+  it("requests a plan only after the visitor chooses a career", async () => {
     const user = userEvent.setup();
     const calls = fakeBackend();
     await startGame(user);
     await fillAbout(user);
     await answerAll(user);
     await screen.findByRole("heading", { name: "Data Analyst" });
-    await waitFor(() => expect(calls.filter((c) => c.path === "/api/result")).toHaveLength(1));
-    await user.click(screen.getByRole("button", { name: /Yes, that's me/ }));
-    await screen.findByText(/Your plan has/);
+    expect(calls.filter((c) => c.path === "/api/result")).toHaveLength(0);
+    await user.click(screen.getByRole("button", { name: "See roadmap for Data Analyst" }));
+    await screen.findByText("Scan for your full plan");
     expect(calls.filter((c) => c.path === "/api/result")).toHaveLength(1);
   });
 
@@ -166,15 +167,15 @@ describe("AI Career Profiler", () => {
     expect(await screen.findByText("Question 2 · the AI may guess early 👀")).toBeInTheDocument();
   });
 
-  it("shows other guesses when the first one is wrong", async () => {
+  it("shows multiple career ideas at once", async () => {
     const user = userEvent.setup();
     fakeBackend();
     await startGame(user);
     await fillAbout(user);
     await answerAll(user);
     await screen.findByRole("heading", { name: "Data Analyst" });
-    await user.click(screen.getByRole("button", { name: /guess again/ }));
     expect(screen.getByRole("heading", { name: "Teacher" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Chef" })).toBeInTheDocument();
   });
 
   it("offers Try again when the AI matching fails", async () => {
@@ -202,9 +203,8 @@ describe("AI Career Profiler", () => {
     await startGame(user);
     await fillAbout(user);
     await answerAll(user);
-    await user.click(await screen.findByRole("button", { name: /Yes, that's me/ }));
-    await user.click(await screen.findByRole("button", { name: /Take it home/ }));
-    expect(screen.getByText(/could not be saved this time/)).toBeInTheDocument();
+    await user.click(await screen.findByRole("button", { name: "See roadmap for Data Analyst" }));
+    expect(await screen.findByText("Your career pamphlet could not be saved.")).toBeInTheDocument();
   });
 
   it("shows a friendly screen instead of a blank page if a screen crashes", async () => {
@@ -218,6 +218,7 @@ describe("AI Career Profiler", () => {
   it("says clearly when the server cannot be reached", async () => {
     vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("offline"));
     await act(async () => { render(<App />); });
+    await userEvent.setup().click(screen.getByRole("button", { name: "Play" }));
     expect(await screen.findByText(/Can't reach the server/)).toBeInTheDocument();
   });
 });

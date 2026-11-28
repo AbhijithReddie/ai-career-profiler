@@ -1,5 +1,5 @@
 {
   "regions": ["sin1"],
-  "builds": [{ "src": "app.py", "use": "@vercel/python", "config": { "includeFiles": ["data/**", "fonts/**"] } }],
+  "builds": [{ "src": "app.py", "use": "@vercel/python", "config": { "includeFiles": ["data/**", "fonts/**", "templates/**"] } }],
   "routes": [{ "src": "/(.*)", "dest": "app.py" }]
 }

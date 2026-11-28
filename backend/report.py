@@ -1,13 +1,15 @@
 """
-Builds the downloadable career report (PDF): profile, AI analysis and job matches.
+Builds the two-page PDF with a career roadmap and a BELLS Tech advertisement.
 """
 
 import logging
 import re
-from datetime import date
 from pathlib import Path
 
 from fpdf import FPDF
+
+from pamphlet import CATALOGUE, CONTACT, WHATSAPP, advert_tracks
+from roadmaps import roadmap_for
 
 logging.getLogger("fpdf").setLevel(logging.ERROR)     # quiet "missing glyph" notices
 
@@ -17,13 +19,13 @@ FONT = "NotoSans"
 FALLBACK_FONTS = {"NotoSC": "NotoSansSC-Regular.ttf", "NotoTamil": "NotoSansTamil-Regular.ttf",
                   "NotoTelugu": "NotoSansTelugu-Regular.ttf", "NotoDeva": "NotoSansDevanagari-Regular.ttf"}
 
-BLUE = (37, 125, 224)
-NAVY = (11, 61, 145)
-DARK = (25, 25, 25)
-GREY = (102, 102, 102)
-LIGHT = (230, 240, 252)
-GREEN = (30, 107, 58)
-RED = (155, 28, 28)
+INK = (35, 23, 85)
+VIOLET = (78, 54, 183)
+MUTED = (76, 68, 103)
+LILAC = (236, 228, 255)
+AQUA = (224, 246, 249)
+PEACH = (255, 239, 225)
+WHITE = (255, 255, 255)
 
 # Emojis and symbols no font here can draw
 NO_FONT = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\u2B00-\u2BFF\uFE00-\uFE0F\u200D\u20E3]")
@@ -50,133 +52,136 @@ def new_pdf():
     return pdf
 
 
-def heading(pdf, text):
-    if pdf.get_y() > 255:
-        pdf.add_page()
-    pdf.ln(3)
-    pdf.set_font(FONT, "B", 12.5)
-    pdf.set_text_color(*NAVY)
-    pdf.cell(0, 7, clean(text), new_x="LMARGIN", new_y="NEXT")
-    pdf.set_draw_color(*BLUE)
-    pdf.set_line_width(0.6)
-    pdf.line(pdf.l_margin, pdf.get_y(), pdf.l_margin + 22, pdf.get_y())
-    pdf.ln(2.5)
+def box(pdf, x, y, w, h, colour):
+    pdf.set_fill_color(*colour)
+    pdf.rect(x, y, w, h, "F")
 
 
-def body(pdf, text, bold=False, size=10, color=DARK):
-    pdf.set_font(FONT, "B" if bold else "", size)
-    pdf.set_text_color(*color)
-    pdf.multi_cell(0, 5.2, clean(text), align="L", new_x="LMARGIN", new_y="NEXT")
+def text(pdf, x, y, width, value, *, size=10, bold=False, colour=INK, lines=1, link=""):
+    """Lay out bounded text so long generated prose never overlaps another card."""
+    value = clean(value)
+    style = "B" if bold else ""
+    pdf.set_font(FONT, style, size)
+    pdf.set_text_color(*colour)
+    line_height = size * 0.44
+    wrapped = pdf.multi_cell(width, line_height, value, align="L", dry_run=True, output="LINES")
+    if len(wrapped) > lines:
+        limit = wrapped[lines - 1].rstrip(".,; ")
+        while limit and pdf.get_string_width(limit + "…") > width - 2 * pdf.c_margin:
+            limit = limit[:-1]
+        wrapped = [*wrapped[:lines - 1], limit + "…"]
+    pdf.set_xy(x, y)
+    pdf.multi_cell(width, line_height, "\n".join(wrapped), align="L", new_x="LEFT", new_y="NEXT", link=link)
 
 
-def bar(pdf, percent):
-    y = pdf.get_y() + 0.3
-    pdf.set_fill_color(*LIGHT)
-    pdf.rect(pdf.l_margin, y, 180, 2.2, "F")
-    pdf.set_fill_color(*BLUE)
-    pdf.rect(pdf.l_margin, y, 180 * max(0, min(100, percent)) / 100, 2.2, "F")
-    pdf.ln(3.8)
+def circle(pdf, x, y, diameter, fill):
+    pdf.set_fill_color(*fill)
+    pdf.ellipse(x, y, diameter, diameter, "F")
 
 
-def build_pdf(profile, story, job_data=None):
-    pdf = new_pdf()
-    pdf.set_auto_page_break(auto=True, margin=14)
+def roadmap_page(pdf, profile):
+    route = roadmap_for(profile)
+    stages = route["stages"]
     pdf.add_page()
-    chosen = profile["chosen"]
-    reasons = {item["id"]: item for item in story["careers"]}
+    box(pdf, 0, 0, 210, 297, (248, 246, 255))
+    box(pdf, 0, 0, 210, 53, INK)
+    pdf.set_draw_color(111, 89, 184)
+    pdf.set_line_width(.45)
+    for size in (24, 34, 45):
+        pdf.ellipse(176 - size / 2, 24 - size / 2, size, size)
+    circle(pdf, 174, 22, 4, (169, 147, 255))
 
-    # ---------- Header ----------
-    pdf.set_fill_color(*NAVY)
-    pdf.rect(0, 0, 210, 44, "F")
-    pdf.set_xy(15, 9)
-    pdf.set_font(FONT, "", 10)
-    pdf.set_text_color(200, 220, 250)
-    pdf.cell(0, 5, clean(f"AI CAREER PROFILER  |  {profile['name'] or 'Your'} career report  |  "
-                         f"{date.today().strftime('%d %B %Y')}"), new_x="LMARGIN", new_y="NEXT")
-    pdf.set_x(15)
-    pdf.set_font(FONT, "B", 22)
-    pdf.set_text_color(255, 255, 255)
-    pdf.cell(0, 12, clean(chosen["name"]), new_x="LMARGIN", new_y="NEXT")
-    pdf.set_x(15)
-    pdf.set_font(FONT, "I", 11)
-    pdf.cell(0, 6, clean(story["headline"]))
-    pdf.set_y(51)
+    name = (profile.get("name") or "").strip()
+    text(pdf, 14, 8, 136, f"{name}’s career roadmap" if name else "Your career roadmap",
+         size=10.2, bold=True, colour=(220, 207, 255), lines=1)
+    text(pdf, 14, 17, 152, profile["chosen"]["name"], size=22, bold=True, colour=WHITE, lines=2)
+    text(pdf, 14, 43, 151, "Singapore career pathways", size=9.3, colour=(220, 207, 255))
 
-    body(pdf, f"Overall fit {chosen['overall_fit']}%   |   AI match {chosen['personality_fit']}%   |   "
-              f"Skills ready {chosen['skills_ready']}%", bold=True, color=BLUE)
-    if chosen.get("path"):
-        body(pdf, f"Path from your education: {chosen['path']['label'].split(' ', 1)[1]} - {chosen['path']['note']}")
+    school = route["starting_point"]
+    top = 63
+    if school:
+        box(pdf, 15, 58, 180, 22, LILAC)
+        text(pdf, 18, 59.5, 174, school[0], size=9.1, bold=True)
+        text(pdf, 18, 65, 174, school[1], size=9.5, colour=MUTED, lines=3)
+        top = 85
 
-    # ---------- Profile (Task 1) ----------
-    heading(pdf, "Your profile")
-    body(pdf, f"Stage: {profile['stage_label']}   |   Education: {profile['education']['level']} "
-              f"({profile['education']['field']})")
-    experience = profile["experience"]["summary"]
-    if profile["experience"]["current_role"]:
-        experience += f" - {profile['experience']['current_role']}"
-    body(pdf, f"Experience: {experience}")
-    body(pdf, "Skills: " + (", ".join(profile["skills"]) or "None listed yet"))
-    body(pdf, "Top interests: " + ", ".join(f"{clean(t)} {s}%" for t, s in list(profile["interests"].items())[:3]))
-    body(pdf, "Top soft skills: " + ", ".join(f"{t} {s}%" for t, s in list(profile["soft_skills"].items())[:4]))
+    bottom = 221
+    stride = min(39, (bottom - top) / len(stages))
+    pdf.set_draw_color(159, 137, 220)
+    pdf.set_line_width(.8)
+    pdf.line(19, top + 9, 19, top + (len(stages) - 1) * stride + 9)
+    for index, (label, guidance) in enumerate(stages):
+        y = top + index * stride
+        box(pdf, 29, y, 166, stride - 3.1, WHITE)
+        box(pdf, 29, y, 1.6, stride - 3.1, (LILAC, AQUA, PEACH)[index % 3])
+        circle(pdf, 15, y + 4, 8, VIOLET)
+        text(pdf, 16.25, y + 6, 5.5, str(index + 1), size=8.4, bold=True, colour=WHITE)
+        text(pdf, 33, y + 2, 158, label, size=11.5, bold=True)
+        text(pdf, 33, y + 8.2, 158, guidance, size=9.55, colour=MUTED, lines=3)
 
-    # ---------- AI analysis (Task 2) ----------
-    heading(pdf, "Who you are")
-    body(pdf, story["summary"])
-    pdf.ln(1)
-    for strength in story["strengths"]:
-        body(pdf, strength["title"], bold=True, size=10)
-        body(pdf, strength["detail"], size=9.5, color=GREY)
-    pdf.ln(1)
-    body(pdf, "Transferable skills: " + ", ".join(story["transferable_skills"]))
+    for index, (label, content, colour) in enumerate([
+        ("Do", route["do"], AQUA), ("Don’t", route["dont"], PEACH),
+    ]):
+        x = 15 + index * 92
+        box(pdf, x, 226, 88, 34, colour)
+        text(pdf, x + 3, 228.5, 82, label, size=12, bold=True)
+        text(pdf, x + 3, 236, 82, content, size=9.3, colour=MUTED, lines=5)
 
-    heading(pdf, f"Your skill gap for {chosen['name']}")
-    body(pdf, "You have: " + (", ".join(chosen["have_skills"]) or "None yet"), color=GREEN)
-    plan = {item["skill"]: item["how"] for item in story["gap_plan"]}
-    for skill in chosen["missing_skills"]:
-        body(pdf, f"To build - {skill}: {plan.get(skill, '')}", size=9.5, color=RED)
+    text(pdf, 14, 265, 181, "Check the current requirements", size=9.3, bold=True)
+    for index, (label, url) in enumerate(route["sources"][:3]):
+        text(pdf, 14 + index * 61, 271, 59, label, size=8.3, colour=VIOLET, lines=2, link=url)
+    text(pdf, 14, 285, 181, "Use this roadmap to plan next steps. Admission, registration and hiring decisions depend on the relevant organisation.",
+         size=7.6, colour=MUTED, lines=2)
 
-    heading(pdf, "Your learning roadmap")
-    for step in story["roadmap"]:
-        body(pdf, step["step"], bold=True)
-        body(pdf, step["action"], size=9.5)
-    pdf.ln(1)
-    body(pdf, "Getting started in Singapore: " + story["singapore_tip"], size=9.5, color=GREY)
 
-    heading(pdf, "Your top career matches")
-    for match in profile["matches"]:
-        pdf.set_font(FONT, "B", 10.5)
-        pdf.set_text_color(*DARK)
-        pdf.cell(130, 6, clean(match["name"]))
-        pdf.set_text_color(*BLUE)
-        pdf.cell(0, 6, f"{match['overall_fit']}% fit", align="R", new_x="LMARGIN", new_y="NEXT")
-        bar(pdf, match["overall_fit"])
-        body(pdf, f"AI match {match['personality_fit']}%  |  Skills ready {match['skills_ready']}%  |  "
-                  f"To build: {', '.join(match['missing_skills'][:3]) or 'none'}", size=8.5, color=GREY)
-        body(pdf, reasons.get(match["id"], {}).get("why", ""), size=9.5)
-        pdf.ln(1.5)
+def advert_page(pdf):
+    pdf.add_page()
+    box(pdf, 0, 0, 210, 297, (250, 248, 255))
+    box(pdf, 0, 0, 210, 102, LILAC)
+    box(pdf, 0, 0, 210, 3, VIOLET)
+    text(pdf, 14, 12, 150, "BELLS TECH", size=16, bold=True, colour=VIOLET)
+    text(pdf, 14, 21, 150, "BELLS Institute of Higher Learning  ·  Singapore", size=9.5, colour=MUTED)
+    text(pdf, 14, 33, 143, "Build the skills for\nyour next move", size=29, bold=True, lines=2)
+    text(pdf, 14, 68, 126, "Explore hands-on short courses and career transition programmes in technology and digital skills.",
+         size=11, colour=MUTED, lines=3)
+    pdf.set_draw_color(160, 136, 225)
+    pdf.set_line_width(.5)
+    for size in (32, 44, 57):
+        pdf.ellipse(174 - size / 2, 62 - size / 2, size, size)
+    circle(pdf, 164, 52, 20, WHITE)
+    circle(pdf, 170, 58, 8, VIOLET)
+    circle(pdf, 146, 56, 6, (20, 123, 141))
+    circle(pdf, 190, 42, 5, (178, 97, 148))
+    circle(pdf, 181, 83, 4, VIOLET)
 
-    # ---------- Job matches (Task 3) ----------
-    if job_data:
-        heading(pdf, "Real jobs in Singapore for you")
-        if not job_data["jobs"]:
-            body(pdf, f"{job_data.get('message', '')} Search: {job_data['search_url']}", size=9.5)
-        for job in job_data["jobs"][:6]:
-            if pdf.get_y() > 262:
-                pdf.add_page()
-            salary = (f"S${job['salary_min']:,} - S${job['salary_max']:,}"
-                      if job["salary_min"] and job["salary_max"] else "Salary not shown")
-            body(pdf, f"{job['title']}  ({job['match_score']}% match)", bold=True)
-            body(pdf, f"{job['company']}  |  {salary}  |  {job['min_experience'] or 0}+ yrs", size=9, color=GREY)
-            body(pdf, "Matched: " + (", ".join(job["matched_skills"][:5]) or "-") + "   |   To build: "
-                      + (", ".join(job["missing_skills"][:4]) or "-"), size=9)
-            pdf.set_font(FONT, "U", 9)
-            pdf.set_text_color(*BLUE)
-            pdf.cell(0, 5, "Apply on MyCareersFuture", link=job["url"], new_x="LMARGIN", new_y="NEXT")
-            pdf.ln(1.5)
+    text(pdf, 14, 110, 182, "Explore BELLS Tech courses", size=17, bold=True)
+    for index, (title, courses) in enumerate(advert_tracks()):
+        x = 15 + index % 2 * 92
+        y = 124 + index // 2 * 47
+        colour = (AQUA, PEACH, LILAC, (238, 232, 252))[index]
+        box(pdf, x, y, 88, 43, colour)
+        text(pdf, x + 4, y + 3, 80, title, size=12.2, bold=True)
+        for course_index, course in enumerate(courses):
+            course_y = y + 13 + course_index * 12
+            circle(pdf, x + 5, course_y + 1.6, 1.6, VIOLET)
+            text(pdf, x + 9, course_y, 73, course["name"], size=9.7, colour=VIOLET, lines=2, link=course["url"])
 
-    pdf.ln(3)
-    note = "AI analysis" if story.get("ai_used") else "Analysis from our career guide"
-    body(pdf, f"{note} based on your answers. Job listings come from MyCareersFuture.gov.sg and change daily. "
-              "Use this report as a starting point.", size=8, color=GREY)
+    box(pdf, 15, 222, 180, 15, WHITE)
+    text(pdf, 19, 225, 171, "Check the course page for schedules, entry requirements and funding eligibility.",
+         size=9.2, colour=MUTED, lines=2)
+    box(pdf, 15, 242, 180, 35, INK)
+    text(pdf, 19, 245, 172, "Find a course that fits your goals", size=14, bold=True, colour=WHITE)
+    text(pdf, 19, 256, 77, "Browse bellstech.sg/courses", size=10, bold=True, colour=(220, 207, 255), link=CATALOGUE)
+    text(pdf, 104, 256, 85, "WhatsApp +65 8087 0497", size=10, bold=True, colour=(199, 244, 247), link=WHATSAPP)
+    text(pdf, 19, 265, 171, "2 Leng Kee Road, Thye Hong Centre #04-08, Singapore 159086",
+         size=8.8, colour=WHITE, link=CONTACT)
+    text(pdf, 14, 284, 182, "Sponsored course guide  /  BELLS Tech", size=8.4, colour=MUTED)
 
+
+def build_pdf(profile):
+    pdf = new_pdf()
+    pdf.set_title("Singapore career roadmap | BELLS Tech")
+    pdf.set_auto_page_break(False)
+    roadmap_page(pdf, profile)
+    advert_page(pdf)
     return bytes(pdf.output())

@@ -1,0 +1,1186 @@
+{
+  "air_traffic_controller": {
+    "stages": [
+      [
+        "Check CAAS recruitment",
+        "Review the open Probationary Air Traffic Control Officer intake and eligibility on Careers@Gov. Check shift work and understand the training bond."
+      ],
+      [
+        "Pass selection",
+        "Complete the CAAS selection process, including aptitude assessments. Prepare by practising sustained focus, careful communication and reasoned decisions."
+      ],
+      [
+        "Train in a specialisation",
+        "Complete the primary course at the Singapore Aviation Academy, then simulator and on-the-job training in the control stream that CAAS assigns you."
+      ],
+      [
+        "Qualify to work operationally",
+        "Demonstrate the required competencies and obtain the ATC licence before operational work. Maintain readiness and applicable professional requirements."
+      ]
+    ],
+    "do": "Compare operational controller and support officer roles, and ask about the shift pattern and bond.",
+    "dont": "Do not confuse ATC support training or a generic aviation degree with an operational ATC licence.",
+    "sources": [
+      [
+        "CAAS air traffic control careers",
+        "https://www.caas.gov.sg/careers/careers-in-air-traffic-control/"
+      ]
+    ]
+  },
+  "aircraft_technician": {
+    "stages": [
+      [
+        "Choose a technical pathway",
+        "Compare ITE, polytechnic and employer trainee routes. Decide whether you want to work on mechanics, avionics or another aircraft maintenance specialism."
+      ],
+      [
+        "Develop supervised competence",
+        "Complete approved practical training or employer attachment. Build accurate maintenance records, tool discipline, procedure reading and safety reporting."
+      ],
+      [
+        "Understand certifying roles",
+        "If you aim to certify maintenance, check CAAS SAR-66 licence categories, exams and experience. A CAAS SAR-147 course is one recognised training route."
+      ],
+      [
+        "Gain experience and authorisation",
+        "Apply for suitable maintenance work. Record qualifying experience and meet licence, aircraft type and employer authorisation conditions for certifying roles."
+      ]
+    ],
+    "do": "Ask employers about supervised training, experience logs and progression to a licensed role.",
+    "dont": "Do not confuse an aircraft technician job title or course certificate with authority to sign off maintenance.",
+    "sources": [
+      [
+        "CAAS aircraft maintenance licensing",
+        "https://www.caas.gov.sg/personnel-licensing/aircraft-maintenance-personnel/"
+      ]
+    ]
+  },
+  "architect": {
+    "stages": [
+      [
+        "Choose a recognised course",
+        "Check the Board of Architects’ list of approved qualifications before applying. Choose an architecture programme that leads to the recognised qualification."
+      ],
+      [
+        "Develop a design portfolio",
+        "Demonstrate design thinking through sketches, models and technical drawings. Keep a record of your choices, feedback and revisions during school placements."
+      ],
+      [
+        "Complete professional experience",
+        "Work after qualification in an appropriate architecture role. One BOA route requires two years of practice, including 12 continuous months in Singapore."
+      ],
+      [
+        "Pass the exam and register",
+        "Pass the professional practice examination for the applicable route and apply to the Board of Architects. Verify current practice certificate obligations."
+      ]
+    ],
+    "do": "Keep clear records of supervised work and check with BOA which experience counts.",
+    "dont": "Do not assume a drafting, interior design or architectural studies qualification alone permits registered practice.",
+    "sources": [
+      [
+        "Board of Architects registration",
+        "https://www.boa.gov.sg/register/requirements/"
+      ]
+    ]
+  },
+  "civil_servant": {
+    "stages": [
+      [
+        "Choose a public-service function",
+        "Compare policy, programme operations, service delivery and specialist roles on Careers@Gov. Note which agencies accept your qualifications and experience."
+      ],
+      [
+        "Build transferable evidence",
+        "Practise clear writing, service design and stakeholder communication. Document a project where you improved an outcome while respecting procedure."
+      ],
+      [
+        "Apply against the posting",
+        "Tailor your CV to the role's stated criteria. Prepare for any assessments and interviews with examples of collaboration, judgement and service delivery."
+      ],
+      [
+        "Grow within the organisation",
+        "Develop in your assigned function and use feedback to build public-sector context. Explore future rotations and specialist pathways where available."
+      ]
+    ],
+    "do": "Read the vacancy’s specific requirements and connect your experience to the function it serves.",
+    "dont": "Do not assume all government agencies recruit through a single graduate scheme.",
+    "sources": [
+      [
+        "Careers@Gov application guide",
+        "https://www.careers.gov.sg/join-us/what-to-expect/"
+      ],
+      [
+        "Public service career pathways",
+        "https://www.careers.gov.sg/what-we-offer/diverse-career-pathways/"
+      ]
+    ]
+  },
+  "corporate_trainer": {
+    "stages": [
+      [
+        "Pick a training niche",
+        "Choose an industry topic you can demonstrate, such as service operations or process improvement. Compare internal training, freelance and WSQ provider roles."
+      ],
+      [
+        "Learn adult education practice",
+        "Practise writing outcomes, facilitating discussions and assessing learning. Compare current IAL credentials and any additional requirements from the provider."
+      ],
+      [
+        "Pilot a workshop",
+        "Build a short workshop with a scenario, practice task and feedback method. Run it with a small audience and make changes based on observed outcomes."
+      ],
+      [
+        "Show facilitation evidence",
+        "Prepare a brief demo, session plan and feedback summary. Apply for roles aligned with your domain or progress through an established training provider."
+      ]
+    ],
+    "do": "Confirm whether the specific learner programme or provider requires an adult educator credential or registration.",
+    "dont": "Do not mistake slides, subject knowledge or attendance surveys for evidence of learning and transfer.",
+    "sources": [
+      [
+        "Institute for Adult Learning",
+        "https://www.ial.edu.sg/for-adult-educators/"
+      ],
+      [
+        "SkillsFuture Training and Adult Education",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_tae_booklet_20181101_finalv01.pdf"
+      ]
+    ]
+  },
+  "customs_officer": {
+    "stages": [
+      [
+        "Choose the correct agency",
+        "Distinguish Singapore Customs trade facilitation and revenue enforcement from ICA immigration and checkpoints. Compare vacancies in your chosen agency."
+      ],
+      [
+        "Check requirements and apply",
+        "Review the role’s qualifications, citizenship or other eligibility in the current posting. Prepare accurate records, motivations and examples of judgement."
+      ],
+      [
+        "Complete agency selection",
+        "Follow the published recruitment process. Practise analysing a case, explaining a decision clearly and handling information with integrity."
+      ],
+      [
+        "Train and build experience",
+        "Complete the appointed agency’s training. Build competence in the rules, documentation and stakeholder communication required for your specific post."
+      ]
+    ],
+    "do": "Use official descriptions to compare roles before selecting a qualification or applying.",
+    "dont": "Do not assume ICA recruitment criteria automatically apply to Singapore Customs, or vice versa.",
+    "sources": [
+      [
+        "Singapore Customs careers",
+        "https://www.customs.gov.sg/know-customs/careers/"
+      ],
+      [
+        "ICA careers FAQs",
+        "https://www.ica.gov.sg/careers/career-faqs"
+      ]
+    ]
+  },
+  "dentist": {
+    "stages": [
+      [
+        "Check admission prerequisites",
+        "Compare the NUS Bachelor of Dental Surgery subject and selection requirements for your qualification. Plan a science route that meets those requirements."
+      ],
+      [
+        "Complete recognised training",
+        "Complete a recognised dental degree and supervised clinical training. Develop safe practice, patient communication and documented clinical judgement."
+      ],
+      [
+        "Register before practising",
+        "Apply to the Singapore Dental Council for the correct registration category and obtain the relevant practising certificate before treating patients."
+      ],
+      [
+        "Build experience after entry",
+        "Follow your registration and employer conditions. Gain experience in general dentistry before considering an accredited specialist training route."
+      ]
+    ],
+    "do": "Confirm recognition and registration conditions before accepting an overseas dental degree offer.",
+    "dont": "Do not treat dental assisting, short courses or cosmetic training as a qualification to practise dentistry.",
+    "sources": [
+      [
+        "NUS Dentistry admissions",
+        "https://www.dentistry.nus.edu.sg/ug/prospective-students/"
+      ],
+      [
+        "SDC registration procedures",
+        "https://www.sdc.gov.sg/for-professionals/apply-for-registration/registration-procedures/"
+      ]
+    ]
+  },
+  "dietitian": {
+    "stages": [
+      [
+        "Choose a dietetics qualification",
+        "Compare relevant programmes with assessed clinical placements, such as SIT’s Dietetics and Nutrition degree. Check science prerequisites for your route."
+      ],
+      [
+        "Complete practice education",
+        "Complete supervised placements spanning clinical dietetics, food service and community nutrition. Build safe assessment, counselling and documentation skills."
+      ],
+      [
+        "Check employer requirements",
+        "Compare hospital and community postings for qualification and credential requirements. Check current professional accreditation expectations and scope."
+      ],
+      [
+        "Start with supported practice",
+        "Seek an entry role aligned with your placements. Keep developing evidence appraisal, culturally appropriate nutrition care and interdisciplinary communication."
+      ]
+    ],
+    "do": "Choose training with supervised dietetic placements and verify the employer's credential criteria.",
+    "dont": "Do not market a short nutrition course as equivalent to an entry-to-practice dietetics degree.",
+    "sources": [
+      [
+        "SIT Dietetics and Nutrition",
+        "https://www.singaporetech.edu.sg/undergraduate-programmes/dietetics-and-nutrition"
+      ],
+      [
+        "SNDA professional FAQs",
+        "https://snda.org.sg/FAQ"
+      ]
+    ]
+  },
+  "diplomat": {
+    "stages": [
+      [
+        "Explore Foreign Service tracks",
+        "Compare MFA’s Political and Economic and Functional and Corporate tracks. Check published requirements, including citizenship and ability to work abroad."
+      ],
+      [
+        "Build writing and analysis",
+        "Read across international and ASEAN affairs. Practise briefing Singapore’s interests, writing concise assessments and discussing policy trade-offs."
+      ],
+      [
+        "Prepare for MFA selection",
+        "For the Political and Economic role, MFA outlines online tests and discussion, an assessment centre and panel interview. Verify the current process."
+      ],
+      [
+        "Train and build assignments",
+        "If appointed, build diplomatic skills through ministry training and on-the-job work. Prepare for changing responsibilities across HQ and overseas postings."
+      ]
+    ],
+    "do": "Consider an MFA internship if eligible and prepare for relocation, policy writing and consular responsibilities.",
+    "dont": "Do not assume any particular degree guarantees selection or that language study replaces analytical evidence.",
+    "sources": [
+      [
+        "MFA Foreign Service Officer",
+        "https://www.mfa.gov.sg/careers/career-opportunities/foreign-service-officer/foreign-service-officer-political-and-economic/"
+      ],
+      [
+        "MFA careers and internships",
+        "https://www.mfa.gov.sg/careers/"
+      ]
+    ]
+  },
+  "doctor": {
+    "stages": [
+      [
+        "Choose pre-U subjects",
+        "For NUS MBBS, the A-Level example is H2 Chemistry and H2 Biology or Physics. Check IB and eligible diploma prerequisites for each medical school."
+      ],
+      [
+        "Apply to medicine",
+        "Apply to a recognised medical programme such as NUS or NTU MBBS. Prepare for the school's selection process and required assessments. NTU requires UCAT."
+      ],
+      [
+        "Complete medical school",
+        "Finish the MBBS, including assessed clinical placements. Build experience communicating with patients and working within supervised hospital teams."
+      ],
+      [
+        "Start supervised practice",
+        "Apply for Singapore Medical Council provisional registration through an eligible employer. Complete 12 months of approved PGY1 training for certification."
+      ],
+      [
+        "Register and progress",
+        "Eligible local graduates apply for full SMC registration after meeting its conditions. Explore medical officer work and specialty training afterwards."
+      ]
+    ],
+    "do": "Verify recognition of any overseas medical degree with SMC before enrolling.",
+    "dont": "Do not treat short courses, self-study or an undergraduate science degree as permission to practise medicine.",
+    "sources": [
+      [
+        "NUS MBBS admissions",
+        "https://medicine.nus.edu.sg/prospective-students/nus-medicine-pre-requisites/"
+      ],
+      [
+        "NTU MBBS admissions",
+        "https://www.ntu.edu.sg/admissions/undergraduate/undergraduate-programme/bachelor-of-medicine-and-bachelor-of-surgery-%28mbbs%29"
+      ],
+      [
+        "SMC supervised practice",
+        "https://www.smc.gov.sg/for-professionals/apply-for-registration/provisional-registration/"
+      ]
+    ],
+    "school": [
+      "After secondary school",
+      "Choose a recognised pre-university route such as JC or IB. Keep Chemistry and Biology or Physics open, and check the exact rules for your qualification."
+    ]
+  },
+  "electrician": {
+    "stages": [
+      [
+        "Compare electrical work routes",
+        "Review EMA electrician licence eligibility routes. Compare relevant ITE electrical training and employer apprenticeships against the experience requirements."
+      ],
+      [
+        "Build supervised experience",
+        "Work under the appropriate supervision and record practical experience. Learn safe isolation, documentation and compliance through formal workplace training."
+      ],
+      [
+        "Complete licensing steps",
+        "Meet EMA’s academic, experience and assessment requirements for your route. Apply for the electrician licence through the official process when eligible."
+      ],
+      [
+        "Practise within licence scope",
+        "Understand what work your licence covers and when a higher class is required. Keep training records and follow workplace safety and regulatory procedures."
+      ]
+    ],
+    "do": "Confirm your qualifications and experience will count toward the exact EMA licence class you intend to seek.",
+    "dont": "Do not carry out electrical work unsupervised or accept work beyond your authorisation or competence.",
+    "sources": [
+      [
+        "EMA electrician licence",
+        "https://www.ema.gov.sg/regulations-licences/licences/worker-licences/electricians-licence"
+      ]
+    ]
+  },
+  "firefighter": {
+    "stages": [
+      [
+        "Choose an SCDF route",
+        "Compare SCDF’s uniformed Fire and Rescue roles, including Direct-Entry Sergeant and work-study routes. Check which accepts your current qualifications."
+      ],
+      [
+        "Prepare for selection",
+        "Check the current posting’s academic, medical and fitness criteria. Prepare evidence of teamwork and responsible decision-making under pressure."
+      ],
+      [
+        "Complete fire and rescue training",
+        "If selected, complete the assigned SCDF training and assessments. Build safe communication, physical readiness and adherence to team procedures."
+      ],
+      [
+        "Start supported service",
+        "Develop experience under supervision and maintain required readiness. Explore instructor or other career pathways only after building operational experience."
+      ]
+    ],
+    "do": "Use a gradual fitness plan and share honest information about your readiness and experience.",
+    "dont": "Do not practise hazardous emergency scenarios independently or treat a basic course as SCDF qualification.",
+    "sources": [
+      [
+        "SCDF uniformed careers",
+        "https://www.scdf.gov.sg/join-us/uniformed-positions"
+      ],
+      [
+        "SCDF Direct-Entry Sergeant",
+        "https://www.scdf.gov.sg/join-us/uniformed-positions/direct-entry-sergeant"
+      ]
+    ]
+  },
+  "forensic_scientist": {
+    "stages": [
+      [
+        "Choose a forensic discipline",
+        "Compare HSA and other laboratory roles in chemistry, biology, physics or related areas. Choose a relevant degree based on the actual vacancy criteria."
+      ],
+      [
+        "Build method and quality skills",
+        "Practise experimental design, lab safety and documented controls under supervision. Learn to explain uncertainty and preserve the integrity of records."
+      ],
+      [
+        "Get supervised exposure",
+        "Seek a research project, laboratory placement or quality assurance role. Document method validation and results using approved, non-sensitive examples."
+      ],
+      [
+        "Apply and train in scope",
+        "Apply to a forensic laboratory whose requirements match your field. Complete employer training and competency sign-off before working independently."
+      ]
+    ],
+    "do": "Read the exact posting because different forensic disciplines ask for different technical qualifications.",
+    "dont": "Do not rely on a generic crime-scene certificate or use real case material in a public portfolio.",
+    "sources": [
+      [
+        "HSA Forensic Scientist vacancy",
+        "https://sggovterp.wd102.myworkdayjobs.com/en-US/publicservicecareers/job/HEALTH-SCIENCES-AUTHORITY-BUILDING/Snr-Forensic-Scientist--Forensic-Physics--Reconstruction---Digital-_JR-10000057689"
+      ],
+      [
+        "HSA Careers",
+        "https://www.hsa.gov.sg/about-us/careers"
+      ]
+    ]
+  },
+  "healthcare_admin": {
+    "stages": [
+      [
+        "Choose a service area",
+        "Compare patient services, operations and healthcare administration roles. Review local vacancies for accepted business, health services or operations qualifications."
+      ],
+      [
+        "Build service experience",
+        "Seek an internship or entry role handling patient journeys, scheduling, reporting or clinic operations. Learn how to protect confidential information."
+      ],
+      [
+        "Practise process improvement",
+        "Draft a workflow map and a small improvement proposal with non-sensitive data. Show how you tracked demand, waiting times or service quality."
+      ],
+      [
+        "Apply and specialise",
+        "Target healthcare cluster roles that match your experience. Progress toward operations, quality or service design after building healthcare context."
+      ]
+    ],
+    "do": "Show how your previous service or project experience transfers to a specific healthcare workflow.",
+    "dont": "Do not present administration credentials as clinical qualifications or use identifiable patient data in work samples.",
+    "sources": [
+      [
+        "MOH Skills Framework",
+        "https://hpp.moh.gov.sg/guidelines/skills-framework/"
+      ]
+    ]
+  },
+  "instructional_designer": {
+    "stages": [
+      [
+        "Diagnose the learning need",
+        "Interview a stakeholder and define the real performance gap. Separate knowledge and practice needs from policy, process or tooling problems."
+      ],
+      [
+        "Design a course blueprint",
+        "Write measurable outcomes and map them to practice and assessments. Build accessible materials appropriate for adult, school or workforce learners."
+      ],
+      [
+        "Prototype and test",
+        "Build a short module in an authoring tool or LMS, with feedback and accessibility checks. Pilot the module and revise it using learner evidence."
+      ],
+      [
+        "Show the design decisions",
+        "Document your needs analysis, storyboard, assessment and iteration. Compare curriculum, e-learning and training designer vacancies before targeting a role."
+      ]
+    ],
+    "do": "Use the SkillsFuture framework to understand related roles and choose training that fits your target.",
+    "dont": "Do not treat uploading content to an LMS or adding animations as a substitute for learning design.",
+    "sources": [
+      [
+        "SkillsFuture Training and Adult Education",
+        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_tae_booklet_20181101_finalv01.pdf"
+      ],
+      [
+        "MySkillsFuture Learning Technology Designer",
+        "https://www.myskillsfuture.gov.sg/content/portal/en/industry-insights/industry-detail/occupation-listing/occupation-detail.Learning-Technology-Designer-120379.html"
+      ]
+    ]
+  },
+  "lawyer": {
+    "stages": [
+      [
+        "Pick a recognised law route",
+        "Check MinLaw’s Qualified Person rules before choosing a degree. Compare approved local law routes and the conditions that apply to any overseas route."
+      ],
+      [
+        "Finish training and verify status",
+        "Complete your qualifying law degree and verify Qualified Person status. Overseas graduates may face additional conditions or Part A examinations."
+      ],
+      [
+        "Pass professional assessments",
+        "Complete the applicable SILE Part B course and examinations. Follow SILE’s current sequence toward admission as a lawyer (non-practitioner)."
+      ],
+      [
+        "Train and seek day-one practice",
+        "Complete the prescribed practice training and follow the process for admission as an advocate and solicitor. Obtain a practising certificate where required."
+      ]
+    ],
+    "do": "Read the current rules for your own graduation and admission route before accepting a degree or training offer.",
+    "dont": "Do not assume an overseas LLB, law diploma or admission as a non-practitioner alone authorises legal practice.",
+    "sources": [
+      [
+        "MinLaw Singapore Bar requirements",
+        "https://www.mlaw.gov.sg/admission-to-the-bar/admission-requirements/"
+      ],
+      [
+        "SILE local graduate pathway",
+        "https://www.sile.edu.sg/the-singapore-bar-admission-local-graduates/overview/"
+      ]
+    ]
+  },
+  "lecturer": {
+    "stages": [
+      [
+        "Choose an institution type",
+        "Compare ITE, polytechnic and university vacancies in your discipline. Identify each institution’s qualifications, industry experience or research expectations."
+      ],
+      [
+        "Build subject credibility",
+        "Develop demonstrable depth in the subject. Collect examples of industry work for applied institutions or research and publications for research-oriented roles."
+      ],
+      [
+        "Show how you teach",
+        "Develop a short sample lesson with a clear outcome and an assessment. Use mentoring, adjunct work or workshops to gather evidence of teaching effectiveness."
+      ],
+      [
+        "Apply and build practice",
+        "Target a relevant opening and prepare a teaching demonstration or research presentation as specified. Continue developing assessment and curriculum design."
+      ]
+    ],
+    "do": "Read several live vacancies at your intended institution before committing to postgraduate study.",
+    "dont": "Do not assume that a single degree or qualification level is sufficient for every kind of lecturer role.",
+    "sources": [
+      [
+        "Singapore Polytechnic lecturer vacancy",
+        "https://sggovterp.wd102.myworkdayjobs.com/en-US/PublicServiceCareers/job/Lecturer---School-of-Electrical-and-Electronic-Engineering_JR-10000048882"
+      ],
+      [
+        "Careers@Gov application guide",
+        "https://www.careers.gov.sg/join-us/what-to-expect/"
+      ]
+    ]
+  },
+  "medical_lab": {
+    "stages": [
+      [
+        "Choose a laboratory science route",
+        "Compare biomedical or medical laboratory science programmes against local employer entry criteria. Favour courses with supervised clinical laboratory exposure."
+      ],
+      [
+        "Learn safe laboratory practice",
+        "Build evidence of specimen handling and quality controls, traceability and biosafety within your approved training. Practise documenting and reporting errors."
+      ],
+      [
+        "Complete work placement",
+        "Seek an attachment in a hospital or diagnostic laboratory. Document the methods and equipment you observed or used without disclosing patient information."
+      ],
+      [
+        "Start in a supported role",
+        "Apply for laboratory technologist roles aligned with your qualification. Complete local onboarding and competency checks before working independently."
+      ]
+    ],
+    "do": "Ask recruiters which qualifications and attachments they recognise for the laboratory section you want.",
+    "dont": "Do not include patient identifiers or claim independent competency from an observation-only placement.",
+    "sources": [
+      [
+        "NUHS Lab Technologist career",
+        "https://www.nuhs.edu.sg/careers-at-nuhs/nuhs-allied-health-professionals/medical-laboratory-technologist-Scientist"
+      ],
+      [
+        "SP Medical Laboratory Science",
+        "https://www.sp.edu.sg/pace/courses/all-courses/course-details/diploma-in-applied-science-%28medical-laboratory-science%29"
+      ]
+    ]
+  },
+  "military_officer": {
+    "stages": [
+      [
+        "Choose the right service",
+        "Compare current SAF service branches and career schemes. Identify officer roles aligned with your interests, education and service expectations."
+      ],
+      [
+        "Check entry and apply",
+        "Use the relevant service’s official recruitment route. Review current medical, fitness and academic criteria plus any sponsorship or service commitment."
+      ],
+      [
+        "Complete officer preparation",
+        "If selected for the route, complete the assigned officer training. Develop leadership, team responsibility and fitness under professional supervision."
+      ],
+      [
+        "Develop in your posting",
+        "Build professional competence after commissioning through assigned postings and branch training. Seek feedback and understand longer-term commitments."
+      ]
+    ],
+    "do": "Ask recruiters about role responsibilities, career progression and any bond before accepting an offer.",
+    "dont": "Do not assume all branches share the same entry, medical or progression criteria.",
+    "sources": [
+      [
+        "MINDEF SAF career schemes",
+        "https://www.mindef.gov.sg/join-us/saf-career-schemes/"
+      ],
+      [
+        "SAFTI Officer Cadet School",
+        "https://safti.mindef.gov.sg/safti-units/ocs/"
+      ]
+    ]
+  },
+  "nurse": {
+    "stages": [
+      [
+        "Choose a nursing route",
+        "Compare SNB-accredited nursing programmes. Choose a diploma or degree for the Registered Nurse route, or check the separate Enrolled Nurse pathway."
+      ],
+      [
+        "Complete nursing training",
+        "Complete the accredited nursing programme and placements. Practise handovers, documentation, patient communication and safety under supervision."
+      ],
+      [
+        "Register and obtain a PC",
+        "Apply to the Singapore Nursing Board for registration or enrolment, as applicable. Obtain your practising certificate before undertaking nursing duties."
+      ],
+      [
+        "Build clinical practice",
+        "Start in a supported clinical post. Ask about preceptorship, rotation and development options before pursuing a specialty or advanced qualification."
+      ]
+    ],
+    "do": "Check the programme’s SNB accreditation and the registration category it supports.",
+    "dont": "Do not present a first-aid course or caregiver role as equivalent to nursing registration.",
+    "sources": [
+      [
+        "SNB graduate registration",
+        "https://www.snb.gov.sg/for-professionals/becoming-a-nurse-or-midwife/apply-for-registration-enrolment/local-graduates/"
+      ],
+      [
+        "MOH Skills Framework",
+        "https://hpp.moh.gov.sg/guidelines/skills-framework/"
+      ]
+    ],
+    "school": [
+      "After secondary school",
+      "Compare the local polytechnic nursing diplomas and ITE nursing routes, then check school entry requirements and the SNB outcome for each programme."
+    ]
+  },
+  "occupational_therapist": {
+    "stages": [
+      [
+        "Plan recognised training",
+        "Choose an AHPC-recognised occupational therapy qualification. Check programme requirements for entry, professional placements and academic progression."
+      ],
+      [
+        "Complete supervised practice",
+        "Complete clinical placements across relevant populations. Learn to support daily living and participation through assessment, adaptations and therapy planning."
+      ],
+      [
+        "Meet registration conditions",
+        "Apply for AHPC registration and obtain a practising certificate before practising. Follow the supervision scope AHPC and your workplace set."
+      ],
+      [
+        "Build clinical breadth",
+        "Seek supervised experience with a relevant group such as children, older adults or people in rehabilitation. Record learning goals and request feedback."
+      ]
+    ],
+    "do": "Explore what occupational therapists actually do through approved job shadowing or open houses.",
+    "dont": "Do not mistake a generic psychology, wellness or care qualification for an occupational therapy qualification.",
+    "sources": [
+      [
+        "AHPC recognised qualifications",
+        "https://www.ahpc.gov.sg/for-professionals/apply-for-registration/list-of-recognised-qualifications/"
+      ],
+      [
+        "AHPC local graduate registration",
+        "https://www.ahpc.gov.sg/for-professionals/apply-for-registration/requirements-for-registration-application/locally-trained-allied-health-professionals/"
+      ]
+    ]
+  },
+  "optometrist": {
+    "stages": [
+      [
+        "Find a recognised programme",
+        "Check the Optometrists and Opticians Board list for a recognised optometry qualification. Compare the exact programme and its required clinical training."
+      ],
+      [
+        "Complete supervised practice",
+        "Complete coursework and placements covering supervised eye assessment, optical services, patient communication and referral within the appropriate scope."
+      ],
+      [
+        "Register and obtain a PC",
+        "Apply for the OOB registration category that applies to you and obtain your practising certificate. Meet any supervision or competency conditions."
+      ],
+      [
+        "Develop clinical experience",
+        "Join a supportive practice or clinic. Build professional judgement, accurate records and safe escalation habits while staying within your scope."
+      ]
+    ],
+    "do": "Check that your qualification leads to optometrist registration, which differs from optician registration.",
+    "dont": "Do not take on responsibilities outside your registration class or practising certificate conditions.",
+    "sources": [
+      [
+        "OOB recognised qualifications",
+        "https://www.oob.gov.sg/for-professionals/apply-for-registration/list-of-recognised-qualifications/"
+      ],
+      [
+        "OOB registration requirements",
+        "https://www.oob.gov.sg/for-professionals/apply-for-registration/requirements-for-registration-application/"
+      ]
+    ]
+  },
+  "paralegal": {
+    "stages": [
+      [
+        "Choose a legal support route",
+        "Explore local law and management, legal executive or relevant business courses. Review Singapore law firm and in-house postings for entry requirements."
+      ],
+      [
+        "Build supporting skills",
+        "Practise legal research, citation, document control and deadline tracking on fictional files. Learn confidentiality and the role of supervision."
+      ],
+      [
+        "Get legal work exposure",
+        "Seek a supervised internship or legal administrative role. Learn case management, document review and client communication within your employer’s scope."
+      ],
+      [
+        "Apply with relevant samples",
+        "Use a redacted or fictional research note, document checklist and timeline to demonstrate accuracy. Compare litigation, corporate and compliance teams."
+      ]
+    ],
+    "do": "Choose training and placements aligned with the type of legal work you want to support.",
+    "dont": "Do not offer independent legal advice or include confidential client documents in your portfolio.",
+    "sources": [
+      [
+        "Temasek Polytechnic Law & Management",
+        "https://www.tp.edu.sg/schools-and-courses/students/schools/bus/law-management.html"
+      ],
+      [
+        "Temasek Polytechnic Legal Executive Studies",
+        "https://www.tp.edu.sg/schools-and-courses/adult-learners/all-courses/part-time-diploma-post-diploma-courses/legal-executive-studies.html"
+      ]
+    ]
+  },
+  "paramedic": {
+    "stages": [
+      [
+        "Compare entry routes",
+        "Review SCDF’s paramedic and uniformed recruitment routes or a civilian service’s vacancies. Check academic, medical and fitness conditions for each."
+      ],
+      [
+        "Apply and complete selection",
+        "Submit your documents through the official channel. Prepare for communication, judgement and fitness assessments as applicable to the route."
+      ],
+      [
+        "Complete approved training",
+        "If selected, complete employer-required paramedic training and supervised attachment. Practise patient safety, documentation and crew communication."
+      ],
+      [
+        "Begin supervised service",
+        "Follow your employer’s clinical protocols and continue competency checks. Build experience in supported emergency response before seeking senior roles."
+      ]
+    ],
+    "do": "Build fitness gradually and seek reputable first-aid exposure to understand the work environment.",
+    "dont": "Do not give care beyond your training or assume first-aid certification makes you a paramedic.",
+    "sources": [
+      [
+        "SCDF uniformed careers",
+        "https://www.scdf.gov.sg/join-us/uniformed-positions"
+      ],
+      [
+        "SCDF Direct-Entry Sergeant",
+        "https://www.scdf.gov.sg/join-us/uniformed-positions/direct-entry-sergeant"
+      ]
+    ]
+  },
+  "pharmacist": {
+    "stages": [
+      [
+        "Plan your science pathway",
+        "Check the NUS Pharmacy degree prerequisites for your qualification. The A-Level route requires strong H2 Chemistry plus an accepted second subject."
+      ],
+      [
+        "Complete recognised training",
+        "Complete a recognised pharmacy degree such as NUS Bachelor of Pharmacy (Honours), including its experiential learning and patient safety training."
+      ],
+      [
+        "Train under supervision",
+        "Apply for the Singapore Pharmacy Council’s pre-registration pathway. Complete approved supervised experience and the prescribed assessment requirements."
+      ],
+      [
+        "Register and begin practice",
+        "Complete SPC registration and obtain a practising certificate as required. Explore hospital, community or other pharmacy roles with appropriate support."
+      ]
+    ],
+    "do": "Check the route for local or overseas graduates directly with the Singapore Pharmacy Council.",
+    "dont": "Do not assume a pharmaceutical science degree gives the same registration route as a pharmacy degree.",
+    "sources": [
+      [
+        "NUS Pharmacy admissions",
+        "https://pharmacy.nus.edu.sg/study/undergraduate/bachelor-of-pharmacy/"
+      ],
+      [
+        "SPC local graduate route",
+        "https://www.spc.gov.sg/for-professionals/apply-for-registration/nus-pharmacy-graduates/"
+      ]
+    ]
+  },
+  "physiotherapist": {
+    "stages": [
+      [
+        "Choose a recognised course",
+        "Check the AHPC list for a recognised entry qualification in physiotherapy. Compare pre-university and diploma entry options against provider requirements."
+      ],
+      [
+        "Complete supervised placements",
+        "Complete the clinical placement requirements of the programme. Build evidence of safe assessment, exercise education, rehabilitation and communication."
+      ],
+      [
+        "Meet registration conditions",
+        "Apply for Allied Health Professions Council registration and a practising certificate. Follow any supervision and practice conditions that AHPC sets."
+      ],
+      [
+        "Develop through practice",
+        "Seek an early-career post with supervision. Build depth in an area such as musculoskeletal, neurological or community rehabilitation as your skills grow."
+      ]
+    ],
+    "do": "Confirm the precise institution and programme appear on the AHPC list before enrolling.",
+    "dont": "Do not equate personal training or a sports science degree with physiotherapy registration.",
+    "sources": [
+      [
+        "AHPC recognised qualifications",
+        "https://www.ahpc.gov.sg/for-professionals/apply-for-registration/list-of-recognised-qualifications/"
+      ],
+      [
+        "AHPC local graduate registration",
+        "https://www.ahpc.gov.sg/for-professionals/apply-for-registration/requirements-for-registration-application/locally-trained-allied-health-professionals/"
+      ]
+    ]
+  },
+  "pilot": {
+    "stages": [
+      [
+        "Choose a training route",
+        "Compare airline cadet and approved flight-school routes. Check employer selection, training cost, financing, bond terms and what licence you would earn."
+      ],
+      [
+        "Check medical and eligibility",
+        "Verify CAAS eligibility and Class 1 medical standards for the Commercial Pilot Licence (CPL). Resolve medical or funding questions before paying tuition."
+      ],
+      [
+        "Complete flight training",
+        "Complete the appropriate approved programme, theory examinations, required flight experience and flight test. Check the ratings needed for your route."
+      ],
+      [
+        "Qualify for the employer",
+        "Meet the applicable licence, operator selection, type and line-training requirements. Build experience towards later licences as your chosen route permits."
+      ]
+    ],
+    "do": "Get clear written information on the cost, refunds, licensing and hiring outcomes before committing.",
+    "dont": "Do not confuse a private licence or flight-school admission with commercial flying privileges or an airline job.",
+    "sources": [
+      [
+        "CAAS Commercial Pilot Licence",
+        "https://www.caas.gov.sg/personnel-licensing/flight-crew-pilot/commercial-pilot-licence/"
+      ],
+      [
+        "CAAS pilot licensing",
+        "https://www.caas.gov.sg/personnel-licensing/flight-crew-pilot/"
+      ]
+    ]
+  },
+  "policy_analyst": {
+    "stages": [
+      [
+        "Pick a policy domain",
+        "Explore local vacancies in a topic such as housing, transport or manpower. Compare subject-specific qualifications and research expectations across agencies."
+      ],
+      [
+        "Build policy analysis skills",
+        "Practise interpreting official statistics, evaluating evidence and mapping stakeholders. Write concise briefs that separate trade-offs and uncertainty."
+      ],
+      [
+        "Produce credible work samples",
+        "Use open Singapore data to compare two options. Set out the implementation constraints, distributional impact and a practical evaluation measure."
+      ],
+      [
+        "Apply to a relevant agency",
+        "Pursue suitable internships, research assistantships or entry roles. Prepare to discuss one evidence-based recommendation and its limitations."
+      ]
+    ],
+    "do": "Use public sources, cite the data and show how different groups could be affected.",
+    "dont": "Do not treat correlations as proof or omit a viable option just because you disagree with it.",
+    "sources": [
+      [
+        "Careers@Gov application guide",
+        "https://www.careers.gov.sg/join-us/what-to-expect/"
+      ],
+      [
+        "Singapore open government data",
+        "https://data.gov.sg/"
+      ]
+    ]
+  },
+  "preschool_teacher": {
+    "stages": [
+      [
+        "Choose an age group",
+        "Compare infant care, early years and preschool teaching roles. Use ECDA requirements to identify the certification level and language criteria you need."
+      ],
+      [
+        "Choose recognised training",
+        "Select a programme on ECDA’s recognised qualification list, such as a suitable early childhood diploma, and complete its supervised practical placements."
+      ],
+      [
+        "Request educator certification",
+        "Work with the preschool to apply for ECDA educator certification where required. Confirm the certified age group and scope before you begin teaching."
+      ],
+      [
+        "Develop in the classroom",
+        "Build experience with play-based learning, child safety, observations and family communication. Seek mentoring and professional development as you progress."
+      ]
+    ],
+    "do": "Check the qualification, language and age-group criteria together before enrolling.",
+    "dont": "Do not assume that babysitting, a general teaching course or one ECDA level authorises work at every level.",
+    "sources": [
+      [
+        "ECDA certification requirements",
+        "https://www.ecda.gov.sg/docs/default-source/default-document-library/requirements-for-educator-certification---29-apr-2025.pdf?sfvrsn=2fb9d5d8_1"
+      ],
+      [
+        "ECDA recognised programmes",
+        "https://www.ecda.gov.sg/docs/default-source/default-document-library/early-childhood-educator/list-of-early-childhood-qualifications-recognised-for-educator-certification3aadc5e0-56df-435b-8dc0-841503f48368.pdf?sfvrsn=8cd0fadf_6"
+      ]
+    ]
+  },
+  "radiographer": {
+    "stages": [
+      [
+        "Choose the correct profession",
+        "Distinguish diagnostic radiography from radiation therapy. Choose an entry programme in your intended profession from the AHPC recognised qualifications list."
+      ],
+      [
+        "Finish clinical training",
+        "Complete the relevant degree and practical placements. Practise patient positioning, safety checks and clear communication under clinical supervision."
+      ],
+      [
+        "Register before practice",
+        "Apply for AHPC registration and obtain a practising certificate. Meet any supervision conditions and employer-specific requirements for assigned equipment."
+      ],
+      [
+        "Build modality experience",
+        "Start in a supervised imaging service. Build competence in your assigned modality before seeking training in areas such as CT or MRI where appropriate."
+      ]
+    ],
+    "do": "Choose observed placements and look for employers with a structured transition into practice.",
+    "dont": "Do not assume radiation therapy training or a generic imaging course confers diagnostic radiographer registration.",
+    "sources": [
+      [
+        "AHPC recognised qualifications",
+        "https://www.ahpc.gov.sg/for-professionals/apply-for-registration/list-of-recognised-qualifications/"
+      ],
+      [
+        "AHPC local graduate registration",
+        "https://www.ahpc.gov.sg/for-professionals/apply-for-registration/requirements-for-registration-application/locally-trained-allied-health-professionals/"
+      ]
+    ]
+  },
+  "real_estate_agent": {
+    "stages": [
+      [
+        "Check salesperson eligibility",
+        "Review CEA’s minimum age, academic, residency and fit-and-proper criteria for a real estate salesperson. Resolve eligibility questions before paying for training."
+      ],
+      [
+        "Prepare for the RES examination",
+        "Complete the approved Real Estate Salesperson course where required, then pass the examination. Study regulated practice, transaction documentation and conduct."
+      ],
+      [
+        "Register through an agency",
+        "Choose a licensed estate agent to submit your salesperson registration to CEA. Check its mentoring, supervision, costs and administrative support."
+      ],
+      [
+        "Maintain professional standing",
+        "Work within CEA conduct and registration rules. Build competence in disclosure, client communication and compliant transactions, and meet renewal requirements."
+      ]
+    ],
+    "do": "Verify that the estate agent is licensed and ask about mentoring, compliance and costs before joining.",
+    "dont": "Do not advertise or perform estate agency work before your salesperson registration is approved.",
+    "sources": [
+      [
+        "CEA salesperson eligibility",
+        "https://www.cea.gov.sg/real-estate-professionals/for-aspiring-real-estate-salespersons/information-for-aspiring-real-estate-salespersons/"
+      ],
+      [
+        "CEA RES examination preparation",
+        "https://www.cea.gov.sg/real-estate-professionals/for-aspiring-real-estate-salespersons/real-estate-salesperson-examination/prepare-for-the-real-estate-salesperson-examination/"
+      ]
+    ]
+  },
+  "ship_officer": {
+    "stages": [
+      [
+        "Choose deck or engineering",
+        "Compare deck and marine engineering officer pathways. Confirm school training, placement arrangements and the certificate required for the role you want."
+      ],
+      [
+        "Complete recognised education",
+        "For the deck route, consider Singapore Polytechnic’s Diploma in Nautical Studies. Check maritime medical fitness and approved safety training requirements."
+      ],
+      [
+        "Log qualifying service at sea",
+        "Secure an appropriate cadet berth. Complete your supervised sea service and training record book in line with the applicable STCW and MPA requirements."
+      ],
+      [
+        "Earn the relevant certificate",
+        "Pass the applicable assessments and obtain the relevant Certificate of Competency. Begin in the corresponding officer role and qualify further through service."
+      ]
+    ],
+    "do": "Confirm qualifying sea service and placement arrangements with the programme and employer before committing.",
+    "dont": "Do not assume a maritime diploma alone gives authority to act as a certificated officer.",
+    "sources": [
+      [
+        "SP Diploma in Nautical Studies",
+        "https://www.sp.edu.sg/courses/schools/sma/nautical-studies"
+      ],
+      [
+        "MPA Certificate of Competency",
+        "https://www.mpa.gov.sg/media-centre/details/singapore-certificate-of-competency-%28coc%29---functions-levels-and-limitations-under-the-stcw-code"
+      ]
+    ]
+  },
+  "special_needs_teacher": {
+    "stages": [
+      [
+        "Understand the work",
+        "Compare supported classroom roles with SPED teaching posts. Learn about inclusive instruction, collaboration with caregivers and the responsibilities of school teams."
+      ],
+      [
+        "Check school requirements",
+        "Review individual SPED school vacancies for qualifications and hiring processes. Ask eligible schools about relevant teacher training or sponsorship routes."
+      ],
+      [
+        "Complete assigned training",
+        "Where applicable, complete NIE’s Diploma in Special Education and supervised practice. Learn to plan accessible lessons and individual learning objectives."
+      ],
+      [
+        "Build supported practice",
+        "Work with experienced educators and specialists. Document progress sensitively, adapt teaching and keep student records private when sharing work examples."
+      ]
+    ],
+    "do": "Seek supervised experience with an established school or disability service and seek feedback on your practice.",
+    "dont": "Do not assume that a general disability support certificate substitutes for the hiring school’s teaching requirements.",
+    "sources": [
+      [
+        "NIE Diploma in Special Education",
+        "https://www.ntu.edu.sg/nie/admissions/diploma-programmes/diploma-programmes-finder/detail/diploma-in-special-education"
+      ],
+      [
+        "MOE guidance on special education",
+        "https://www.moe.gov.sg/special-educational-needs"
+      ]
+    ]
+  },
+  "speech_therapist": {
+    "stages": [
+      [
+        "Choose a recognised route",
+        "Review AHPC-recognised speech and language therapy qualifications, including suitable undergraduate or qualifying postgraduate pathways for your background."
+      ],
+      [
+        "Complete supervised placements",
+        "Finish clinical placements and assessment requirements. Build experience in communication or swallowing services within your placement’s scope."
+      ],
+      [
+        "Meet registration conditions",
+        "Apply for AHPC registration and obtain a practising certificate. Follow any restrictions on supervision or practice before offering services."
+      ],
+      [
+        "Choose a supported position",
+        "Seek an early role with relevant supervision. Build further experience with your chosen service population and continue reflective professional learning."
+      ]
+    ],
+    "do": "Check for approved clinical placements and recognition of the exact degree before enrolling.",
+    "dont": "Do not assume a linguistics, education or psychology degree alone permits clinical speech therapy practice.",
+    "sources": [
+      [
+        "AHPC recognised qualifications",
+        "https://www.ahpc.gov.sg/for-professionals/apply-for-registration/list-of-recognised-qualifications/"
+      ],
+      [
+        "AHPC local graduate registration",
+        "https://www.ahpc.gov.sg/for-professionals/apply-for-registration/requirements-for-registration-application/locally-trained-allied-health-professionals/"
+      ]
+    ]
+  },
+  "teacher": {
+    "stages": [
+      [
+        "Choose a teaching pathway",
+        "Decide which school level and subject you want. Check MOE’s entry routes for your qualifications, including NIE’s PGDE for suitable degree holders."
+      ],
+      [
+        "Build classroom evidence",
+        "Gain experience through supervised tutoring or youth work. Prepare examples of age-appropriate explanation, inclusive classroom practice and reflection."
+      ],
+      [
+        "Apply through MOE",
+        "Use the appropriate MOE teacher application. Prepare to explain your subject knowledge, motivation and approach to classroom scenarios during selection."
+      ],
+      [
+        "Complete teacher preparation",
+        "Complete the assigned NIE teacher education route and school practicum. Build confidence through feedback, mentoring and your early teaching assignments."
+      ]
+    ],
+    "do": "Check the live MOE route and subject eligibility before choosing a degree or a teacher-training programme.",
+    "dont": "Do not assume independent tutoring experience qualifies you to teach in an MOE school.",
+    "sources": [
+      [
+        "MOE teaching pathways",
+        "https://www.moe.gov.sg/careers/become-teachers"
+      ],
+      [
+        "NIE postgraduate teaching diploma",
+        "https://www.ntu.edu.sg/education/graduate-programme/postgraduate-diploma-in-education-%28pgde%29"
+      ]
+    ]
+  },
+  "uniformed_officer": {
+    "stages": [
+      [
+        "Compare SPF entry routes",
+        "Compare Direct-Entry Sergeant and Inspector. Inspector lists a pass degree, while Sergeant qualifications are assessed. Check the current vacancy and eligibility."
+      ],
+      [
+        "Prepare your application",
+        "Use SPF’s recruitment site. Check the relevant academic, PES and vision criteria, prepare documents and practise explaining why you want public service."
+      ],
+      [
+        "Complete selection",
+        "If shortlisted, prepare for assessments and interviews and complete any screening required for your route. Be accurate when declaring your record and health."
+      ],
+      [
+        "Train and serve",
+        "If selected, complete SPF’s required training, including physical training, law and professional responsibilities. Progress through field experience and feedback."
+      ]
+    ],
+    "do": "Build fitness steadily and prepare real examples of sound judgement, teamwork, integrity and respectful communication.",
+    "dont": "Do not exaggerate achievements, conceal relevant details or assume fitness alone makes you eligible.",
+    "sources": [
+      [
+        "SPF Direct-Entry Sergeant",
+        "https://www.police.gov.sg/join-us/police-officer/direct-entry-sergeant"
+      ],
+      [
+        "SPF Direct-Entry Inspector",
+        "https://www.police.gov.sg/Join-Us/Police-Officer/Direct-Entry-Inspector"
+      ],
+      [
+        "SPF Career Roadmap",
+        "https://www.police.gov.sg/Join-Us/Police-Officer/Career-Roadmap"
+      ]
+    ],
+    "school": [
+      "After secondary school",
+      "Check whether you want to pursue a degree and apply for the Inspector route or explore the Sergeant route against the current entry criteria."
+    ]
+  },
+  "vet": {
+    "stages": [
+      [
+        "Choose a recognised programme",
+        "Check which veterinary degrees Singapore’s Animal and Veterinary Service recognises before applying. Expose yourself to clinical work via approved placements."
+      ],
+      [
+        "Complete veterinary training",
+        "Complete the veterinary degree and supervised placements covering animal examination, clinical practice and communication with owners and care teams."
+      ],
+      [
+        "Apply for an AVS licence",
+        "Review licence eligibility and required documents with AVS. Obtain the licence to treat animals and birds in Singapore before practising clinically."
+      ],
+      [
+        "Build supervised experience",
+        "Start with a clinic or service that supports early-career learning. Demonstrate safe record-keeping, animal welfare awareness and evidence-based decisions."
+      ]
+    ],
+    "do": "Confirm the exact degree is recognised for licensing before committing to overseas study.",
+    "dont": "Do not assume animal care experience, a biology degree or a vet nursing course permits veterinary practice.",
+    "sources": [
+      [
+        "AVS veterinary licensing",
+        "https://avs.nparks.gov.sg/businesses/veterinarians/veterinary-licensing/licence-to-treat-animals-and-birds/"
+      ]
+    ]
+  }
+}

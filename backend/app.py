@@ -14,7 +14,7 @@ POST /api/result               -> Task 1 + 2: build the structured profile and r
 POST /api/jobs                 -> Task 3: ranked Singapore jobs for a saved profile
                                   {"profile_id": "..."}
 GET  /api/result/<profile_id>  -> a saved result (profile + analysis + jobs)
-GET  /r/<profile_id>            -> mobile page opened by the QR code (starts the download)
+GET  /r/<profile_id>            -> mobile career pamphlet opened by the QR code
 GET  /r/<profile_id>/report.pdf -> the player's PDF career report
 
 If API_KEY is set, every /api/ request (except health and unlock) must either send it in
@@ -28,17 +28,18 @@ REPORT_DAYS days.
 import os
 import time
 from datetime import datetime, timedelta, timezone
-from html import escape
-
-from flask import Flask, Response, jsonify, request
-from urllib.parse import quote
+from flask import Flask, Response, jsonify, render_template, request, url_for
+from urllib.parse import quote, quote_plus
 
 import access
 import ai_engine
 import db
+import guidance
 import jobs
+import pamphlet
 import quiz
 import report
+from roadmaps import roadmap_for, starting_title
 
 app = Flask(__name__)
 app.json.sort_keys = False
@@ -124,6 +125,14 @@ def next_question():
     stage = data.get("stage")
     answers = data.get("answers", [])
     about = data.get("about")
+    if data.get("flow") == guidance.FLOW:
+        error = booth_error(stage, about, answers)
+        if error:
+            return jsonify({"error": error}), 400
+        if len(answers) == len(guidance.ITEMS):
+            return jsonify({"done": True})
+        return jsonify({"done": False, "number": len(answers) + 1, "max": len(guidance.ITEMS),
+                        "question": guidance.question_at(len(answers))})
     error = quiz.check_answers(answers, stage) or (about is not None and quiz.check_about(about, stage))
     if error:
         return jsonify({"error": error}), 400
@@ -143,6 +152,15 @@ def match_careers():
     stage = data.get("stage")
     answers = data.get("answers", [])
     about = data.get("about")
+    if data.get("flow") == guidance.FLOW:
+        error = booth_error(stage, about, answers, complete=True)
+        if error:
+            return jsonify({"error": error}), 400
+        player = player_summary(stage, about, answers, booth=True)
+        matches = guidance.suggestions(answers, about, stage, player["skills"])
+        context = [guidance.FLOW, stage, about]
+        return jsonify({"matches": matches, "limited_experience": answers[1]["o"] == 5 and answers[2]["o"] == 5,
+                        "signature": access.sign_matches(matches, answers, context)})
     error = quiz.check_about(about, stage) or quiz.check_answers(answers, stage)
     if error:
         return jsonify({"error": error}), 400
@@ -156,7 +174,17 @@ def match_careers():
                     "signature": access.sign_matches(matches, answers)})
 
 
-def player_summary(stage, about, answers):
+def booth_error(stage, about, answers, complete=False):
+    if not isinstance(stage, str) or stage not in STAGES:
+        return "Invalid stage."
+    if not guidance.valid_answers(answers):
+        return "Invalid answers."
+    if complete and len(answers) != len(guidance.ITEMS):
+        return "Please finish the quiz first."
+    return quiz.check_about(about, stage)
+
+
+def player_summary(stage, about, answers, booth=False):
     """Who the player is: education, experience, skills, game answers and trait scores."""
     # Skills the player tapped, plus any they typed (comma separated)
     skills = [skill.strip() for skill in about.get("skills", []) if skill.strip()]
@@ -171,18 +199,18 @@ def player_summary(stage, about, answers):
     else:
         experience = {"summary": quiz.EARLY_EXPERIENCE[about["experience"]], "years": 0, "current_role": ""}
 
-    readable_answers = []
-    for answer in answers:
-        question = quiz.QUESTIONS_BY_ID[answer["q"]]
-        readable_answers.append({"question": question["text"],
-                                 "answer": question["options"][answer["o"]]["label"]})
+    readable_answers = guidance.readable_answers(answers) if booth else [
+        {"question": quiz.QUESTIONS_BY_ID[answer["q"]]["text"],
+         "answer": quiz.QUESTIONS_BY_ID[answer["q"]]["options"][answer["o"]]["label"]}
+        for answer in answers
+    ]
 
     return {
         "stage_label": STAGES[stage],
         "education": {"level": quiz.EDUCATION[about["education"]], "field": quiz.FIELDS[about["field"]]},
         "skills": skills,
         "experience": experience,
-        "interests": quiz.trait_scores(answers),
+        "interests": {} if booth else quiz.trait_scores(answers),
         "answers": readable_answers,
     }
 
@@ -245,6 +273,8 @@ def create_result():
     data = json_body()
     stage = data.get("stage")
     answers = data.get("answers", [])
+    if data.get("flow") == guidance.FLOW:
+        return create_booth_result(data, stage, answers)
 
     error = quiz.check_about(data.get("about"), stage)
     if error:
@@ -259,13 +289,39 @@ def create_result():
 
     profile = build_profile(data)
     analysis = ai_engine.career_story(profile)
+    return save_report(profile, analysis)
+
+
+def create_booth_result(data, stage, answers):
+    about = data.get("about")
+    error = booth_error(stage, about, answers, complete=True)
+    if error:
+        return jsonify({"error": error}), 400
+    player = player_summary(stage, about, answers, booth=True)
+    matches = guidance.suggestions(answers, about, stage, player["skills"])
+    if not access.matches_signed(matches, answers, data.get("signature"), [guidance.FLOW, stage, about]):
+        return jsonify({"error": "Your session has expired. Please play again."}), 400
+    chosen = next((match for match in matches if match["id"] == data.get("career_id")), None)
+    if chosen is None:
+        return jsonify({"error": "Please choose one of your suggested careers."}), 400
+    profile = {"name": str(data.get("name", ""))[:40].strip(), "stage": stage, **player,
+               "matches": matches, "chosen": chosen}
+    analysis = {"headline": "A role to explore based on your answers.",
+                "summary": "Use the roadmap to check what the role involves and how to test your interest.",
+                "careers": [], "strengths": [], "ai_used": False}
+    return save_report(profile, analysis)
+
+
+def save_report(profile, analysis):
+    next_milestone = starting_title(roadmap_for(profile))
     try:
         profile_id = db.save_result(profile, analysis, REPORT_DAYS)
     except Exception as error:     # keep the player's plan even if the database is down
         print("Could not save the result:", error)
-        return jsonify({"profile_id": None, "profile": profile, "analysis": analysis, "report_url": None})
+        return jsonify({"profile_id": None, "profile": profile, "analysis": analysis,
+                        "next_milestone": next_milestone, "report_url": None})
     base = (PUBLIC_BACKEND_URL or request.host_url).rstrip("/")
-    return jsonify({"profile_id": profile_id, "profile": profile, "analysis": analysis,
+    return jsonify({"profile_id": profile_id, "profile": profile, "analysis": analysis, "next_milestone": next_milestone,
                     "report_url": f"{base}/r/{profile_id}"})
 
 
@@ -304,34 +360,6 @@ def find_row(profile_id):
 
 # ---------- QR code report links (opened on the player's phone) ----------
 
-REPORT_PAGE = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your career report</title>
-<style>
-body {{margin:0; font-family:Arial, Helvetica, sans-serif; background:#f3f7fe; color:#14213d;
-       display:flex; min-height:100vh; align-items:center; justify-content:center;}}
-.card {{background:white; border-radius:24px; padding:32px 24px; margin:20px; max-width:380px; text-align:center;
-        box-shadow:0 10px 30px rgba(11,61,145,.15);}}
-.emoji {{font-size:64px;}}
-h1 {{font-size:24px; margin:8px 0 4px; color:#0b3d91;}}
-p {{color:#555; line-height:1.5;}}
-a.button {{display:block; margin-top:20px; padding:16px; border-radius:14px; background:#257de0; color:white;
-           font-weight:bold; font-size:18px; text-decoration:none;}}
-small {{display:block; margin-top:16px; color:#888;}}
-</style></head>
-<body><div class="card">
-  <div class="emoji">{emoji}</div>
-  <p>{name}, you were made to be a</p>
-  <h1>{career}</h1>
-  <p>Your personal career report is downloading...</p>
-  <a class="button" href="{pdf_url}" download="{file_name}">Download my report (PDF)</a>
-  <small>If the download does not start, tap the button. On iPhone, tap Share then "Save to Files".</small>
-</div>
-<script>setTimeout(function () {{ window.location.href = "{pdf_url}"; }}, 900);</script>
-</body></html>"""
-
-
 def report_row(profile_id):
     """The saved result for a report link, or an error page if it is missing or expired."""
     row = find_row(profile_id)
@@ -359,11 +387,27 @@ def report_page(profile_id):
     row, error = report_row(profile_id)
     if error:
         return error
-    chosen = row["profile"]["chosen"]
-    page = REPORT_PAGE.format(emoji=chosen["emoji"], name=escape(row["profile"]["name"] or "You"),
-                              career=escape(chosen["name"]), pdf_url=f"/r/{profile_id}/report.pdf",
-                              file_name=escape(file_name(row)))
-    return Response(page, mimetype="text/html")
+    profile, story = row["profile"], row["analysis"]
+    chosen = profile["chosen"]
+    job_data = row.get("jobs") or {}
+    job_search = pamphlet.safe_job_url(job_data.get("search_url")) or (
+        "https://www.mycareersfuture.gov.sg/search?search=" + quote_plus(chosen["name"])
+    )
+    page = render_template(
+        "pamphlet.html", profile=profile, story=story, chosen=chosen,
+        guidance_link=(
+            "https://www.myskillsfuture.gov.sg/content/student/en/preu/help/user-guides.html"
+            if profile.get("stage") == "student" else
+            "https://www.life.gov.sg/guides/support-for-your-job-search/get-career-advice-and-coaching"
+        ),
+        roadmap=roadmap_for(profile),
+        courses=pamphlet.courses_for(chosen) if chosen.get("category_id") not in {"health", "law", "security"} else [],
+        advert_tracks=pamphlet.advert_tracks(), catalogue=pamphlet.CATALOGUE,
+        contact=pamphlet.CONTACT, whatsapp=pamphlet.WHATSAPP,
+        jobs=[job for job in job_data.get("jobs", []) if pamphlet.safe_job_url(job.get("url"))][:6],
+        job_search=job_search, pdf_url=url_for("report_pdf", profile_id=profile_id),
+    )
+    return Response(page, mimetype="text/html", headers={"Cache-Control": "private, no-store"})
 
 
 @app.get("/r/<profile_id>/report.pdf")
@@ -371,9 +415,10 @@ def report_pdf(profile_id):
     row, error = report_row(profile_id)
     if error:
         return error
-    pdf = report.build_pdf(row["profile"], row["analysis"], row.get("jobs"))
+    pdf = report.build_pdf(row["profile"])
     return Response(pdf, mimetype="application/pdf",
-                    headers={"Content-Disposition": f'attachment; filename="{ascii_file_name(row)}"; '
+                    headers={"Cache-Control": "private, no-store",
+                             "Content-Disposition": f'attachment; filename="{ascii_file_name(row)}"; '
                                                     f"filename*=UTF-8''{quote(file_name(row))}"})
 
 

@@ -1,0 +1,79 @@
+.booth-home {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 28px 20px;
+  background: radial-gradient(ellipse at 16% 22%, #eae2ff, transparent 46%),
+    radial-gradient(ellipse at 85% 77%, #d9f7fb, transparent 49%), #f8f7ff;
+  color: #211852;
+}
+.booth-hero { width: min(100%, 960px); text-align: center; position: relative; }
+.booth-hero h1 {
+  margin: 9px 0 30px;
+  font-size: clamp(2.75rem, 8vw, 6.65rem);
+  letter-spacing: -.065em;
+  line-height: .99;
+}
+.booth-art { position: relative; height: clamp(158px, 30vw, 255px); width: min(90%, 390px); margin: auto; isolation: isolate; }
+.booth-orbit { position: absolute; inset: 18% 4%; border: 1px solid #9d89dc; border-radius: 50%; transform: rotate(-23deg); opacity: .7; }
+.booth-orbit-tall { inset: 22% 8%; border-color: #64a9b4; transform: rotate(28deg); }
+.booth-compass {
+  position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+  width: 43%; aspect-ratio: 1; display: grid; place-items: center;
+  border: 1px solid #afa0e7; border-radius: 50%;
+  background: radial-gradient(circle at 29% 23%, #fff, #e5dbff 62%, #c7b4fc);
+  box-shadow: 0 14px 42px #5944a730, inset 0 0 0 10px #ffffff70;
+}
+.booth-compass i { width: 64%; height: 64%; display: block; transform: rotate(20deg); background: conic-gradient(from 45deg, #40308b 0 25%, #6248d5 0 50%, #9f89f7 0 75%, #7657ea 0); clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%); }
+.booth-star { position: absolute; color: #694cd2; font-size: 2rem; line-height: 1; }
+.booth-star-left { left: 9%; top: 36%; }
+.booth-star-right { right: 9%; bottom: 26%; color: #18758a; }
+.booth-star-small { right: 20%; top: 18%; font-size: 1rem; }
+.booth-planet { position: absolute; width: 10px; aspect-ratio: 1; background: #a267ec; border-radius: 50%; left: 24%; bottom: 11%; }
+.booth-button {
+  min-height: 52px; padding: 0 27px; display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+  border: 1px solid transparent; border-radius: 999px; cursor: pointer;
+  color: #fff; background: #4d35b8; box-shadow: 0 7px 20px #5036b336;
+  font: inherit; font-size: 1.12rem; font-weight: 700;
+}
+.booth-button:hover { background: #362383; }
+.booth-button:focus-visible { outline: 3px solid #3e2c91; outline-offset: 4px; }
+.booth-hero .booth-button { min-width: 150px; }
+.booth-hero .booth-button span { font-size: .8em; }
+.booth-result {
+  max-width: 680px; margin: 12px auto 0; padding: clamp(20px, 4vw, 38px);
+  border: 1px solid #ded5f8; border-radius: 30px; color: #211852;
+  background: linear-gradient(145deg, #fff 45%, #f5f1ff);
+  box-shadow: 0 18px 54px #34237712;
+}
+.booth-result-heading { display: flex; align-items: center; gap: 16px; }
+.booth-result-heading h1 { margin: 3px 0; line-height: 1.06; font-size: clamp(1.8rem, 4vw, 3.2rem); }
+.booth-points { display: grid; gap: 7px; margin: 20px 0; padding-inline-start: 20px; }
+.booth-points li::marker { color: #6a4fd5; }
+.booth-points b { margin-inline-end: 9px; }
+.booth-report { display: flex; gap: 16px; align-items: center; background: #e7f7fa; border-radius: 16px; padding: 12px; }
+.booth-report img { width: min(35%, 144px); height: auto; border-radius: 9px; }
+.booth-report h2 { font-size: clamp(1rem, 2.8vw, 1.24rem); margin: 0; }
+.booth-report p { margin: 5px 0; }
+.booth-report a { color: #382888; font-weight: 700; }
+.booth-return { margin-top: 20px; }
+.booth-extra { margin: 12px 0; }
+.booth-extra summary { cursor: pointer; font-weight: 700; }
+.booth-suggestions { color: #211852; }
+.booth-suggestions h1 { margin-bottom: 6px; }
+.booth-suggestions > p { margin-top: 0; }
+.booth-suggestion-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.booth-suggestion { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid #ded5f8; border-radius: 20px; background: #fff; }
+.booth-suggestion h2 { font-size: 1.24rem; margin: 0; }
+.booth-suggestion p { margin: 0; font-size: .92rem; }
+.booth-suggestion p strong { display: block; }
+.booth-suggestion details { font-size: .92rem; }
+.booth-suggestion summary { cursor: pointer; }
+.booth-suggestion details p { margin-top: 5px; }
+.booth-suggestion button { margin-top: auto; }
+@media (max-width: 750px) { .booth-suggestion-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .booth-result-heading { gap: 12px; }
+  .booth-result-heading img { width: 62px; height: 62px; }
+  .booth-points b, .booth-points span { display: block; }
+}

@@ -32,8 +32,6 @@ export default function About({ game, busy, onChange, onSubmit }) {
           <p><b>{t("💼 Years of work experience *")}</b></p>
           <Pills label={t("Years of work experience")} options={options.years} value={form.years}
                  onChange={(value) => update({ years: value })} />
-          <TextInput label={t("Current or last job title")} value={form.role} onChange={(value) => update({ role: value })}
-                     placeholder={t("Current or last job title (optional)")} maxLength={60} />
         </>
       ) : (
         <>
@@ -44,15 +42,15 @@ export default function About({ game, busy, onChange, onSubmit }) {
       )}
 
       {form.field && (
-        <>
-          <p><b>{t("🛠️ Skills you already have")}</b>{" "}{t("(optional - tap all that apply)")}</p>
+        <details className="booth-extra">
+          <summary>{t("Add skills (optional)")}</summary>
           <Pills multi label={t("Skills you already have")} options={options.skills[form.field]}
                  value={form.skillsByField[form.field]}
                  onChange={(value) => update({ skillsByField: { ...form.skillsByField, [form.field]: value } })} />
           <TextInput label={t("Other skills")} hideLabel value={form.other_skills} maxLength={200}
                      onChange={(value) => update({ other_skills: value })}
                      placeholder={t("Other skills, comma separated (optional)")} />
-        </>
+        </details>
       )}
 
       <div className="big-btn" style={{ marginTop: ".5rem" }}>

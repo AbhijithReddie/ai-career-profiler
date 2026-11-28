@@ -380,16 +380,17 @@ def check_about(about, stage):
     """Return an error message if the 'About you' answers are not valid, else None."""
     if not isinstance(about, dict):
         return "Please fill in the About you step."
-    if about.get("education") not in EDUCATION or about.get("field") not in FIELDS:
+    if (not isinstance(about.get("education"), str) or not isinstance(about.get("field"), str)
+            or about["education"] not in EDUCATION or about["field"] not in FIELDS):
         return "Please choose your education and field of study."
     skills = about.get("skills", [])
     if not isinstance(skills, list) or len(skills) > 30 or not all(isinstance(x, str) and len(x) <= 40 for x in skills):
         return "Invalid skills."
     if stage in ["working", "switcher"]:
-        if about.get("years") not in YEARS:
+        if not isinstance(about.get("years"), str) or about["years"] not in YEARS:
             return "Please choose your years of experience."
         if len(str(about.get("role", ""))) > 60:
             return "Job title is too long."
-    elif about.get("experience") not in EARLY_EXPERIENCE:
+    elif not isinstance(about.get("experience"), str) or about["experience"] not in EARLY_EXPERIENCE:
         return "Please choose your experience so far."
     return None

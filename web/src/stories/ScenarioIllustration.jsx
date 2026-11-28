@@ -8,7 +8,7 @@ const illustrations = new Map(catalogue.map((item) => [item.id, item]));
 export default function ScenarioIllustration({ question, showCaption = false }) {
   const { t } = useLanguage();
   const [failed, setFailed] = useState(false);
-  const art = illustrations.get(question.id);
+  const art = illustrations.get(question.art_id ?? question.id);
 
   if (!art || failed) return <QuestionPicture question={question} />;
 

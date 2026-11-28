@@ -3,7 +3,6 @@ import { useState } from "react";
 import { BACKEND_URL } from "../api.js";
 import { Alert, TextInput } from "../components/ui.jsx";
 import { STAGES } from "../game.js";
-import { CareerScene } from "../components/Journey.jsx";
 import IllustrationGallery from "../stories/IllustrationGallery.jsx";
 
 const STAGE_DETAILS = {
@@ -13,39 +12,11 @@ const STAGE_DETAILS = {
   switcher: "Find paths that build on your skills.",
 };
 
-const STORY = [
-  { scene: "work", title: "Make a choice", detail: "Imagine your first week on a new team. What would you take on first?" },
-  { scene: "analysis", title: "See what fits", detail: "AI looks for patterns in your answers and considers your studies, experience and skills." },
-  { scene: "plan", title: "Try a next step", detail: "See why a career surfaced, which skills you could build and what you can try first." },
-];
-
 export default function Welcome({ health, busy, onStart }) {
   const { t } = useLanguage();
   const [name, setName] = useState("");
   return (
     <>
-      <section className="welcome-hero" aria-labelledby="welcome-title">
-        <div className="welcome-copy">
-          <div className="eyebrow"><span className="route-dot" />{" "}{t("The Singapore career game")}</div>
-          <h1 id="welcome-title">{t("What should I do next?")}</h1>
-          <p>{t("Continue your studies, take your first job or change direction? Play through everyday scenarios and see which careers your choices point toward.")}</p>
-          <a className="board-link" href="#boarding">{t("Find my starting point")}{" "}<span aria-hidden="true">↘</span></a>
-        </div>
-        <CareerScene scene="crossroads" priority />
-      </section>
-
-      <section className="career-story" aria-labelledby="career-story-title">
-        <h2 id="career-story-title">{t("How your answers become a career plan")}</h2>
-        <ol>
-          {STORY.map(({ scene, title, detail }) => (
-            <li key={scene}>
-              <CareerScene scene={scene} lazy />
-              <div><h3>{t(title)}</h3><p>{t(detail)}</p></div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       {health === null &&
         <Alert>{t("Can't reach the server at {url}. Please refresh this page in a moment.", { url: BACKEND_URL })}</Alert>}
       {health && !["groq", "demo"].includes(health.ai) &&
