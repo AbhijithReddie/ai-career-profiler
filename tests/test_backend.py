@@ -545,3 +545,20 @@ def test_ai_guesses_are_sorted_by_score():
     reply = {"matches": [{"id": "a", "fit": 60, "reason": "x"}, {"id": "b", "fit": 90, "reason": "y"},
                          {"id": "c", "fit": 75, "reason": "z"}]}
     assert [m["id"] for m in ai_engine.clean_matches(reply, candidates)] == ["b", "c", "a"]
+
+
+def test_jobs_still_show_when_the_database_fails():
+    """Job listings reach the player even if the job cache and the result update both fail."""
+    result = make_result()
+    originals = (db.get_cached_jobs, db.save_jobs, db.save_job_matches)
+    def broken(*args, **kwargs):
+        raise RuntimeError("database down")
+    original_get = requests.get
+    db.get_cached_jobs = db.save_jobs = db.save_job_matches = broken
+    requests.get = fake_job_api
+    try:
+        reply = client.post("/api/jobs", json={"profile_id": result["profile_id"]})
+        assert reply.status_code == 200 and reply.get_json()["jobs"]
+    finally:
+        db.get_cached_jobs, db.save_jobs, db.save_job_matches = originals
+        requests.get = original_get

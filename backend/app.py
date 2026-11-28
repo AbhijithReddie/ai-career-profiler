@@ -257,7 +257,10 @@ def job_matches():
         return jsonify({"error": "Result not found"}), 404
 
     result = jobs.find_jobs(row["profile"])
-    db.save_job_matches(row["id"], result)
+    try:
+        db.save_job_matches(row["id"], result)
+    except Exception as error:          # still show the jobs; the PDF just won't list them
+        print("Could not save job matches:", error)
     return jsonify(result)
 
 

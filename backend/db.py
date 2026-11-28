@@ -112,6 +112,9 @@ def save_jobs(jobs):
         return
     if supabase:
         supabase.table("jobs").upsert(rows).execute()
+        # Listings older than a week are stale: drop them so the table stays small
+        week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+        supabase.table("jobs").delete().lt("fetched_at", week_ago).execute()
     else:
         for row in rows:
             memory_jobs[row["id"]] = row

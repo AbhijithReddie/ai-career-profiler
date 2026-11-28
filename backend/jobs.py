@@ -35,7 +35,11 @@ SHOW_TOP = 8
 
 def collect_jobs(search_term):
     """Return clean jobs for a keyword: from the cache if fresh, otherwise from the API."""
-    cached = db.get_cached_jobs(search_term)
+    try:
+        cached = db.get_cached_jobs(search_term)
+    except Exception as error:
+        print("Could not read the job cache:", error)
+        cached = []
     if cached:
         return cached
 
@@ -46,7 +50,10 @@ def collect_jobs(search_term):
 
     jobs = [clean_job(raw, search_term) for raw in raw_jobs]
     jobs = [job for job in jobs if job["title"] and job["url"]]
-    db.save_jobs(jobs)
+    try:
+        db.save_jobs(jobs)
+    except Exception as error:          # the listings are still shown, just not cached
+        print("Could not cache jobs:", error)
     return jobs
 
 
