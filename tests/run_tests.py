@@ -15,11 +15,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import test_backend  # noqa: E402
-import test_app  # noqa: E402
 
 passed, failed = 0, []
 start = time.time()
-for module in [test_backend, test_app]:
+for module in [test_backend]:
     print(f"\n=== {module.__name__} ===")
     for name in dir(module):
         if not name.startswith("test_"):

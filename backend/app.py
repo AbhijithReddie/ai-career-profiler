@@ -25,15 +25,15 @@ public so phones can open them; each id is a random UUID and links expire after
 REPORT_DAYS days.
 """
 
-import hashlib
-import hmac
 import os
 import time
 from datetime import datetime, timedelta, timezone
 from html import escape
 
 from flask import Flask, Response, jsonify, request
+from urllib.parse import quote
 
+import access
 import ai_engine
 import db
 import jobs
@@ -42,7 +42,6 @@ import report
 
 app = Flask(__name__)
 app.json.sort_keys = False
-API_KEY = os.environ.get("API_KEY")
 PUBLIC_BACKEND_URL = os.environ.get("PUBLIC_BACKEND_URL", "")   # the address phones use to reach this server
 REPORT_DAYS = int(os.environ.get("REPORT_DAYS", 30))
 
@@ -54,68 +53,16 @@ STAGES = {
 }
 
 
-# ---------- Access rules for the browser (React) frontend ----------
-# A React app runs in the visitor's browser, so it cannot keep a secret API key.
-# Instead: only our own website may call the API (CORS), the AI endpoints are rate limited,
-# and the optional site password is checked here on the server.
+# ---------- Access rules (see access.py) ----------
 
-ALLOWED_ORIGINS = [origin.strip().rstrip("/") for origin in os.environ.get("ALLOWED_ORIGINS", "").split(",")
-                   if origin.strip()]
-APP_PASSWORD = os.environ.get("APP_PASSWORD", "")
-ACCESS_TOKEN = hmac.new((APP_PASSWORD or "open").encode(), b"career-profiler-access", hashlib.sha256).hexdigest()
-
-RATE_LIMIT = int(os.environ.get("RATE_LIMIT", 20))       # AI requests per IP per 10 minutes (0 = off)
-RATE_LIMITED = {"/api/match": 1, "/api/result": 1, "/api/jobs": 2}     # x RATE_LIMIT
-RATE_WINDOW = 600
-recent_calls = {}
+app.before_request(access.check_access)
+app.after_request(access.add_headers)
 
 
-def origin_allowed(origin):
-    """Which websites get CORS headers. With no list set (local development) any site may call."""
-    return bool(origin) and (not ALLOWED_ORIGINS or origin.rstrip("/") in ALLOWED_ORIGINS)
-
-
-def too_many_requests():
-    if not RATE_LIMIT or request.path not in RATE_LIMITED:
-        return False
-    limit = RATE_LIMIT * RATE_LIMITED[request.path]
-    ip = (request.headers.get("X-Forwarded-For") or request.remote_addr or "?").split(",")[0].strip()
-    now = time.time()
-    key = (ip, request.path)
-    calls = [moment for moment in recent_calls.get(key, []) if now - moment < RATE_WINDOW]
-    calls.append(now)
-    recent_calls[key] = calls
-    return len(calls) > limit
-
-
-@app.before_request
-def check_access():
-    if request.method == "OPTIONS":
-        return Response(status=204)          # CORS preflight; headers are added below
-    public = request.path in ["/", "/api/health", "/api/unlock"] or request.path.startswith("/r/")
-    if public:
-        return None
-    has_key = API_KEY and request.headers.get("X-API-Key") == API_KEY       # server-side clients (Streamlit, tests)
-    from_site = (request.headers.get("Origin") or "").rstrip("/") in ALLOWED_ORIGINS   # our React website
-    if API_KEY and not has_key and not from_site:
-        return jsonify({"error": "Invalid or missing API key"}), 401
-    if APP_PASSWORD and not has_key and request.headers.get("X-Access-Token") != ACCESS_TOKEN:
-        return jsonify({"error": "Please enter the access password.", "locked": True}), 401
-    if not has_key and too_many_requests():
-        return jsonify({"error": "Too many requests. Please wait a few minutes and try again."}), 429
-    return None
-
-
-@app.after_request
-def add_cors_headers(response):
-    origin = request.headers.get("Origin")
-    if origin_allowed(origin):
-        response.headers["Access-Control-Allow-Origin"] = origin
-        response.headers["Vary"] = "Origin"
-        response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Access-Token"
-        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
-        response.headers["Access-Control-Max-Age"] = "86400"
-    return response
+def json_body():
+    """The request's JSON object, or {} if it is missing or not an object."""
+    data = request.get_json(silent=True)
+    return data if isinstance(data, dict) else {}
 
 
 @app.get("/")
@@ -125,16 +72,16 @@ def health():
         "status": "ok",
         "database": "supabase" if db.supabase else "in-memory",
         "ai": "groq" if os.environ.get("GROQ_API_KEY") else "fallback",
-        "locked": bool(APP_PASSWORD),
+        "locked": bool(access.APP_PASSWORD),
     })
 
 
 @app.post("/api/unlock")
 def unlock():
     """Check the site password on the server and give the browser an access token."""
-    password = str((request.get_json(silent=True) or {}).get("password", ""))
-    if not APP_PASSWORD or hmac.compare_digest(password, APP_PASSWORD):
-        return jsonify({"token": ACCESS_TOKEN})
+    token = access.check_password(json_body().get("password", ""))
+    if token:
+        return jsonify({"token": token})
     time.sleep(1)                                 # slow down password guessing
     return jsonify({"error": "Wrong password."}), 401
 
@@ -151,7 +98,7 @@ def about_step():
 
 @app.post("/api/next")
 def next_question():
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     stage = data.get("stage")
     answers = data.get("answers", [])
     about = data.get("about")
@@ -170,7 +117,7 @@ def next_question():
 @app.post("/api/match")
 def match_careers():
     """The AI decides the top 3 careers from a shortlist of realistic careers in the database."""
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     stage = data.get("stage")
     answers = data.get("answers", [])
     about = data.get("about")
@@ -183,7 +130,8 @@ def match_careers():
     candidates = quiz.shortlist(answers, about)
     matches, ai_used = ai_engine.ai_match(player_summary(stage, about, answers), candidates)
     return jsonify({"matches": matches, "ai_used": ai_used, "traits": quiz.top_traits(answers),
-                    "dream": quiz.dream_career(answers, about, matches)})
+                    "dream": quiz.dream_career(answers, about, matches),
+                    "signature": access.sign_matches(matches, answers)})
 
 
 def player_summary(stage, about, answers):
@@ -272,7 +220,7 @@ def build_profile(data):
 
 @app.post("/api/result")
 def create_result():
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     stage = data.get("stage")
     answers = data.get("answers", [])
 
@@ -283,10 +231,17 @@ def create_result():
         return jsonify({"error": "Please finish the quiz first."}), 400
     if data.get("career_id") not in quiz.CAREERS:
         return jsonify({"error": "Invalid career."}), 400
+    # Only accept career picks that this server made in /api/match (signed), never edited ones
+    if not access.matches_signed(data.get("matches"), answers, data.get("signature")):
+        return jsonify({"error": "Your session has expired. Please play again."}), 400
 
     profile = build_profile(data)
     analysis = ai_engine.career_story(profile)
-    profile_id = db.save_result(profile, analysis)
+    try:
+        profile_id = db.save_result(profile, analysis, REPORT_DAYS)
+    except Exception as error:     # keep the player's plan even if the database is down
+        print("Could not save the result:", error)
+        return jsonify({"profile_id": None, "profile": profile, "analysis": analysis, "report_url": None})
     base = (PUBLIC_BACKEND_URL or request.host_url).rstrip("/")
     return jsonify({"profile_id": profile_id, "profile": profile, "analysis": analysis,
                     "report_url": f"{base}/r/{profile_id}"})
@@ -296,7 +251,7 @@ def create_result():
 
 @app.post("/api/jobs")
 def job_matches():
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     row = find_row(data.get("profile_id", ""))
     if row is None:
         return jsonify({"error": "Result not found"}), 404
@@ -368,6 +323,12 @@ def file_name(row):
     return f"Career_Report_{(row['profile']['name'] or 'Me').replace(' ', '_')}.pdf"
 
 
+def ascii_file_name(row):
+    """A plain-ASCII version for old browsers (headers cannot carry other characters)."""
+    name = "".join(char for char in file_name(row) if char.isascii() and (char.isalnum() or char in "._-"))
+    return name if name != "Career_Report_.pdf" else "Career_Report.pdf"
+
+
 @app.get("/r/<profile_id>")
 def report_page(profile_id):
     row, error = report_row(profile_id)
@@ -387,7 +348,8 @@ def report_pdf(profile_id):
         return error
     pdf = report.build_pdf(row["profile"], row["analysis"], row.get("jobs"))
     return Response(pdf, mimetype="application/pdf",
-                    headers={"Content-Disposition": f'attachment; filename="{file_name(row)}"'})
+                    headers={"Content-Disposition": f'attachment; filename="{ascii_file_name(row)}"; '
+                                                    f"filename*=UTF-8''{quote(file_name(row))}"})
 
 
 if __name__ == "__main__":

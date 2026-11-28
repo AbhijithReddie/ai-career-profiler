@@ -4,6 +4,7 @@ Database (Supabase / Postgres)
 - questions : the scenario question bank (8 options each, with trait points)
 - profiles  : every player's structured profile (Task 1), AI analysis (Task 2) and job matches (Task 3)
 - jobs      : the structured job database collected from MyCareersFuture (Task 3)
+- api_calls : one row per AI or job call, for the shared rate limit and the daily AI cap
 
 If SUPABASE_URL / SUPABASE_KEY are not set, everything is kept in memory
 (handy for local testing; it is lost when the server restarts).
@@ -25,6 +26,7 @@ else:
     supabase = None
     memory_profiles = {}
     memory_jobs = {}
+    memory_calls = []          # (time, ip, path)
 
 JOB_COLUMNS = ["id", "search_term", "title", "company", "salary_min", "salary_max", "salary_type",
                "min_experience", "skills", "position_level", "employment_type", "location",
@@ -63,8 +65,8 @@ def load_catalog():
 
 # ---------- Profiles ----------
 
-def save_result(profile, analysis):
-    """Save the profile and AI result, and return the new id."""
+def save_result(profile, analysis, keep_days=30):
+    """Save the profile and AI result, and return the new id. Results older than keep_days are deleted."""
     row = {
         "name": profile["name"],
         "stage": profile["stage"],
@@ -74,6 +76,11 @@ def save_result(profile, analysis):
     }
     if supabase:
         result = supabase.table("profiles").insert(row).execute()
+        try:
+            cutoff = (datetime.now(timezone.utc) - timedelta(days=keep_days)).isoformat()
+            supabase.table("profiles").delete().lt("created_at", cutoff).execute()
+        except Exception as error:
+            print("Could not delete old results:", error)
         return result.data[0]["id"]
 
     profile_id = str(uuid.uuid4())
@@ -121,3 +128,27 @@ def get_cached_jobs(search_term):
         rows = [row for row in memory_jobs.values()
                 if row["search_term"] == search_term and datetime.fromisoformat(row["fetched_at"]) >= since]
     return [{column: row.get(column) for column in JOB_COLUMNS} for row in rows]
+
+
+# ---------- API call counter (shared rate limit + daily AI cap) ----------
+
+def record_api_call(ip, path, window_minutes, ai_paths):
+    """Log this call and return (calls by this IP to this path in the window, AI calls in the last 24 hours)."""
+    now = datetime.now(timezone.utc)
+    window_start = (now - timedelta(minutes=window_minutes)).isoformat()
+    day_start = (now - timedelta(days=1)).isoformat()
+    if supabase:
+        supabase.table("api_calls").insert({"ip": ip, "path": path}).execute()
+        by_ip = (supabase.table("api_calls").select("id", count="exact", head=True)
+                 .eq("ip", ip).eq("path", path).gte("at", window_start).execute()).count or 0
+        today = (supabase.table("api_calls").select("id", count="exact", head=True)
+                 .in_("path", ai_paths).gte("at", day_start).execute()).count or 0
+        if by_ip == 1 and today % 50 == 1:          # now and then, drop rows older than 2 days
+            supabase.table("api_calls").delete().lt("at", (now - timedelta(days=2)).isoformat()).execute()
+        return by_ip, today
+
+    memory_calls.append((now.isoformat(), ip, path))
+    memory_calls[:] = [call for call in memory_calls if call[0] >= day_start]
+    by_ip = sum(1 for at, who, where in memory_calls if who == ip and where == path and at >= window_start)
+    today = sum(1 for at, who, where in memory_calls if where in ai_paths)
+    return by_ip, today

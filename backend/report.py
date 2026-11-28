@@ -2,9 +2,20 @@
 Builds the downloadable career report (PDF): profile, AI analysis and job matches.
 """
 
+import logging
+import re
 from datetime import date
+from pathlib import Path
 
 from fpdf import FPDF
+
+logging.getLogger("fpdf").setLevel(logging.ERROR)     # quiet "missing glyph" notices
+
+FONTS = Path(__file__).parent / "fonts"
+FONT = "NotoSans"
+# Names and AI text can be in any script: Chinese, Tamil, Telugu and Hindi fall back to these fonts
+FALLBACK_FONTS = {"NotoSC": "NotoSansSC-Regular.ttf", "NotoTamil": "NotoSansTamil-Regular.ttf",
+                  "NotoTelugu": "NotoSansTelugu-Regular.ttf", "NotoDeva": "NotoSansDevanagari-Regular.ttf"}
 
 BLUE = (37, 125, 224)
 NAVY = (11, 61, 145)
@@ -14,25 +25,36 @@ LIGHT = (230, 240, 252)
 GREEN = (30, 107, 58)
 RED = (155, 28, 28)
 
-# The built-in PDF fonts only support basic characters
-REPLACE = {"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-",
-           "—": "-", "•": "-", "…": "...", " ": " ", "→": "->"}
+# Emojis and symbols no font here can draw
+NO_FONT = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\u2B00-\u2BFF\uFE00-\uFE0F\u200D\u20E3]")
 
 
 def clean(text):
-    """Swap smart punctuation and drop emojis (the PDF font cannot draw them)."""
-    text = str(text)
-    for old, new in REPLACE.items():
-        text = text.replace(old, new)
-    text = text.encode("latin-1", "ignore").decode("latin-1")
+    """Drop emojis (no emoji font in the PDF) and tidy the spaces."""
+    text = NO_FONT.sub("", str(text))
     return " ".join(text.split())
+
+
+def new_pdf():
+    pdf = FPDF()
+    pdf.add_font(FONT, "", FONTS / "NotoSans-Regular.ttf")
+    pdf.add_font(FONT, "B", FONTS / "NotoSans-Bold.ttf")
+    pdf.add_font(FONT, "I", FONTS / "NotoSans-Italic.ttf")
+    for family, file in FALLBACK_FONTS.items():
+        pdf.add_font(family, "", FONTS / file)
+    pdf.set_fallback_fonts(list(FALLBACK_FONTS), exact_match=False)
+    try:
+        pdf.set_text_shaping(True)        # joins Tamil, Telugu and Hindi letters correctly
+    except Exception:                     # uharfbuzz not installed: text still prints, unshaped
+        pass
+    return pdf
 
 
 def heading(pdf, text):
     if pdf.get_y() > 255:
         pdf.add_page()
     pdf.ln(3)
-    pdf.set_font("Helvetica", "B", 12.5)
+    pdf.set_font(FONT, "B", 12.5)
     pdf.set_text_color(*NAVY)
     pdf.cell(0, 7, clean(text), new_x="LMARGIN", new_y="NEXT")
     pdf.set_draw_color(*BLUE)
@@ -42,7 +64,7 @@ def heading(pdf, text):
 
 
 def body(pdf, text, bold=False, size=10, color=DARK):
-    pdf.set_font("Helvetica", "B" if bold else "", size)
+    pdf.set_font(FONT, "B" if bold else "", size)
     pdf.set_text_color(*color)
     pdf.multi_cell(0, 5.2, clean(text), align="L", new_x="LMARGIN", new_y="NEXT")
 
@@ -57,7 +79,7 @@ def bar(pdf, percent):
 
 
 def build_pdf(profile, story, job_data=None):
-    pdf = FPDF()
+    pdf = new_pdf()
     pdf.set_auto_page_break(auto=True, margin=14)
     pdf.add_page()
     chosen = profile["chosen"]
@@ -67,16 +89,16 @@ def build_pdf(profile, story, job_data=None):
     pdf.set_fill_color(*NAVY)
     pdf.rect(0, 0, 210, 44, "F")
     pdf.set_xy(15, 9)
-    pdf.set_font("Helvetica", "", 10)
+    pdf.set_font(FONT, "", 10)
     pdf.set_text_color(200, 220, 250)
     pdf.cell(0, 5, clean(f"AI CAREER PROFILER  |  {profile['name'] or 'Your'} career report  |  "
                          f"{date.today().strftime('%d %B %Y')}"), new_x="LMARGIN", new_y="NEXT")
     pdf.set_x(15)
-    pdf.set_font("Helvetica", "B", 22)
+    pdf.set_font(FONT, "B", 22)
     pdf.set_text_color(255, 255, 255)
     pdf.cell(0, 12, clean(chosen["name"]), new_x="LMARGIN", new_y="NEXT")
     pdf.set_x(15)
-    pdf.set_font("Helvetica", "I", 11)
+    pdf.set_font(FONT, "I", 11)
     pdf.cell(0, 6, clean(story["headline"]))
     pdf.set_y(51)
 
@@ -122,7 +144,7 @@ def build_pdf(profile, story, job_data=None):
 
     heading(pdf, "Your top career matches")
     for match in profile["matches"]:
-        pdf.set_font("Helvetica", "B", 10.5)
+        pdf.set_font(FONT, "B", 10.5)
         pdf.set_text_color(*DARK)
         pdf.cell(130, 6, clean(match["name"]))
         pdf.set_text_color(*BLUE)
@@ -147,7 +169,7 @@ def build_pdf(profile, story, job_data=None):
             body(pdf, f"{job['company']}  |  {salary}  |  {job['min_experience'] or 0}+ yrs", size=9, color=GREY)
             body(pdf, "Matched: " + (", ".join(job["matched_skills"][:5]) or "-") + "   |   To build: "
                       + (", ".join(job["missing_skills"][:4]) or "-"), size=9)
-            pdf.set_font("Helvetica", "U", 9)
+            pdf.set_font(FONT, "U", 9)
             pdf.set_text_color(*BLUE)
             pdf.cell(0, 5, "Apply on MyCareersFuture", link=job["url"], new_x="LMARGIN", new_y="NEXT")
             pdf.ln(1.5)

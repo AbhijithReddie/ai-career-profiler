@@ -22,6 +22,7 @@ LLM access uses LangChain:
 
 import json
 import os
+import time
 
 from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.prompts import ChatPromptTemplate
@@ -55,9 +56,16 @@ about 1-2 years) or "Long path" (a new professional degree, 4-6+ years). Respect
 pretend a long path is short. For a long path, say honestly what it takes and point out the
 closer options. The roadmap must start from their CURRENT education and field.
 
-Rules: use only the facts given; do not invent experience, statistics, salaries or course
-names you are not sure exist. Prefer Singapore routes where useful (polytechnics,
-universities, SkillsFuture, internships). Simple, upbeat English. Speak to them as "you".
+Match the advice to their experience: a student or fresh graduate gets entry routes
+(courses, internships, graduate programmes); someone with 5+ years of work gets senior or
+lateral moves that build on that experience, never graduate programmes or "entry-level" advice.
+
+Rules: use only the facts given; do not invent experience, statistics or salaries. Do NOT
+name a specific course, certificate, website, club or organisation unless it appears in
+"known_resources" or in the career's route; otherwise describe it generically (for example
+"a beginner SQL course funded by SkillsFuture Credit"). Do not quote trait or skill numbers
+(write "you showed strong leadership", not "you scored 100 in Leadership").
+Simple, upbeat English. Speak to them as "you".
 
 Return ONLY valid JSON in exactly this shape:
 {
@@ -117,18 +125,57 @@ def ask_groq(profile):
                 ["stage_label", "education", "skills", "experience", "interests", "soft_skills", "answers"]}
     ai_input["chosen_career"] = profile["chosen"]
     ai_input["career_matches"] = profile["matches"]
+    ai_input["known_resources"] = KNOWN_RESOURCES
 
-    chain = build_chain()
-    story = chain.invoke({
-        "system_prompt": SYSTEM_PROMPT,
-        "profile_json": json.dumps(ai_input, ensure_ascii=False),
-    })
+    story = invoke_logged("career_story", build_chain(), SYSTEM_PROMPT, ai_input)
     return merge_with_fallback(story, profile)
+
+
+# Real Singapore resources the AI may name (anything else is described generically)
+KNOWN_RESOURCES = ["SkillsFuture Credit", "MyCareersFuture.gov.sg", "Workforce Singapore (WSG) career conversion "
+                   "programmes", "polytechnics", "ITE", "NUS, NTU and SMU continuing education", "Coursera",
+                   "LinkedIn", "GitHub"]
+
+
+def invoke_logged(task, chain, system_prompt, data):
+    """Run a chain and print how long it took (shows up in the Vercel logs)."""
+    started = time.time()
+    try:
+        return chain.invoke({"system_prompt": system_prompt,
+                             "profile_json": json.dumps(data, ensure_ascii=False)})
+    finally:
+        print(f"AI {task}: {time.time() - started:.1f}s with {MODEL}")
+
+
+def text(value, limit):
+    """A short plain string, or '' if the AI sent something else."""
+    return " ".join(value.split())[:limit] if isinstance(value, str) else ""
+
+
+def valid_story(story):
+    """Keep only AI fields with the right shape; anything wrong is replaced by the career guide."""
+    story = story if isinstance(story, dict) else {}
+    clean = {"headline": text(story.get("headline"), 120), "summary": text(story.get("summary"), 600),
+             "singapore_tip": text(story.get("singapore_tip"), 300)}
+    items = lambda key: [item for item in story.get(key, []) if isinstance(item, dict)] \
+        if isinstance(story.get(key), list) else []
+    clean["strengths"] = [{"title": text(i.get("title"), 40), "detail": text(i.get("detail"), 250)}
+                          for i in items("strengths") if text(i.get("title"), 40)][:3]
+    clean["transferable_skills"] = [text(skill, 40) for skill in story.get("transferable_skills", [])
+                                    if text(skill, 40)][:6] if isinstance(story.get("transferable_skills"), list) else []
+    clean["gap_plan"] = [{"skill": text(i.get("skill"), 60), "how": text(i.get("how"), 250)}
+                         for i in items("gap_plan") if text(i.get("skill"), 60)]
+    clean["roadmap"] = [{"step": text(i.get("step"), 30), "action": text(i.get("action"), 300)}
+                        for i in items("roadmap") if text(i.get("action"), 300)][:4]
+    clean["careers"] = [{"id": i.get("id"), "why": text(i.get("why"), 400), "first_step": text(i.get("first_step"), 200)}
+                        for i in items("careers")]
+    return clean
 
 
 def merge_with_fallback(story, profile):
     """Keep the AI's text, but make sure every field exists and matches our careers."""
     backup = fallback_story(profile)
+    story = valid_story(story)
     for key in ["headline", "summary", "strengths", "transferable_skills", "gap_plan", "roadmap", "singapore_tip"]:
         if not story.get(key):
             story[key] = backup[key]
@@ -215,6 +262,8 @@ Decide which 3 careers suit this person best. Think like a real counsellor:
 - Weigh their education, field, experience and existing skills.
 - Prefer realistic paths. Pick a "Long path" career only if the answers point to it very strongly.
 - The 3 picks should not all be near-copies of each other unless the evidence is very clear.
+- Someone with 5+ years of work experience should get roles that use that experience.
+- Give each pick a fit score that agrees with your order (best pick = highest score).
 
 Return ONLY valid JSON in exactly this shape:
 {
@@ -231,10 +280,8 @@ def ai_match(player, candidates):
     candidates = quiz.shortlist(...) (best system match first)"""
     if os.environ.get("GROQ_API_KEY"):
         try:
-            reply = build_chain(max_tokens=1500).invoke({
-                "system_prompt": MATCH_PROMPT,
-                "profile_json": json.dumps({**player, "shortlist": candidates}, ensure_ascii=False),
-            })
+            reply = invoke_logged("match", build_chain(max_tokens=1200), MATCH_PROMPT,
+                                  {**player, "shortlist": candidates})
             return clean_matches(reply, candidates), True
         except Exception as error:
             print("Groq matching failed, using our own ranking:", error)
@@ -245,14 +292,16 @@ def clean_matches(reply, candidates):
     """Keep only valid shortlist ids, clamp the scores, and top up to 3 from our ranking."""
     by_id = {candidate["id"]: candidate for candidate in candidates}
     matches = []
-    for item in reply.get("matches", []):
+    reply = reply if isinstance(reply, dict) else {}
+    for item in reply.get("matches", []) if isinstance(reply.get("matches"), list) else []:
         if not isinstance(item, dict) or item.get("id") not in by_id or item["id"] in [m["id"] for m in matches]:
             continue
         try:
             fit = max(0, min(100, int(item.get("fit", 0))))
         except (TypeError, ValueError):
             fit = by_id[item["id"]]["fit"]
-        matches.append({**by_id[item["id"]], "fit": fit, "reason": str(item.get("reason", ""))[:250]})
+        matches.append({**by_id[item["id"]], "fit": fit, "reason": text(item.get("reason"), 250)})
+    matches.sort(key=lambda match: -match["fit"])        # guesses always run from best to worst score
     for extra in fallback_matches(candidates):
         if len(matches) >= 3:
             break

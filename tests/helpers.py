@@ -10,7 +10,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))     # "app" = the Flask backend
-sys.path.append(str(ROOT / "frontend"))       # only for report.py / art.py (the Streamlit app runs via AppTest)
 
 # Always test with the in-memory database and a fake AI key
 for name in ["SUPABASE_URL", "SUPABASE_KEY", "API_KEY"]:

@@ -4,12 +4,15 @@
 
 ```powershell
 cd C:\Users\abhij\Downloads\ai-career-profiler
-python tests\run_tests.py
+python -m pytest tests -q        # backend: 46 tests
+cd web
+npm test                         # React: 10 tests (Vitest + React Testing Library)
+npm run e2e                      # browser: 3 tests x desktop and phone (Playwright)
 ```
 
-The tests run offline and cost nothing: only the network calls to Groq and MyCareersFuture are replaced by fakes (the real LangChain chain still runs), and the database runs in memory. The Streamlit app is driven with Streamlit's built-in `AppTest`, so no browser is needed.
+All tests run offline and cost nothing: Groq and MyCareersFuture are replaced by fakes (the real LangChain chain still runs), the database runs in memory, and the browser tests mock the API. GitHub Actions runs all three suites on every push (`.github/workflows/ci.yml`).
 
-**Latest result: 33 passed, 0 failed (about 6 seconds).**
+**Latest result (28 Nov 2026): backend 46 passed, React 10 passed, end-to-end 6 passed (3 tests on desktop and phone).**
 
 ---
 
@@ -48,17 +51,41 @@ The tests run offline and cost nothing: only the network calls to Groq and MyCar
 | 19 | `test_experience_flag` | Jobs needing more experience than the player has are flagged |
 | 20 | `test_job_site_down_gives_link_instead` | If MyCareersFuture is down, a friendly message and search link are shown |
 | 21 | `test_saved_result_includes_jobs` | Saved result has profile, analysis and jobs; unknown id → 404 |
-| 22 | `test_api_key_is_enforced` | Requests without the API key are refused (401) |
+| 22 | `test_api_key_is_enforced` | Requests without the API key (and not from a listed website) are refused (401) |
 
-### Task 4 – Full app, end to end (`tests/test_app.py`)
+### Task 4 – React app (`web/tests/unit/app.test.jsx`)
 | # | Test | Checks |
 |---|---|---|
-| 23 | `test_full_journey_fresher` | Welcome → game → guess → About you (blocked until required answers given) → dashboard with all sections, 3 tabs and job links |
-| 24 | `test_working_professional_journey` | Same journey for a working professional; years of experience saved |
-| 25 | `test_not_quite_offers_other_guesses` | "Not quite" shows 3 different guesses, then the "hard to read" picker |
-| 26 | `test_undo_goes_back_one_question` | Undo returns to the previous question |
-| 27 | `test_qr_code_gives_report_on_phone` | Dashboard shows a QR code and no download button; the QR link opens the phone page and returns the PDF |
-| 28 | `test_server_down_shows_clear_message` | If the backend is not running, the welcome page says so clearly |
+| 23 | About-you validation | Missing answers show a message; chips announce their state (`aria-pressed`) |
+| 24 | Full game | Welcome → About you → 6 questions → AI guess → 4-part plan → QR code; the plan request carries the server's signature |
+| 25 | Plan written in the background | Accepting the first guess uses the plan prepared while the player read it (one AI call, not two) |
+| 26 | Double tap | A double tap answers only once |
+| 27 | Refresh | Reloading the page resumes the same question |
+| 28 | Guess again | "Not quite" shows the next guess |
+| 29 | AI matching fails | Clear message and a working "Try again" |
+| 30 | Result not saved | The QR part explains why there is no code |
+| 31 | Crash | A broken screen shows "Start again" instead of a blank page |
+| 32 | Server down | The welcome page says the server cannot be reached |
+
+### End-to-end in a real browser (`web/tests/e2e/game.spec.js`, desktop and phone)
+| # | Test | Checks |
+|---|---|---|
+| 33 | Welcome to QR code | The built app plays through to the QR code |
+| 34 | Back button | Back goes to the previous question and stays on the site |
+| 35 | Refresh | A reload keeps the game |
+
+### Security and reliability fixes from the 28 Nov 2026 audit (`tests/test_backend.py`)
+| Test | Checks |
+|---|---|
+| `test_ai_endpoints_are_rate_limited_and_cannot_be_dodged` | A fake `X-Forwarded-For` header does not reset the per-IP limit |
+| `test_daily_ai_cap_stops_all_ai_calls` | After the daily AI cap, AI calls return 429 |
+| `test_result_only_accepts_picks_signed_by_the_server` | Missing or edited career picks are rejected |
+| `test_non_object_json_body_is_a_clean_400` | A JSON list body no longer crashes the server |
+| `test_security_headers_are_sent` | `nosniff` and `X-Frame-Options` on every response |
+| `test_report_works_for_non_latin_names` | Chinese, Tamil and Hindi names download and print in the PDF |
+| `test_database_failure_still_returns_the_plan` | A database outage still returns the career plan |
+| `test_ai_story_with_wrong_types_is_repaired` | A malformed AI reply falls back field by field |
+| `test_ai_guesses_are_sorted_by_score` | Guesses always run from the highest score down |
 
 ### QR code report links (`tests/test_backend.py`)
 | # | Test | Checks |
@@ -82,11 +109,8 @@ The tests run offline and cost nothing: only the network calls to Groq and MyCar
 |---|---|---|
 | Each click took 3–4 s on Windows | `localhost` tries IPv6 first and waits ~2 s | Frontend uses `127.0.0.1`; one redraw per click |
 | Answer options appeared in alphabetical order | Flask sorts JSON keys by default | `app.json.sort_keys = False` |
-| Long answer options were cut off with "…" | Streamlit button text does not wrap | CSS to wrap button text |
 | "Excel" matched "Excellent communication" | Substring matching | Whole-word skill matching |
-| `streamlit` blocked by Windows Smart App Control | The `streamlit.exe` launcher is blocked | Start with `python -m streamlit run app.py` |
 | Old frontend talking to new backend | Old files left after unzipping | Clear "can't reach server / server error" messages; replace the whole folder |
-| Health check stuck on an old answer | Check was cached for any server address | Cache keyed on the server address |
 
 ## Still to verify live (needs your keys / network)
 These are covered by automated tests with fakes, but should be checked once for real:
@@ -94,4 +118,4 @@ These are covered by automated tests with fakes, but should be checked once for 
 - [ ] MyCareersFuture: `python backend\test_live_jobs.py` prints real Singapore jobs.
 - [ ] Supabase: after one game, `profiles` and `jobs` tables have new rows.
 - [ ] QR code: scan with a real phone (see README, "Testing the QR code with your real phone") and the PDF downloads.
-- [ ] Deployment: Vercel `/api/health` shows `"database": "supabase", "ai": "groq"`; the Render site works end to end.
+- [ ] Deployment: Vercel `/api/health` shows `"database": "supabase", "ai": "groq"`; both the Vercel and Render sites work end to end.

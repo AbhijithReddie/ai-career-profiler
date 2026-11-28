@@ -65,3 +65,14 @@ create table if not exists questions (
 
 alter table careers enable row level security;
 alter table questions enable row level security;
+
+-- One row per AI or job call: the shared rate limit and the daily AI cap (old rows are deleted automatically)
+create table if not exists api_calls (
+    id    bigint generated always as identity primary key,
+    at    timestamptz not null default now(),
+    ip    text not null,
+    path  text not null
+);
+create index if not exists api_calls_ip_idx on api_calls (ip, path, at);
+create index if not exists api_calls_at_idx on api_calls (path, at);
+alter table api_calls enable row level security;
