@@ -1,0 +1,90 @@
+import { LanguagePicker, useLanguage } from "../language.jsx";
+const SCENE_ART = {
+  crossroads: "/art/journey/career-crossroads.webp",
+  switch: "/art/journey/career-switch.webp",
+  hawker: "/art/journey/scenario-hawker.webp",
+  work: "/art/journey/scenario-work.webp",
+  analysis: "/art/journey/ai-match.webp",
+  plan: "/art/journey/career-next-step.webp",
+};
+
+const STAMPS = [
+  { label: "First choice", symbol: "✓", earned: (count) => count >= 1 },
+  { label: "Patterns forming", symbol: "✦", earned: (count) => count >= 3 },
+  { label: "Route complete", symbol: "⚑", earned: (_count, complete) => complete },
+];
+
+export function CareerScene({ scene, priority = false, lazy = false }) {
+  return (
+    <div className={`city-scene scene-${scene}`}>
+      <img src={SCENE_ART[scene]} alt="" decoding="async" loading={lazy ? "lazy" : undefined}
+           fetchPriority={priority ? "high" : undefined} />
+    </div>
+  );
+}
+
+export function JourneyBrand({ demo }) {
+  const { t } = useLanguage();
+  return (
+    <header className="journey-brand">
+      <div className="brand-name">
+        <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
+        <span>{t("AI Career Profiler")}</span>
+      </div>
+      <LanguagePicker />
+      {demo && <p className="preview-note">{t("Playable preview · sample matches · live jobs and PDF reports unavailable")}</p>}
+    </header>
+  );
+}
+
+export function Passport({ count, complete = false }) {
+  const { t } = useLanguage();
+  return (
+    <ul className="passport" aria-label={t("Journey stamps")}>
+      {STAMPS.map(({ label, symbol, earned }) => {
+        const unlocked = earned(count, complete);
+        return (
+          <li key={label} className={unlocked ? "earned" : undefined}>
+            <span aria-hidden="true">{unlocked ? symbol : "○"}</span>
+            <span>{t(label)}<span className="visually-hidden"> {t(unlocked ? "stamp earned" : "stamp pending")}</span></span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function ScenarioProgress({ number, max, count }) {
+  const { t } = useLanguage();
+  return (
+    <section className="scenario-progress" aria-label={t("Scenario progress")}>
+      <div className="scenario-counter" aria-live="polite">
+        {t("Question {number} · the AI may guess early 👀", { number })}
+      </div>
+      <ol className="station-track" aria-label={t("Question stops")}>
+        {Array.from({ length: max }, (_, index) => (
+          <li key={index} className={index < count ? "passed" : undefined}
+              aria-current={index === number - 1 ? "step" : undefined}>
+            <span className="visually-hidden">{t(index < count ? "Question {number}, answered" : "Question {number}", { number: index + 1 })}</span>
+          </li>
+        ))}
+      </ol>
+      <Passport count={count} />
+    </section>
+  );
+}
+
+export function ProfileSignals({ count, active }) {
+  const { t } = useLanguage();
+  return (
+    <div className={`profile-signals${active ? " active" : ""}`}>
+      <ul aria-label={t("Information used to find your career matches")}>
+        <li>{t(count === 1 ? "{count} scenario answer" : "{count} scenario answers", { count })}</li>
+        <li>{t("Studies & experience")}</li>
+        <li>{t("Skills you shared")}</li>
+      </ul>
+      <span className="signal-path" aria-hidden="true"><i /></span>
+      <strong>{t("Career shortlist")}</strong>
+    </div>
+  );
+}

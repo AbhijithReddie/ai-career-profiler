@@ -1,3 +1,4 @@
+import { useCareerTranslations, useLanguage } from "./language.jsx";
 /*
 AI Career Profiler - React frontend (Task 4: Build the Final Experience)
 
@@ -10,6 +11,7 @@ and every screen gets a browser history entry, so the Back button works inside t
 import { useEffect, useRef, useState } from "react";
 import { callApi, getToken, setToken } from "./api.js";
 import { Alert, TextInput } from "./components/ui.jsx";
+import { JourneyBrand } from "./components/Journey.jsx";
 import { EMPTY_FORM, START, clearGame, isWorking, loadGame, saveGame } from "./game.js";
 import About from "./screens/About.jsx";
 import Matching from "./screens/Matching.jsx";
@@ -28,6 +30,7 @@ function viewOf(game) {
 }
 
 export default function App() {
+  const { t } = useLanguage();
   const [health, setHealth] = useState(undefined);        // undefined = checking, null = unreachable
   const [unlocked, setUnlocked] = useState(Boolean(getToken()));
   const [password, setPassword] = useState("");
@@ -39,6 +42,7 @@ export default function App() {
   const [matchFailed, setMatchFailed] = useState(false);
   const [resultStep, setResultStep] = useState(0);
   const [resultFailed, setResultFailed] = useState(false);
+  useCareerTranslations(game, health?.ai === "groq");
 
   const gameRef = useRef(game);
   gameRef.current = game;
@@ -63,7 +67,8 @@ export default function App() {
     const previous = window.history.state?.careerProfiler;
     if (!previous || game.page === "matching" || previous.page === "matching") window.history.replaceState(entry, "");
     else window.history.pushState(entry, "");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   }, [viewKey]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -234,16 +239,16 @@ export default function App() {
   if (health?.locked && !unlocked) {
     return (
       <main className="page">
-        <h1 style={{ margin: 0, fontSize: "1.6rem" }}>🔒 AI Career Profiler</h1>
-        <TextInput label="Enter the access password" type="password" value={password}
+        <JourneyBrand />
+        <TextInput label={t("Enter the access password")} type="password" value={password}
                    onChange={setPassword} onEnter={unlock} />
-        {passwordError && <Alert>{passwordError}</Alert>}
+        {passwordError && <Alert>{t(passwordError)}</Alert>}
       </main>
     );
   }
 
   const errorBanner = error && !(game.page === "matching" || (game.page === "result" && !game.result))
-    ? <Alert>{error}</Alert> : null;
+    ? <Alert>{t(error)}</Alert> : null;
 
   let screen;
   if (game.page === "about") {
@@ -252,7 +257,7 @@ export default function App() {
   } else if (game.page === "quiz" && game.current) {
     screen = <Quiz game={game} busy={busy} onChoose={choose} onUndo={undo} />;
   } else if (game.page === "matching") {
-    screen = <Matching failed={matchFailed} error={error} onRetry={runMatch} />;
+    screen = <Matching count={game.answers.length} failed={matchFailed} error={error} onRetry={runMatch} />;
   } else if (game.page === "reveal" && game.match) {
     screen = <Reveal game={game} onConfirm={confirm} onGuessAgain={() => update({ guess: game.guess + 1 })} />;
   } else if (game.page === "result" && game.result) {
@@ -264,7 +269,8 @@ export default function App() {
   }
 
   return (
-    <main className="page">
+    <main className={`page page-${game.page}`}>
+      <JourneyBrand demo={health?.ai === "demo"} />
       {errorBanner}
       {screen}
     </main>
