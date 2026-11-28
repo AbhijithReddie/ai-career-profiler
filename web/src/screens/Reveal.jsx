@@ -1,38 +1,42 @@
+import { useEffect, useRef } from "react";
 import { useLanguage } from "../language.jsx";
 import { Button, CareerPicture, StepsBar } from "../components/ui.jsx";
 import { CareerScene } from "../components/Journey.jsx";
 
-export default function Reveal({ game, onConfirm }) {
+export default function Reveal({ game, onConfirm, onNext }) {
   const { t } = useLanguage();
-  const { matches, limited_experience: limited } = game.match;
+  const matches = game.match.matches.slice(0, 3);
+  const index = Math.min(Math.max(0, game.guess), matches.length - 1);
+  const career = matches[index];
+  const next = (index + 1) % matches.length;
+  const heading = useRef(null);
+
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, [index]);
 
   return (
     <>
       <StepsBar active={2} />
-      <section className="booth-suggestions" aria-labelledby="suggestions-title">
-        <h1 id="suggestions-title">{t("Careers worth exploring")}</h1>
-        <p>{t(limited
-          ? "These ideas come mainly from your interests. Try a small activity before choosing a direction."
-          : "Use these ideas to compare real work and check what each pathway requires.")}</p>
+      <section className="booth-result booth-suggestions" aria-labelledby="suggestions-title">
+        <div className="booth-result-heading">
+          <CareerPicture id={career.id} size={88} />
+          <div>
+            <div className="eyebrow">{index === 0
+              ? t("Your strongest match")
+              : t("Match {number} of {total}", { number: index + 1, total: matches.length })}</div>
+            <h1 id="suggestions-title" ref={heading} tabIndex={-1}>{t(career.name)}</h1>
+          </div>
+        </div>
         <CareerScene scene="plan" lazy />
-        <div className="booth-suggestion-grid">
-          {matches.map((career) => (
-            <article className="booth-suggestion" key={career.id}>
-              <CareerPicture id={career.id} size={64} />
-              <h2>{t(career.name)}</h2>
-              {career.evidence_option && <p><strong>{t("Your answer")}</strong> {t(career.evidence_option)}</p>}
-              {career.check_title && (
-                <details>
-                  <summary><strong>{t("What to check")}</strong> {t(career.check_title)}</summary>
-                  <p>{t(career.check_detail)}</p>
-                </details>
-              )}
-              {career.try_next && <p><strong>{t("Try next")}</strong> {t(career.try_next)}</p>}
-              <Button kind="primary" onClick={() => onConfirm(career.id)}>
-                {t("See roadmap for {career}", { career: t(career.name) })}
-              </Button>
-            </article>
-          ))}
+        {(career.evidence_option || career.reason) && (
+          <p className="booth-match-evidence">{t(career.evidence_option || career.reason)}</p>
+        )}
+        <div className="booth-match-actions">
+          <Button kind="primary" onClick={() => onConfirm(career.id)}>{t("Yes, that's me!")}</Button>
+          {matches.length > 1 && (
+            <Button onClick={() => onNext(next)}>{t(next ? "Show another match" : "Review from the first match")}</Button>
+          )}
         </div>
       </section>
     </>

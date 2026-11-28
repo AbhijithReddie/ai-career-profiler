@@ -29,7 +29,7 @@ export default function Quiz({ game, busy, onChoose, onUndo }) {
             {!booth && <p>{t("Pick what you would naturally do.")}</p>}
           </div>
         </div>
-        <div className="options">
+        <div className={question.options.at(-1) === "None of these" ? "options options-with-none" : "options"}>
           {question.options.map((label, index) => (
             <Button key={index} onClick={() => onChoose(question.id, index)} disabled={busy}>
               <span className="choice-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>

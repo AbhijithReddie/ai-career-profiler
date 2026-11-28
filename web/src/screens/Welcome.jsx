@@ -1,17 +1,8 @@
 import { useLanguage } from "../language.jsx";
-import { useState } from "react";
 import { BACKEND_URL } from "../api.js";
-import { Alert, TextInput } from "../components/ui.jsx";
-import { STAGES } from "../game.js";
+import { Alert, Button, TextInput } from "../components/ui.jsx";
 import { CareerScene } from "../components/Journey.jsx";
 import IllustrationGallery from "../stories/IllustrationGallery.jsx";
-
-const STAGE_DETAILS = {
-  student: "Explore where your studies could take you.",
-  fresher: "Find a direction for your first role.",
-  working: "See where your experience fits.",
-  switcher: "Find paths that build on your skills.",
-};
 
 const STORY = [
   { scene: "work", title: "Make a choice", detail: "Imagine your first week on a new team. What would you take on first?" },
@@ -19,9 +10,8 @@ const STORY = [
   { scene: "plan", title: "Try a next step", detail: "See why a career surfaced, which skills you could build and what you can try first." },
 ];
 
-export default function Welcome({ health, busy, onStart }) {
+export default function Welcome({ health, busy, name, onNameChange, onStart }) {
   const { t } = useLanguage();
-  const [name, setName] = useState("");
   return (
     <>
       {health === null &&
@@ -35,22 +25,11 @@ export default function Welcome({ health, busy, onStart }) {
             <div className="eyebrow">{t("Boarding point")}</div>
             <h2 id="boarding-title">{t("Where are you starting from?")}</h2>
           </div>
-          <TextInput label={t("What should we call you?")} value={name} onChange={setName}
-                     placeholder={t("Your first name (optional)")} maxLength={40} />
+          <TextInput label={t("What should we call you?")} value={name} onChange={onNameChange}
+                     placeholder={t("Your first name (optional)")} maxLength={40}
+                     onEnter={() => onStart(name.trim())} />
         </div>
-        <div className="stage-grid">
-          {Object.entries(STAGES).map(([key, label]) => {
-            const [icon, ...words] = label.split(" ");
-            return (
-              <button className="stage-ticket" type="button" key={key} disabled={busy}
-                      onClick={() => onStart(key, name.trim())}>
-                <span className="stage-icon" aria-hidden="true">{icon}</span>
-                <span><strong>{t(words.join(" "))}</strong><small>{t(STAGE_DETAILS[key])}</small></span>
-                <span className="stage-arrow" aria-hidden="true">↗</span>
-              </button>
-            );
-          })}
-        </div>
+        <Button kind="primary" onClick={() => onStart(name.trim())} disabled={busy}>{t("Continue")}</Button>
         {busy && <p className="boarding-status" role="status">{t("Getting your journey ready…")}</p>}
       </section>
       <section className="career-story" aria-labelledby="career-story-title">

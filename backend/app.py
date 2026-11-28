@@ -114,11 +114,17 @@ def unlock():
 @app.get("/api/about")
 def about_step():
     stage = request.args.get("stage")
-    if stage not in STAGES:
-        return jsonify({"error": "Invalid stage."}), 400
-    options = quiz.about_options(stage)
-    if request.args.get("flow") == guidance.FLOW:
-        options["art_sequence"] = [item[1] for item in guidance.ITEMS]
+    flow = request.args.get("flow")
+    if flow == guidance.FLOW:
+        options = {"education": quiz.EDUCATION, "field": quiz.FIELDS, "stages": guidance.STAGE_CHOICES,
+                   "stage_education": guidance.STAGE_EDUCATION, "education_only_stage": guidance.EDUCATION_ONLY}
+    else:
+        if stage not in STAGES:
+            return jsonify({"error": "Invalid stage."}), 400
+        options = quiz.about_options(stage)
+    items = guidance.items_for(flow)
+    if items:
+        options["art_sequence"] = [item[1] for item in items]
     return jsonify(options)
 
 
@@ -128,15 +134,16 @@ def next_question():
     stage = data.get("stage")
     answers = data.get("answers", [])
     about = data.get("about")
-    if data.get("flow") == guidance.FLOW:
-        error = booth_error(stage, about, answers)
+    items = guidance.items_for(data.get("flow"))
+    if items:
+        error = booth_error(stage, about, answers, items, simple_intake=data.get("flow") == guidance.FLOW)
         if error:
             return jsonify({"error": error}), 400
-        if len(answers) == len(guidance.ITEMS):
+        if len(answers) == len(items):
             return jsonify({"done": True})
-        return jsonify({"done": False, "number": len(answers) + 1, "max": len(guidance.ITEMS),
-                        "question": guidance.question_at(len(answers)),
-                        "next_art_id": guidance.ITEMS[len(answers) + 1][1] if len(answers) + 1 < len(guidance.ITEMS) else None})
+        return jsonify({"done": False, "number": len(answers) + 1, "max": len(items),
+                        "question": guidance.question_at(len(answers), items),
+                        "next_art_id": items[len(answers) + 1][1] if len(answers) + 1 < len(items) else None})
     error = quiz.check_answers(answers, stage) or (about is not None and quiz.check_about(about, stage))
     if error:
         return jsonify({"error": error}), 400
@@ -156,14 +163,19 @@ def match_careers():
     stage = data.get("stage")
     answers = data.get("answers", [])
     about = data.get("about")
-    if data.get("flow") == guidance.FLOW:
-        error = booth_error(stage, about, answers, complete=True)
+    flow = data.get("flow")
+    items = guidance.items_for(flow)
+    if items:
+        simple_intake = flow == guidance.FLOW
+        error = booth_error(stage, about, answers, items, simple_intake=simple_intake, complete=True)
         if error:
             return jsonify({"error": error}), 400
-        player = player_summary(stage, about, answers, booth=True)
-        matches = guidance.suggestions(answers, about, stage, player["skills"])
-        context = [guidance.FLOW, stage, about]
-        return jsonify({"matches": matches, "limited_experience": answers[1]["o"] == 5 and answers[2]["o"] == 5,
+        if simple_intake:
+            about = {"education": about["education"], "field": about["field"]}
+        player = player_summary(stage, about, answers, booth_items=items, simple_intake=simple_intake)
+        matches = guidance.suggestions(answers, about, stage, player["skills"], items)
+        context = [flow, stage, about]
+        return jsonify({"matches": matches, "limited_experience": guidance.limited_experience(answers, items),
                         "signature": access.sign_matches(matches, answers, context)})
     error = quiz.check_about(about, stage) or quiz.check_answers(answers, stage)
     if error:
@@ -178,17 +190,27 @@ def match_careers():
                     "signature": access.sign_matches(matches, answers)})
 
 
-def booth_error(stage, about, answers, complete=False):
-    if not isinstance(stage, str) or stage not in STAGES:
+def booth_error(stage, about, answers, items, *, simple_intake=False, complete=False):
+    if not isinstance(stage, str) or (not simple_intake and stage not in STAGES):
         return "Invalid stage."
-    if not guidance.valid_answers(answers):
+    if not guidance.valid_answers(answers, items):
         return "Invalid answers."
-    if complete and len(answers) != len(guidance.ITEMS):
+    if complete and len(answers) != len(items):
         return "Please finish the quiz first."
-    return quiz.check_about(about, stage)
+    if not simple_intake:
+        return quiz.check_about(about, stage)
+    error = quiz.check_education(about)
+    if error:
+        return error
+    if about["education"] in guidance.STAGE_EDUCATION:
+        if stage not in guidance.STAGE_CHOICES:
+            return "Please choose your current status."
+    elif stage != guidance.EDUCATION_ONLY:
+        return "Invalid stage."
+    return None
 
 
-def player_summary(stage, about, answers, booth=False):
+def player_summary(stage, about, answers, booth_items=None, simple_intake=False):
     """Who the player is: education, experience, skills, game answers and trait scores."""
     # Skills the player tapped, plus any they typed (comma separated)
     skills = [skill.strip() for skill in about.get("skills", []) if skill.strip()]
@@ -196,25 +218,28 @@ def player_summary(stage, about, answers, booth=False):
         if extra.strip() and extra.strip().lower() not in [skill.lower() for skill in skills]:
             skills.append(extra.strip()[:40])
 
-    if stage in ["working", "switcher"]:
+    stage_label = (guidance.STAGE_CHOICES if simple_intake else STAGES).get(stage, "")
+    if simple_intake:
+        experience = {"summary": "", "years": 0, "current_role": ""}
+    elif stage in ["working", "switcher"]:
         experience = {"summary": quiz.YEARS[about["years"]] + " of work experience",
                       "years": quiz.YEARS_NUMBER[about["years"]],
                       "current_role": str(about.get("role", "")).strip()[:60]}
     else:
         experience = {"summary": quiz.EARLY_EXPERIENCE[about["experience"]], "years": 0, "current_role": ""}
 
-    readable_answers = guidance.readable_answers(answers) if booth else [
+    readable_answers = guidance.readable_answers(answers, booth_items) if booth_items else [
         {"question": quiz.QUESTIONS_BY_ID[answer["q"]]["text"],
          "answer": quiz.QUESTIONS_BY_ID[answer["q"]]["options"][answer["o"]]["label"]}
         for answer in answers
     ]
 
     return {
-        "stage_label": STAGES[stage],
+        "stage_label": stage_label,
         "education": {"level": quiz.EDUCATION[about["education"]], "field": quiz.FIELDS[about["field"]]},
         "skills": skills,
         "experience": experience,
-        "interests": {} if booth else quiz.trait_scores(answers),
+        "interests": {} if booth_items else quiz.trait_scores(answers),
         "answers": readable_answers,
     }
 
@@ -277,8 +302,9 @@ def create_result():
     data = json_body()
     stage = data.get("stage")
     answers = data.get("answers", [])
-    if data.get("flow") == guidance.FLOW:
-        return create_booth_result(data, stage, answers)
+    items = guidance.items_for(data.get("flow"))
+    if items:
+        return create_booth_result(data, stage, answers, items)
 
     error = quiz.check_about(data.get("about"), stage)
     if error:
@@ -296,14 +322,17 @@ def create_result():
     return save_report(profile, analysis)
 
 
-def create_booth_result(data, stage, answers):
+def create_booth_result(data, stage, answers, items):
     about = data.get("about")
-    error = booth_error(stage, about, answers, complete=True)
+    simple_intake = data["flow"] == guidance.FLOW
+    error = booth_error(stage, about, answers, items, simple_intake=simple_intake, complete=True)
     if error:
         return jsonify({"error": error}), 400
-    player = player_summary(stage, about, answers, booth=True)
-    matches = guidance.suggestions(answers, about, stage, player["skills"])
-    if not access.matches_signed(matches, answers, data.get("signature"), [guidance.FLOW, stage, about]):
+    if simple_intake:
+        about = {"education": about["education"], "field": about["field"]}
+    player = player_summary(stage, about, answers, booth_items=items, simple_intake=simple_intake)
+    matches = guidance.suggestions(answers, about, stage, player["skills"], items)
+    if not access.matches_signed(matches, answers, data.get("signature"), [data["flow"], stage, about]):
         return jsonify({"error": "Your session has expired. Please play again."}), 400
     chosen = next((match for match in matches if match["id"] == data.get("career_id")), None)
     if chosen is None:
@@ -313,6 +342,12 @@ def create_booth_result(data, stage, answers):
     analysis = {"headline": "A role to explore based on your answers.",
                 "summary": "Use the roadmap to check what the role involves and how to test your interest.",
                 "careers": [], "strengths": [], "ai_used": False}
+    if simple_intake:
+        profile["career_skills"] = quiz.CAREERS[chosen["id"]]["skills"]
+    if data["flow"] in (guidance.FLOW, guidance.REVEAL_FLOW):
+        message = ai_engine.booth_reveal_message(profile)
+        if message:
+            analysis.update(reveal_message=message, ai_used=True)
     return save_report(profile, analysis)
 
 

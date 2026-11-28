@@ -2,7 +2,7 @@ import { useCareerTranslations, useLanguage } from "./language.jsx";
 /*
 AI Career Profiler - React frontend (Task 4: Build the Final Experience)
 
-Flow:  Welcome -> About you -> Questions (6-7, adaptive, 8 options each) -> AI picks your careers
+Flow:  Welcome -> About you -> Seven questions -> Ranked career suggestions
        -> Your match -> Your career plan summary
 
 The game state lives in one object that is saved to sessionStorage, so a refresh resumes the game,
@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { callApi, getToken, setToken } from "./api.js";
 import { Alert, TextInput } from "./components/ui.jsx";
 import { JourneyBrand } from "./components/Journey.jsx";
-import { EMPTY_FORM, START, clearGame, isWorking, loadGame, saveGame } from "./game.js";
+import { START, clearGame, loadGame, saveGame } from "./game.js";
 import About from "./screens/About.jsx";
 import Hero from "./screens/Hero.jsx";
 import Matching from "./screens/Matching.jsx";
@@ -21,6 +21,7 @@ import Quiz from "./screens/Quiz.jsx";
 import Reveal from "./screens/Reveal.jsx";
 import Welcome from "./screens/Welcome.jsx";
 import { preloadScenarioArt } from "./stories/ScenarioIllustration.jsx";
+import { warmQuizPreviews } from "./stories/artAssets.js";
 
 function viewOf(game) {
   return { page: game.page, guess: game.guess, answers: game.answers.length };
@@ -80,7 +81,7 @@ export default function App() {
         else update({ page: "quiz" });
         return;
       }
-      if (target.page === "reveal" && now.match) { update({ page: "reveal", guess: Math.min(target.guess, 3) }); return; }
+      if (target.page === "reveal" && now.match) { update({ page: "reveal", guess: target.guess ?? 0 }); return; }
       if (target.page === "result" && now.result) { update({ page: "result" }); return; }
       fromHistory.current = false;
     }
@@ -97,20 +98,21 @@ export default function App() {
 
   // ---------- Button actions ----------
 
-  async function start(stage, name) {
+  async function start(name) {
     if (busy) return;
     setBusy(true); setError("");
-    const options = await api(`/api/about?stage=${stage}&flow=${START.flow}`);
+    const options = await api(`/api/about?flow=${START.flow}`);
     setBusy(false);
     if (!options) return;
+    warmQuizPreviews();
     preloadScenarioArt(options.art_sequence?.[0]);
-    update({ ...START, page: "about", stage, name, aboutOptions: options, form: EMPTY_FORM });
+    update({ ...START, page: "about", name, aboutOptions: options });
   }
 
   // One request at a time, so double taps cannot answer twice
-  async function loadNext(answers, about = gameRef.current.about) {
+  async function loadNext(answers, about = gameRef.current.about, stage = gameRef.current.stage) {
     setBusy(true); setError("");
-    const { stage, flow, aboutOptions } = gameRef.current;
+    const { flow, aboutOptions } = gameRef.current;
     preloadScenarioArt(aboutOptions?.art_sequence?.[answers.length]);
     const data = await api("/api/next", { stage, flow, about, answers });
     setBusy(false);
@@ -118,29 +120,25 @@ export default function App() {
     preloadScenarioArt(data.next_art_id);
     if (data.done) {
       setMatchFailed(false);
-      update({ answers, about, match: null, page: "matching" });       // the AI now decides the careers
+      update({ answers, about, stage, match: null, page: "matching" });
     } else {
-      update({ answers, about, current: data, page: "quiz" });
+      update({ answers, about, stage, current: data, page: "quiz" });
     }
   }
 
   function submitAbout() {
     if (busy) return;
-    const { form, stage } = game;
+    const { form, aboutOptions } = game;
     const about = {
       education: form.education,
       field: form.field,
-      skills: form.skillsByField[form.field] || [],
-      other_skills: form.other_skills,
-      experience: form.experience,
-      years: form.years,
-      role: form.role,
     };
-    if (!about.education || !about.field || !(isWorking(stage) ? about.years : about.experience)) {
+    const stage = aboutOptions.stage_education.includes(form.education) ? form.stage : aboutOptions.education_only_stage;
+    if (!about.education || !about.field || !stage) {
       setError("Please answer the questions marked with *.");
       return;
     }
-    loadNext([], about);
+    loadNext([], about, stage);
   }
 
   function choose(questionId, optionIndex) {
@@ -257,15 +255,20 @@ export default function App() {
   } else if (game.page === "matching") {
     screen = <Matching count={game.answers.length} failed={matchFailed} error={error} onRetry={runMatch} />;
   } else if (game.page === "reveal" && game.match) {
-    screen = <Reveal game={game} onConfirm={confirm} />;
+    screen = <Reveal game={game} onConfirm={confirm} onNext={(guess) => update({ guess })} />;
   } else if (game.page === "result" && game.result) {
     screen = <Plan result={game.result} onPlayAgain={playAgain} />;
   } else if (game.page === "result") {
     screen = <PlanLoading failed={resultFailed} error={error} onRetry={runResult} />;
   } else if (game.page === "boarding") {
-    screen = <Welcome health={health} busy={busy} onStart={start} />;
+    screen = <Welcome health={health} busy={busy} name={game.name}
+                      onNameChange={(name) => update({ name })} onStart={start} />;
   } else {
-    return <main className="booth-home"><Hero onPlay={() => update({ page: "boarding" })} /></main>;
+    return <main className="booth-home"><Hero onPlay={() => {
+      warmQuizPreviews();
+      preloadScenarioArt("saturday");
+      update({ page: "boarding" });
+    }} /></main>;
   }
 
   return (

@@ -84,10 +84,9 @@ html[lang^="ta"] .welcome-copy h1, html[lang^="zh"] .welcome-copy h1 { font-size
   border: 1px solid #e4a9bb; border-radius: 9px; background: #f8d7e2; color: #753248; font-weight: 700; text-decoration: none;
 }
 .board-link:hover { background: #fce7ee; }
-.city-scene { position: relative; overflow: hidden; background: #eae0f6; isolation: isolate; }
-.city-scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.welcome-hero .city-scene img { position: absolute; inset: 0; object-position: 52% center; animation: scene-arrival 1.65s ease-out both; }
-@keyframes scene-arrival { from { transform: scale(1.055); } to { transform: scale(1); } }
+.city-scene { position: relative; aspect-ratio: 3 / 1; background: #eae0f6; }
+.city-scene.scene-crossroads { aspect-ratio: 3 / 2; }
+.city-scene > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 
 .boarding { scroll-margin-top: 5.5rem; }
 .boarding-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
@@ -123,7 +122,6 @@ html[lang^="ta"] .welcome-copy h1, html[lang^="zh"] .welcome-copy h1 { font-size
 }
 .career-story ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .career-story li { border: 1px solid var(--border); border-radius: 16px; background: var(--paper); overflow: hidden; }
-.career-story .city-scene { aspect-ratio: 2.65 / 1; }
 .career-story li > div:last-child { padding: .72rem .85rem .85rem; }
 .career-story h3 { margin: 0; font-size: 1.05rem; }
 .career-story p { margin-top: .2rem; color: var(--muted); font-size: .95rem; line-height: 1.42; }
@@ -150,8 +148,7 @@ html[lang^="ta"] .welcome-copy h1, html[lang^="zh"] .welcome-copy h1 { font-size
 .chapter, .reveal-ticket, .mission {
   border: 1px solid var(--border); border-radius: 22px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow);
 }
-.chapter .city-scene, .reveal-ticket .city-scene { aspect-ratio: 3.25 / 1; }
-.chapter .scene-crossroads img { object-position: center 59%; }
+.chapter .city-scene.scene-crossroads { width: min(100%, 600px); margin-inline: auto; }
 .chapter-copy { padding: 1.05rem clamp(1.05rem, 4vw, 2rem) 1.25rem; }
 .chapter-copy p { margin-top: .45rem; color: var(--muted); }
 .page-about .pills { gap: .55rem; }
@@ -177,7 +174,6 @@ html[lang^="ta"] .welcome-copy h1, html[lang^="zh"] .welcome-copy h1 { font-size
   text-align: left; margin: 0; padding: clamp(.85rem, 3.2vw, 1.5rem); animation: none;
 }
 .scenario-art { min-width: 0; background: #f6ebd8; border-radius: 14px; display: grid; place-items: center; overflow: hidden; }
-.scenario-art .city-scene { width: 100%; aspect-ratio: 5 / 3; }
 .scenario-art .emoji { min-height: 4rem; }
 .mission .qcard .text { color: var(--text); font-size: clamp(1.25rem, 3.1vw, 1.85rem); margin: .28rem 0; }
 .scenario-copy p { color: var(--muted); }
@@ -252,7 +248,6 @@ html[lang^="ta"] .welcome-copy h1, html[lang^="zh"] .welcome-copy h1 { font-size
   .welcome-copy h1 { font-size: clamp(2.4rem, 10vw, 3.75rem); }
   .brand-name { font-size: .98rem; }
   .language-picker > span { display: none; }
-  .welcome-hero .city-scene { aspect-ratio: 2 / 1; }
   .boarding-heading { display: grid; gap: .58rem; }
   .stage-grid { gap: .45rem; }
   .stage-ticket { grid-template-columns: auto minmax(0, 1fr); padding: .55rem .46rem; gap: .4rem; min-height: 77px; }
@@ -268,10 +263,8 @@ html[lang^="ta"] .welcome-copy h1, html[lang^="zh"] .welcome-copy h1 { font-size
   .mission .qcard { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
   .scenario-art { max-height: 140px; }
   .scenario-art img { max-height: 140px; object-fit: contain; }
-  .scenario-art .city-scene img { object-fit: cover; }
   .options { grid-template-columns: minmax(0, 1fr); }
   .options .btn { min-height: 48px; }
-  .chapter .city-scene, .reveal-ticket .city-scene { aspect-ratio: 2.7 / 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

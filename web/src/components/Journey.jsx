@@ -1,5 +1,5 @@
 import { LanguagePicker, useLanguage } from "../language.jsx";
-import { artSources } from "../stories/artAssets.js";
+import { artSources, previewBackground, revealDecodedArtwork } from "../stories/artAssets.js";
 const SCENE_ART = {
   crossroads: "career-crossroads",
   switch: "career-switch",
@@ -16,11 +16,13 @@ const STAMPS = [
 ];
 
 export function CareerScene({ scene, priority = false, lazy = false, sizes }) {
-  const { src, ...responsive } = artSources("journey", SCENE_ART[scene], sizes ?? "(max-width: 900px) 95vw, 900px");
+  const id = SCENE_ART[scene];
+  const { src, ...responsive } = artSources("journey", id, sizes ?? "(max-width: 900px) 95vw, 900px");
+  const preview = previewBackground("journey", id);
   return (
-    <div className={`city-scene scene-${scene}`}>
+    <div className={`city-scene scene-${scene} has-art-preview`} style={preview}>
       <img src={src} {...responsive} alt="" decoding={priority ? "auto" : "async"} loading={lazy ? "lazy" : undefined}
-           fetchPriority={priority ? "high" : undefined} />
+           fetchPriority={priority ? "high" : undefined} onLoad={revealDecodedArtwork} />
     </div>
   );
 }

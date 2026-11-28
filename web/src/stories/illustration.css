@@ -1,8 +1,13 @@
 .mission .qcard { grid-template-columns: minmax(210px, 49%) minmax(0, 1fr); animation: none; }
 .mission .scenario-art { display: block; min-width: 0; max-height: none; }
-.scenario-illustration { margin: 0; }
+.scenario-illustration { width: 100%; margin: 0; }
+.has-art-preview { background-size: contain; background-position: center; background-repeat: no-repeat; }
+.has-art-preview > img:not([data-art-ready="true"]) { opacity: 0; }
+.story-art-frame { width: 100%; overflow: hidden; border-radius: 13px; }
+.story-art-frame.has-art-preview { aspect-ratio: 3 / 2; }
+.art-preview-description { width: 100%; height: 100%; }
 .scenario-illustration img {
-  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain;
   border-radius: 13px; background: var(--tint);
 }
 .scenario-illustration figcaption { color: var(--muted); margin-top: .5rem; font-size: .92rem; }

@@ -81,7 +81,10 @@ class FakeGroq:
             raise RuntimeError("Groq is down")
         FakeGroq.last_request = kwargs
         data = json.loads(kwargs["messages"][1]["content"])
-        reply = fake_match(data) if "shortlist" in data else fake_story(data)
+        if "selected_answer" in data:
+            reply = {"message": f"Congratulations! Explore {data['career']} and see how the day-to-day work feels."}
+        else:
+            reply = fake_match(data) if "shortlist" in data else fake_story(data)
         return ChatCompletion.model_validate({
             "id": "test", "object": "chat.completion", "created": int(time.time()), "model": kwargs["model"],
             "choices": [{"index": 0, "finish_reason": "stop",

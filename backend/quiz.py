@@ -376,13 +376,20 @@ def about_options(stage):
     return options
 
 
-def check_about(about, stage):
-    """Return an error message if the 'About you' answers are not valid, else None."""
+def check_education(about):
     if not isinstance(about, dict):
         return "Please fill in the About you step."
     if (not isinstance(about.get("education"), str) or not isinstance(about.get("field"), str)
             or about["education"] not in EDUCATION or about["field"] not in FIELDS):
         return "Please choose your education and field of study."
+    return None
+
+
+def check_about(about, stage):
+    """Return an error message if the 'About you' answers are not valid, else None."""
+    error = check_education(about)
+    if error:
+        return error
     skills = about.get("skills", [])
     if not isinstance(skills, list) or len(skills) > 30 or not all(isinstance(x, str) and len(x) <= 40 for x in skills):
         return "Invalid skills."
