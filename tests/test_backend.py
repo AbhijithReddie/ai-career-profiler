@@ -20,6 +20,29 @@ from app import app  # noqa: E402
 client = app.test_client()
 
 
+def test_study_subject_checks_are_separate_from_career_ranking():
+    import guidance
+    import study
+
+    answers = [{"q": item[0], "o": index} for item, index in zip(guidance.ITEMS, [3, 1, 0, 0, 0, 2, 0])]
+    jc = {"level": "preu", "track": "jc", "year": "2"}
+    payload = {"flow": study.FLOW, "stage": "student", "answers": answers}
+    with_chemistry = {**payload, "about": {"study": {**jc, "subjects": ["math", "chem", "physics"]}}}
+    without_chemistry = {**payload, "about": {"study": {**jc, "subjects": ["math", "physics"]}}}
+    matches = client.post("/api/match", json=with_chemistry).get_json()
+    other = client.post("/api/match", json=without_chemistry).get_json()
+    assert [item["id"] for item in matches["matches"]] == [item["id"] for item in other["matches"]]
+    first = matches["matches"][0]
+    assert first["id"] == "doctor" and first["pathway"]["title"] == "Subject combination matches"
+    assert other["matches"][0]["pathway"]["title"] == "Check a missing prerequisite"
+    result = client.post("/api/result", json={**without_chemistry, "career_id": "doctor", "signature": matches["signature"]})
+    assert result.status_code == 400
+    assert study.pathway_for("doctor", {"level": "secondary"})["title"] == "Plan your subjects"
+    assert study.pathway_for("doctor", {"level": "ug", "year": "final", "track": "eng"})["title"] == "Explore a graduate route"
+    assert study.pathway_for("doctor", {**jc, "subjects": ["unsure"]})["title"] == "Check entry requirements"
+    assert study.pathway_for("nurse", {**jc, "subjects": ["math", "physics"]})["title"] == "Subject combination matches"
+
+
 def test_short_booth_is_repeatable_and_binds_the_result_to_the_original_profile():
     intake = client.get("/api/about?flow=booth-v5").get_json()
     assert list(intake["stages"]) == ["student", "fresher", "working"]

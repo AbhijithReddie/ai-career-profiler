@@ -56,12 +56,18 @@ export default function Plan({ result, onPlayAgain }) {
       <div className="booth-finale-banner">
         <div className="booth-finale-art" aria-hidden="true">
           <span>✦</span><span>✧</span><span>✦</span>
-          <CareerPicture id={chosen.id} size={150} />
+          <CareerPicture id={chosen.id} size={256} />
         </div>
         <div className="eyebrow">{t("A career worth exploring")}</div>
         <h1 id="booth-result-title">{t(chosen.name)}</h1>
       </div>
       <p className="booth-finale-message">{message}</p>
+      {chosen.pathway && (
+        <div className="booth-pathway">
+          <h2>{t(chosen.pathway.title)}</h2>
+          <p>{t(chosen.pathway.detail)}</p>
+        </div>
+      )}
       {profile.career_skills?.length > 0 && (
         <section className="booth-primary-skills" aria-labelledby="booth-skills-title">
           <h2 id="booth-skills-title">{t("Primary skills")}</h2>

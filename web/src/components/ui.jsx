@@ -2,10 +2,25 @@ import { useLanguage } from "../language.jsx";
 // Small building blocks shared by every screen
 import { useId } from "react";
 import { SCENES } from "../art.js";
+import careerPortraits from "../stories/careerPortraits.json";
+
+const illustratedCareers = new Set(careerPortraits);
+
+export function preloadCareerPicture(id) {
+  if (!illustratedCareers.has(id)) return;
+  const image = new Image();
+  image.fetchPriority = "low";
+  image.src = `/art/career-scenes-v1/${id}.webp`;
+}
 
 export function CareerPicture({ id, size }) {
-  return <img src={`/art/careers/${id}.svg`} alt="" width={size} height={size}
-              style={{ width: size, height: size, borderRadius: 28, display: "block", margin: "0 auto" }} />;
+  const icon = `/art/careers/${id}.svg`;
+  const portrait = illustratedCareers.has(id) ? `/art/career-scenes-v1/${id}.webp` : icon;
+  return <img key={id} className="career-picture" src={portrait} alt="" width={size} height={size}
+              decoding="async" style={{ width: size }}
+              onError={(event) => {
+                if (!event.currentTarget.src.endsWith(icon)) event.currentTarget.src = icon;
+              }} />;
 }
 
 export function QuestionPicture({ question }) {
