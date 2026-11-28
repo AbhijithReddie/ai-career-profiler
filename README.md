@@ -141,12 +141,12 @@ After deployment none of this is needed: the QR code automatically points to you
 4. **Vercel (backend):** import the repo, Root Directory `backend`. Environment variables: `GROQ_API_KEY`, `SUPABASE_URL`, `SUPABASE_KEY`, `API_KEY` (any long random text, for trusted scripts), `ALLOWED_ORIGINS`, optional `RATE_LIMIT`, `DAILY_AI_LIMIT`, `APP_PASSWORD`, `REPORT_DAYS` (see `backend/.env.example`). Deploy and check `/api/health`. Under Settings → Deployment Protection, turn **Vercel Authentication off**. `vercel.json` runs it in Singapore (`sin1`).
 5. **Vercel (frontend):** import the same repo as a second project, Root Directory `web` (Vite is detected automatically). Environment variable: `VITE_BACKEND_URL` (the backend's Vercel URL). Then add the frontend's address to the **backend** project as `ALLOWED_ORIGINS` (comma-separated if more than one) and redeploy the backend.
    - A React app runs in the browser and cannot hide a key, so the backend accepts calls from the listed websites instead of `API_KEY`. Because scripts can copy a website's address, the AI endpoints also have a per-IP limit (`RATE_LIMIT`, default 20 per 10 minutes) and a daily cap for everyone (`DAILY_AI_LIMIT`, default 1500), both counted in the `api_calls` table so every server instance shares them. `/api/result` only accepts career picks signed by `/api/match`.
-6. **Render (optional second address):** `render.yaml` serves the same React app as a static site from `web/` (no server, so no cold start). Add its address to `ALLOWED_ORIGINS` too.
+6. **Render (optional second address):** `render.yaml` builds the same React app from `web/` and serves it with `web/scripts/serve.py` (security headers included). Add its address to `ALLOWED_ORIGINS` (or `ALLOWED_ORIGIN_REGEX`) on the backend. The free plan sleeps when idle, so Vercel stays the main address.
 
 ### Notes
 - Job data comes from MyCareersFuture's public search API, the same one its website uses. It is not a formally documented open-data API, so check Workforce Singapore's terms of use before a public launch, and keep the 12-hour cache to stay gentle on it.
 - If Groq or MyCareersFuture is unavailable, the app still works: the career guide replaces the AI text, and the job section shows a link to search MyCareersFuture directly.
-- The React frontend is static, so it loads instantly on both Vercel and Render. The AI steps take 5-20 seconds; the first guess's plan is prepared while the player reads it.
+- The React frontend loads instantly on Vercel; the Render copy can take about 50 seconds to wake up after being idle. The AI steps take 5-20 seconds; the first guess's plan is prepared while the player reads it.
 
 ## Using your own pictures
 Cartoons are drawn in code (`web/scripts/art.py`) and exported as SVG files with `python web/scripts/export_art.py`. To use your own artwork, replace the SVG in `web/public/art/careers/` or `web/public/art/questions/` (keep the file name).

@@ -1,25 +1,14 @@
-# Render: the React app as a static site (no server, so no cold start on the free plan).
-# The API runs on Vercel (backend/). Set VITE_BACKEND_URL in Render to the API address.
+# Render: serves the built React app (web/) on the free plan. The API runs on Vercel (backend/).
+# Node.js comes from the nodejs-wheel pip package, so this works on Render's Python runtime.
 services:
   - type: web
-    runtime: static
     name: ai-career-profiler
+    runtime: python
     rootDir: web
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
+    plan: free
+    region: singapore
+    buildCommand: pip install nodejs-wheel && npm ci && npm run build
+    startCommand: python scripts/serve.py
     envVars:
       - key: VITE_BACKEND_URL
         value: https://ai-career-profiler-api.vercel.app
-    headers:
-      - path: /*
-        name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ai-career-profiler-api.vercel.app; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: X-Frame-Options
-        value: DENY
-      - path: /*
-        name: Referrer-Policy
-        value: strict-origin-when-cross-origin
