@@ -43,8 +43,10 @@ def roadmap_for(profile):
     if pathway:
         if pathway["sources"] or school is None:
             school = (pathway["title"], pathway["detail"])
-        sources = list(dict.fromkeys(tuple(source) for source in [*pathway["sources"], *route["sources"]]))
-        return {**route, "starting_point": school, "sources": sources}
+        sources = {}
+        for label, url in [*pathway["sources"], *route["sources"]]:
+            sources.setdefault(url, label)
+        return {**route, "starting_point": school, "sources": [(label, url) for url, label in sources.items()]}
     return {**route, "starting_point": school}
 
 

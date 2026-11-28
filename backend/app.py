@@ -116,7 +116,7 @@ def unlock():
 def about_step():
     stage = request.args.get("stage")
     flow = request.args.get("flow")
-    if flow == study.FLOW:
+    if flow in study.FLOWS:
         options = {"study": study.options()}
     elif flow == guidance.FLOW:
         options = {"education": quiz.EDUCATION, "field": quiz.FIELDS, "stages": guidance.STAGE_CHOICES,
@@ -169,12 +169,13 @@ def match_careers():
     flow = data.get("flow")
     items = guidance.items_for(flow)
     if items:
-        simple_intake = flow in (guidance.FLOW, study.FLOW)
+        simple_intake = flow in (guidance.FLOW, *study.FLOWS)
         about, error = booth_input(stage, about, answers, items, flow, complete=True)
         if error:
             return jsonify({"error": error}), 400
         player = player_summary(stage, about, answers, booth_items=items, simple_intake=simple_intake)
-        matches = guidance.suggestions(answers, about, stage, player["skills"], items)
+        matches = guidance.suggestions(answers, about, stage, player["skills"], items,
+                                       extended_pathways=flow == study.FLOW)
         context = [flow, stage, about]
         return jsonify({"matches": matches, "limited_experience": guidance.limited_experience(answers, items),
                         "signature": access.sign_matches(matches, answers, context)})
@@ -192,7 +193,7 @@ def match_careers():
 
 
 def booth_input(stage, about, answers, items, flow, complete=False):
-    if flow == study.FLOW:
+    if flow in study.FLOWS:
         try:
             about = {"study": study.normalize(about, stage)}
         except ValueError as error:
@@ -346,12 +347,13 @@ def create_result():
 
 def create_booth_result(data, stage, answers, items):
     flow = data["flow"]
-    simple_intake = flow in (guidance.FLOW, study.FLOW)
+    simple_intake = flow in (guidance.FLOW, *study.FLOWS)
     about, error = booth_input(stage, data.get("about"), answers, items, flow, complete=True)
     if error:
         return jsonify({"error": error}), 400
     player = player_summary(stage, about, answers, booth_items=items, simple_intake=simple_intake)
-    matches = guidance.suggestions(answers, about, stage, player["skills"], items)
+    matches = guidance.suggestions(answers, about, stage, player["skills"], items,
+                                   extended_pathways=flow == study.FLOW)
     if not access.matches_signed(matches, answers, data.get("signature"), [data["flow"], stage, about]):
         return jsonify({"error": "Your session has expired. Please play again."}), 400
     chosen = next((match for match in matches if match["id"] == data.get("career_id")), None)
@@ -364,7 +366,7 @@ def create_booth_result(data, stage, answers, items):
                 "careers": [], "strengths": [], "ai_used": False}
     if simple_intake:
         profile["career_skills"] = quiz.CAREERS[chosen["id"]]["skills"]
-    if flow in (study.FLOW, guidance.FLOW, guidance.REVEAL_FLOW):
+    if flow in (*study.FLOWS, guidance.FLOW, guidance.REVEAL_FLOW):
         message = ai_engine.booth_reveal_message(profile)
         if message:
             analysis.update(reveal_message=message, ai_used=True)

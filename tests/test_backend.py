@@ -43,6 +43,61 @@ def test_study_subject_checks_are_separate_from_career_ranking():
     assert study.pathway_for("nurse", {**jc, "subjects": ["math", "physics"]})["title"] == "Subject combination matches"
 
 
+def test_extended_entry_pathways_reach_the_chosen_qr_pamphlet():
+    import guidance
+    import study
+
+    cases = [
+        ("software_engineer", [0, 0, 1, 2, 1, 0, 0], "student",
+         {"level": "preu", "track": "jc", "year": "2", "subjects": ["computing"]},
+         "Subject combination matches", "NUS Common Computer Science"),
+        ("software_engineer", [0, 0, 1, 2, 1, 0, 0], "student",
+         {"level": "preu", "track": "jc", "year": "2", "subjects": ["chem"]},
+         "Check the H1 Mathematics route", "NUS Common Computer Science"),
+        ("uniformed_officer", [0, 1, 2, 1, 3, 2, 4], "student",
+         {"level": "ite", "track": "higher_nitec", "field": "it_eng"},
+         "Check the ITE entry route", "Policing-Study Diploma"),
+        ("physiotherapist", [2, 4, 2, 1, 0, 4, 3], "fresher",
+         {"level": "finished", "completed": "degree", "status": "fresher", "field": "science_health"},
+         "Check the degree route", "AHPC recognised qualifications"),
+    ]
+    ranked = []
+    for career_id, choices, stage, school, next_step, source_text in cases:
+        answers = [{"q": item[0], "o": choice} for item, choice in zip(guidance.ITEMS, choices)]
+        payload = {"flow": study.FLOW, "stage": stage, "answers": answers, "about": {"study": school}}
+        response = client.post("/api/match", json=payload)
+        assert response.status_code == 200, response.get_json()
+        match = response.get_json()
+        ranked.append([item["id"] for item in match["matches"]])
+        result = client.post("/api/result", json={**payload, "career_id": career_id, "signature": match["signature"]})
+        assert result.status_code == 200
+        report = client.get(result.get_json()["report_url"])
+        assert report.status_code == 200
+        page = report.get_data(as_text=True)
+        assert f"<h1>{quiz.CAREERS[career_id]['name']}</h1>" in page
+        entry = page.split('id="entry-title"', 1)[1].split("</section>", 1)[0]
+        assert next_step in entry and source_text in entry
+
+    assert ranked[0] == ranked[1]
+    legacy = {**payload, "flow": "booth-v6"}
+    match = client.post("/api/match", json=legacy).get_json()
+    assert "requirement" not in match["matches"][0]["pathway"]
+    assert client.post("/api/result", json={**legacy, "career_id": "physiotherapist",
+                                           "signature": match["signature"]}).status_code == 200
+
+
+def test_every_career_has_a_sourced_pathway_at_each_intake_stage():
+    import study
+
+    stages = [{"level": stage} for stage in study.LEVELS if stage != "finished"]
+    stages.extend({"level": "finished", "completed": award} for award in study.COMPLETED)
+    for career_id, career in quiz.CAREERS.items():
+        for stage in stages:
+            route = study.extended_pathway_for(career_id, career["name"], career["category"], stage)
+            assert route["title"] and route["detail"] and route["requirement"], career_id
+            assert route["sources"] and all(url.startswith("https://") for _, url in route["sources"]), career_id
+
+
 def test_short_booth_is_repeatable_and_binds_the_result_to_the_original_profile():
     intake = client.get("/api/about?flow=booth-v5").get_json()
     assert list(intake["stages"]) == ["student", "fresher", "working"]

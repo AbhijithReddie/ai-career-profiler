@@ -1,6 +1,9 @@
 """Study intake and sourced Singapore pathway checks, independent of quiz scoring."""
 
-FLOW = "booth-v6"
+import study_routes
+
+FLOW = "booth-v7"
+FLOWS = (FLOW, "booth-v6")
 
 LEVELS = {
     "secondary": "Secondary school / Class 10",
@@ -168,3 +171,24 @@ def pathway_for(career_id, info):
         "pg": "Compare specialist entry routes and any professional qualifications for this career.",
     }.get(level, "Compare your completed qualification with the role’s entry and training requirements.")
     return note("Explore the education pathway", detail)
+
+
+PRACTICE_REQUIREMENTS = {
+    "doctor": "Medical practice in Singapore requires Singapore Medical Council registration and a valid practising certificate.",
+    "dentist": "Dental practice in Singapore requires Singapore Dental Council registration and a valid practising certificate.",
+    "pharmacist": "Pharmacy practice in Singapore requires Singapore Pharmacy Council registration and a valid practising certificate.",
+    "nurse": "Nursing in Singapore requires Singapore Nursing Board registration or enrolment and a valid practising certificate.",
+}
+
+
+def extended_pathway_for(career_id, name, category, info):
+    if career_id not in PRACTICE_REQUIREMENTS:
+        return study_routes.pathway_for(career_id, name, category, info)
+    if info["level"] == "finished" and info["completed"] == "secondary":
+        info = {**info, "level": "secondary"}
+    pathway = pathway_for(career_id, info)
+    if career_id == "doctor":
+        pathway["sources"] = (*pathway["sources"], study_routes.SMC)
+    if info.get("track") == "class12" and career_id in {"doctor", "dentist"}:
+        pathway["detail"] += " Check NUS’s rules for your specific qualification and when final results must be available."
+    return {**pathway, "requirement": PRACTICE_REQUIREMENTS[career_id]}

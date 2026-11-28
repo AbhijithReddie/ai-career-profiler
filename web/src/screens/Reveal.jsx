@@ -39,6 +39,7 @@ export default function Reveal({ game, onConfirm, onNext }) {
         )}
         {career.pathway && (
           <div className="booth-pathway">
+            {career.pathway.requirement && <div className="eyebrow">{t("Singapore entry pathway")}</div>}
             <h2>{t(career.pathway.title)}</h2>
             <p>{t(career.pathway.detail)}</p>
           </div>
