@@ -116,7 +116,10 @@ def about_step():
     stage = request.args.get("stage")
     if stage not in STAGES:
         return jsonify({"error": "Invalid stage."}), 400
-    return jsonify(quiz.about_options(stage))
+    options = quiz.about_options(stage)
+    if request.args.get("flow") == guidance.FLOW:
+        options["art_sequence"] = [item[1] for item in guidance.ITEMS]
+    return jsonify(options)
 
 
 @app.post("/api/next")
@@ -132,7 +135,8 @@ def next_question():
         if len(answers) == len(guidance.ITEMS):
             return jsonify({"done": True})
         return jsonify({"done": False, "number": len(answers) + 1, "max": len(guidance.ITEMS),
-                        "question": guidance.question_at(len(answers))})
+                        "question": guidance.question_at(len(answers)),
+                        "next_art_id": guidance.ITEMS[len(answers) + 1][1] if len(answers) + 1 < len(guidance.ITEMS) else None})
     error = quiz.check_answers(answers, stage) or (about is not None and quiz.check_about(about, stage))
     if error:
         return jsonify({"error": error}), 400

@@ -1,4 +1,4 @@
-.mission .qcard { grid-template-columns: minmax(210px, 49%) minmax(0, 1fr); }
+.mission .qcard { grid-template-columns: minmax(210px, 49%) minmax(0, 1fr); animation: none; }
 .mission .scenario-art { display: block; min-width: 0; max-height: none; }
 .scenario-illustration { margin: 0; }
 .scenario-illustration img {

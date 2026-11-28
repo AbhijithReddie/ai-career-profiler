@@ -20,6 +20,7 @@ import Plan, { PlanLoading } from "./screens/Plan.jsx";
 import Quiz from "./screens/Quiz.jsx";
 import Reveal from "./screens/Reveal.jsx";
 import Welcome from "./screens/Welcome.jsx";
+import { preloadScenarioArt } from "./stories/ScenarioIllustration.jsx";
 
 function viewOf(game) {
   return { page: game.page, guess: game.guess, answers: game.answers.length };
@@ -99,19 +100,22 @@ export default function App() {
   async function start(stage, name) {
     if (busy) return;
     setBusy(true); setError("");
-    const options = await api(`/api/about?stage=${stage}`);
+    const options = await api(`/api/about?stage=${stage}&flow=${START.flow}`);
     setBusy(false);
     if (!options) return;
+    preloadScenarioArt(options.art_sequence?.[0]);
     update({ ...START, page: "about", stage, name, aboutOptions: options, form: EMPTY_FORM });
   }
 
   // One request at a time, so double taps cannot answer twice
   async function loadNext(answers, about = gameRef.current.about) {
     setBusy(true); setError("");
-    const { stage, flow } = gameRef.current;
+    const { stage, flow, aboutOptions } = gameRef.current;
+    preloadScenarioArt(aboutOptions?.art_sequence?.[answers.length]);
     const data = await api("/api/next", { stage, flow, about, answers });
     setBusy(false);
     if (!data) return;
+    preloadScenarioArt(data.next_art_id);
     if (data.done) {
       setMatchFailed(false);
       update({ answers, about, match: null, page: "matching" });       // the AI now decides the careers

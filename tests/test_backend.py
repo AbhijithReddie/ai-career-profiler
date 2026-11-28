@@ -22,11 +22,14 @@ client = app.test_client()
 
 def test_short_booth_is_repeatable_and_binds_the_result_to_the_original_profile():
     payload = {"flow": "booth-v2", "stage": "fresher", "about": ABOUT_FRESHER, "answers": []}
+    art = client.get("/api/about?stage=fresher&flow=booth-v2").get_json()["art_sequence"]
+    assert len(art) == len(set(art)) == 6
     for number in range(1, 7):
         item = client.post("/api/next", json=payload).get_json()
         assert item["number"] == number and item["max"] == 6
         assert 4 <= len(item["question"]["options"]) <= 6
-        assert item["question"]["art_id"]
+        assert item["question"]["art_id"] == art[number - 1]
+        assert item["next_art_id"] == (art[number] if number < len(art) else None)
         payload["answers"].append({"q": item["question"]["id"], "o": [0, 0, 0, 2, 3, 3][number - 1]})
     assert client.post("/api/next", json=payload).get_json()["done"]
     match = client.post("/api/match", json=payload).get_json()
