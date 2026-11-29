@@ -4,7 +4,7 @@ const widths = [400, 720];
 const warmedPreviews = new Map();
 
 export const QUIZ_ART_SIZES = "(max-width: 650px) calc(100vw - 58px), (max-width: 980px) 43vw, 430px";
-export const HERO_ART_SIZES = "(max-width: 680px) calc(100vw - 44px), (max-width: 1050px) 47vw, 545px";
+export const HERO_ART_SIZES = "(max-width: 760px) min(calc(100vw - 40px), 580px), (max-width: 1600px) 52vw, 830px";
 
 export function artSources(group, id, sizes) {
   return {

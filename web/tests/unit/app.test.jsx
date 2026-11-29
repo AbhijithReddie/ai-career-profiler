@@ -101,7 +101,7 @@ async function answerAll(user) {
 
 // ---------- Tests ----------
 
-describe("AI Career Profiler", () => {
+describe("Career Orbit", () => {
   it("asks for the required About-you answers and marks chosen chips for screen readers", async () => {
     const user = userEvent.setup();
     fakeBackend();
@@ -146,7 +146,8 @@ describe("AI Career Profiler", () => {
     expect(calls.find((c) => c.path === "/api/match").body.about.study)
       .toMatchObject({ level: "finished", completed: "degree", field: "it_eng", status: "fresher" });
     await user.click(screen.getByRole("button", { name: "Back to Home" }));
-    expect(screen.getByRole("heading", { name: "AI Career Profiler" })).toBeInTheDocument();
+    expect(within(screen.getByRole("banner")).getByRole("img", { name: "Career Orbit" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Find what fits. See where it leads." })).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toEqual([screen.getByRole("button", { name: "Play" })]);
   });
 

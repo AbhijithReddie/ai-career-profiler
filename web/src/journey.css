@@ -40,14 +40,13 @@ body {
 }
 .brand-name {
   display: flex; align-items: center; gap: .58rem;
-  font-family: var(--font-display); font-size: 1.14rem; font-weight: 700; line-height: 1.2;
 }
 .brand-mark {
-  width: 34px; height: 34px; display: inline-flex; flex: 0 0 34px; align-items: center; justify-content: center;
-  background: var(--tint); border-radius: 11px; gap: 2px;
+  width: 53px; height: auto; display: block; flex: none;
 }
-.brand-mark i { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
-.brand-mark i:nth-child(2) { width: 8px; height: 8px; background: var(--accent); }
+.brand-wordmark {
+  width: clamp(112px, 32vw, 162px); height: auto; display: block;
+}
 .language-picker { display: flex; gap: .45rem; align-items: center; color: var(--muted); font-size: .8rem; font-weight: 700; }
 .language-picker select {
   max-width: min(44vw, 12.8rem); min-height: 40px; padding: .28rem .52rem;
@@ -246,7 +245,8 @@ html[lang^="ta"] .welcome-copy h1, html[lang^="zh"] .welcome-copy h1 { font-size
   .welcome-hero { grid-template-columns: 1fr; min-height: 0; border-radius: 21px; }
   .welcome-copy { padding: 1.35rem 1.2rem 1.5rem; }
   .welcome-copy h1 { font-size: clamp(2.4rem, 10vw, 3.75rem); }
-  .brand-name { font-size: .98rem; }
+  .brand-name { gap: .35rem; }
+  .brand-mark { width: 42px; }
   .language-picker > span { display: none; }
   .boarding-heading { display: grid; gap: .58rem; }
   .stage-grid { gap: .45rem; }

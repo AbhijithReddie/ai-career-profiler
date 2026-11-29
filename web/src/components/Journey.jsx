@@ -32,8 +32,8 @@ export function JourneyBrand({ demo }) {
   return (
     <header className="journey-brand">
       <div className="brand-name">
-        <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-        <span>{t("AI Career Profiler")}</span>
+        <img className="brand-mark" src="/career-orbit.svg" alt="" width="59" height="40" />
+        <img className="brand-wordmark" src="/career-orbit-wordmark.svg" alt="Career Orbit" width="524" height="76" />
       </div>
       <LanguagePicker />
       {demo && <p className="preview-note">{t("Playable preview · sample matches · live jobs and PDF reports unavailable")}</p>}
