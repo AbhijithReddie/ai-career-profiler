@@ -129,17 +129,60 @@ html[lang^="ta"] .booth-hero h1, html[lang^="zh"] .booth-hero h1 {
 .booth-primary-skills li::marker { color: #6543ba; }
 .booth-suggestions > .city-scene { width: min(100%, 600px); margin: 12px auto; border-radius: 16px; }
 .booth-match-evidence { margin: 12px 0; }
-.study-form { display: grid; gap: 14px; margin-block: 8px 0; }
-.study-field { padding: 12px 14px; border: 1px solid var(--border); border-radius: 13px; }
+.page.page-about { max-width: 1320px; }
+.study-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas: "art title" "art form";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 18px clamp(24px, 4vw, 54px);
+  padding: clamp(16px, 3.5vw, 44px);
+  border: 1px solid #e2d9f3;
+  border-radius: 26px;
+  background: linear-gradient(130deg, #ebe4fb, #f7f1fc 52%, #e5f5f7);
+}
+.study-layout > h1 {
+  grid-area: title;
+  margin: 0;
+  color: #211852;
+  font: 700 clamp(1.8rem, 3.35vw, 3.55rem)/1.06 var(--font-display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+html[lang^="zh"] .study-layout > h1, html[lang^="ta"] .study-layout > h1 {
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+.study-layout > .city-scene {
+  grid-area: art;
+  width: 100%;
+  min-width: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px #2a1c5520;
+}
+.study-form { grid-area: form; min-width: 0; display: grid; gap: 14px; }
+.study-field {
+  padding: 12px 14px;
+  border: 1px solid #d9cdec;
+  border-radius: 13px;
+  background: #faf6ffb0;
+}
+.study-form .pill-btn.on { border-color: #6a50ac; background: #e8dffc; color: #35266b; }
 .study-field h2, .booth-pathway h2 { margin: 0 0 6px; font-size: 1.06rem; }
 .study-field p, .booth-pathway p { margin: 0 0 8px; }
-.chapter.study-header .city-scene { width: min(100%, 420px); max-height: 132px; }
 .booth-pathway { text-align: start; margin: 12px 0; padding: 12px 14px; border-radius: 13px; background: #e7f7fa; }
 .booth-pathway p { margin-bottom: 0; }
 .booth-match-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .options-with-none > button:last-child { grid-column: 1 / -1; background: #f7f4fc; }
 .options-with-none > button:last-child:hover:not(:disabled) { background: #ece4f8; }
 @media (max-width: 760px) {
+  .study-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "art" "form";
+    grid-template-rows: auto;
+  }
   .booth-home { --home-gutter: 20px; }
   .booth-home > .journey-brand { min-height: 78px; }
   .booth-hero { grid-template-columns: minmax(0, 580px); align-content: center; gap: clamp(24px, 4vh, 40px); }
