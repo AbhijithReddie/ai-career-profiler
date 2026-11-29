@@ -1,6 +1,6 @@
 import { useCareerTranslations, useLanguage } from "./language.jsx";
 /*
-AI Career Profiler - React frontend (Task 4: Build the Final Experience)
+Career Orbit - React frontend
 
 Flow:  Welcome -> About you -> Seven questions -> Ranked career suggestions
        -> Your match -> Your career plan summary
@@ -260,11 +260,16 @@ export default function App() {
     screen = <Welcome health={health} busy={busy} name={game.name}
                       onNameChange={(name) => update({ name })} onStart={start} />;
   } else {
-    return <main className="booth-home"><Hero onPlay={() => {
-      warmQuizPreviews();
-      preloadScenarioArt("saturday");
-      update({ page: "boarding" });
-    }} /></main>;
+    return (
+      <div className="booth-home">
+        <JourneyBrand />
+        <Hero onPlay={() => {
+          warmQuizPreviews();
+          preloadScenarioArt("saturday");
+          update({ page: "boarding" });
+        }} />
+      </div>
+    );
   }
 
   return (

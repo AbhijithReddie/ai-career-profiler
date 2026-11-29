@@ -175,7 +175,7 @@ def match_careers():
             return jsonify({"error": error}), 400
         player = player_summary(stage, about, answers, booth_items=items, simple_intake=simple_intake)
         matches = guidance.suggestions(answers, about, stage, player["skills"], items,
-                                       extended_pathways=flow == study.FLOW)
+                                       extended_pathways=flow in study.EXTENDED_FLOWS)
         context = [flow, stage, about]
         return jsonify({"matches": matches, "limited_experience": guidance.limited_experience(answers, items),
                         "signature": access.sign_matches(matches, answers, context)})
@@ -353,7 +353,7 @@ def create_booth_result(data, stage, answers, items):
         return jsonify({"error": error}), 400
     player = player_summary(stage, about, answers, booth_items=items, simple_intake=simple_intake)
     matches = guidance.suggestions(answers, about, stage, player["skills"], items,
-                                   extended_pathways=flow == study.FLOW)
+                                   extended_pathways=flow in study.EXTENDED_FLOWS)
     if not access.matches_signed(matches, answers, data.get("signature"), [data["flow"], stage, about]):
         return jsonify({"error": "Your session has expired. Please play again."}), 400
     chosen = next((match for match in matches if match["id"] == data.get("career_id")), None)

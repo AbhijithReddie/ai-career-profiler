@@ -86,6 +86,43 @@ def test_extended_entry_pathways_reach_the_chosen_qr_pamphlet():
                                            "signature": match["signature"]}).status_code == 200
 
 
+def test_sports_answers_can_lead_to_professional_athlete():
+    import guidance
+    import study
+
+    payload = {"flow": study.FLOW, "stage": "student",
+               "about": {"study": {"level": "secondary", "year": "10", "field": "other"}}}
+    choices = (4, 4, 3, 1, 4, 0, 3)
+    answers = []
+    for number, choice in enumerate(choices, 1):
+        next_question = client.post("/api/next", json={**payload, "answers": answers}).get_json()
+        assert next_question["number"] == number and next_question["max"] == 7
+        question = next_question["question"]
+        assert len(question["options"]) == 5 and question["options"][-1] == "None of these"
+        if number == 3:
+            assert question["options"][choice] == guidance.SPORT_EXPERIENCE[0]
+        answers.append({"q": question["id"], "o": choice})
+    assert client.post("/api/next", json={**payload, "answers": answers}).get_json()["done"]
+
+    match = client.post("/api/match", json={**payload, "answers": answers}).get_json()
+    first = match["matches"][0]
+    assert first["id"] == "athlete" and first["evidence_type"] == "experience"
+    assert first["evidence_option"] == guidance.SPORT_EXPERIENCE[0]
+    result = client.post("/api/result", json={**payload, "answers": answers, "career_id": "athlete",
+                                           "signature": match["signature"]})
+    assert result.status_code == 200
+    pamphlet = client.get(result.get_json()["report_url"])
+    assert pamphlet.status_code == 200 and "<h1>Professional Athlete</h1>" in pamphlet.get_data(as_text=True)
+
+    for choices in ((4, 4, 3, 4, 4, 0, 3), (4, 4, 4, 1, 4, 0, 3), (0, 0, 3, 1, 1, 0, 0)):
+        other = [{**answer, "o": choice} for answer, choice in zip(answers, choices)]
+        matches = client.post("/api/match", json={**payload, "answers": other}).get_json()["matches"]
+        assert all(item["id"] != "athlete" for item in matches)
+    legacy = {**payload, "flow": "booth-v7", "answers": answers[:2]}
+    previous = client.post("/api/next", json=legacy).get_json()
+    assert previous["question"]["options"][3] == "Helped a customer with a question or complaint"
+
+
 def test_every_career_has_a_sourced_pathway_at_each_intake_stage():
     import study
 

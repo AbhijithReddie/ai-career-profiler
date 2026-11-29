@@ -56,8 +56,8 @@ CAREER_PATHS = {career_id: (career["path_type"], career["path_fields"]) for care
 # ENGINE
 # =====================================================
 
-def cosine(vector_a, vector_b):
-    dot = sum(vector_a.get(trait, 0) * vector_b.get(trait, 0) for trait in TRAITS)
+def cosine(vector_a, vector_b, *, traits=TRAITS):
+    dot = sum(vector_a.get(trait, 0) * vector_b.get(trait, 0) for trait in traits)
     size_a = math.sqrt(sum(value ** 2 for value in vector_a.values()))
     size_b = math.sqrt(sum(value ** 2 for value in vector_b.values()))
     if size_a == 0 or size_b == 0:

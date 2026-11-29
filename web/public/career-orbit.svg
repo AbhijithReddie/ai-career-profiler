@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 88">
+  <defs>
+    <radialGradient id="compass" cx=".29" cy=".23" r=".82">
+      <stop stop-color="#fff"/>
+      <stop offset=".62" stop-color="#e5dbff"/>
+      <stop offset="1" stop-color="#c7b4fc"/>
+    </radialGradient>
+    <path id="spark" d="M0-7Q1.7-1.7 7 0Q1.7 1.7 0 7Q-1.7 1.7-7 0Q-1.7-1.7 0-7Z"/>
+  </defs>
+  <g fill="none" stroke-width="1.7">
+    <ellipse cx="65" cy="44" rx="58" ry="23" stroke="#9d89dc" transform="rotate(-23 65 44)"/>
+    <ellipse cx="65" cy="44" rx="53" ry="20" stroke="#64a9b4" transform="rotate(28 65 44)"/>
+  </g>
+  <circle cx="65" cy="44" r="27.5" fill="url(#compass)" stroke="#afa0e7" stroke-width="1.5"/>
+  <circle cx="65" cy="44" r="23" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="5"/>
+  <g transform="translate(65 44) rotate(20)">
+    <path fill="#40308b" d="M0 0V-19l4 15 15 4Z"/>
+    <path fill="#6248d5" d="M0 0h19L4 4 0 19Z"/>
+    <path fill="#9f89f7" d="M0 0v19L-4 4-19 0Z"/>
+    <path fill="#7657ea" d="M0 0h-19l15-4 4-15Z"/>
+  </g>
+  <use href="#spark" transform="translate(18 38)" fill="#694cd2"/>
+  <use href="#spark" transform="translate(112 52) scale(.85)" fill="#18758a"/>
+  <use href="#spark" transform="translate(99 23) scale(.65)" fill="#694cd2"/>
+  <circle cx="31" cy="68" r="3" fill="#a267ec"/>
+</svg>

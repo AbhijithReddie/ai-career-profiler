@@ -108,9 +108,10 @@ V3_ITEMS = [
 
 
 NONE_CHOICE = ("None of these", {})
+SPORT_EXPERIENCE = ("Trained regularly for a sport or competed in one", {"active": 3, "order": 1})
 
 
-def current_items():
+def current_items(*, include_sports=False):
     items = []
     for id_, art, label, weight, choices in V3_ITEMS:
         if id_ == "booth_keep":
@@ -118,17 +119,24 @@ def current_items():
         if id_ == "booth_done":
             choices = [*choices[:3], ("Planned a budget or tracked expenses", {"analytic": 2, "order": 2})]
         if id_ == "booth_done_people":
-            choices = [*choices[:3], ("Helped a customer with a question or complaint", {"people": 2, "words": 2})]
+            fourth = SPORT_EXPERIENCE if include_sports else (
+                "Helped a customer with a question or complaint", {"people": 2, "words": 2})
+            choices = [*choices[:3], fourth]
+        if id_ == "booth_day" and include_sports:
+            choices = [choices[0], ("Staying active and doing hands-on work", choices[1][1]), *choices[2:]]
         items.append((id_, art, label, weight, [*choices, NONE_CHOICE]))
     return items
 
 
-ITEMS = current_items()
+PRE_SPORTS_ITEMS = current_items()
+ITEMS = current_items(include_sports=True)
 
 
 def items_for(flow):
-    if flow in (*study.FLOWS, FLOW, REVEAL_FLOW):
+    if flow == study.FLOW:
         return ITEMS
+    if flow in (*study.FLOWS[1:], FLOW, REVEAL_FLOW):
+        return PRE_SPORTS_ITEMS
     if flow == LEGACY_FLOW:
         return LEGACY_ITEMS
     if flow == "booth-v3":
@@ -189,17 +197,38 @@ def suggestions(answers, about, stage, skills, items, *, extended_pathways=False
     education = about.get("study")
     totals = dict.fromkeys(quiz.TRAITS, 0)
     signals = []
+    sport_signal = None
+    active_work = False
     for answer, (question_id, _, _, weight, options) in zip(answers, items):
-        label, traits = options[answer["o"]]
+        option = options[answer["o"]]
+        label, traits = option
         if weight and traits:
-            signals.append((question_id, label, traits, weight))
+            signal = (question_id, label, traits, weight)
+            signals.append(signal)
+            if option is SPORT_EXPERIENCE:
+                sport_signal = signal
+            if question_id == "booth_day" and traits.get("active"):
+                active_work = True
             for trait, value in traits.items():
                 totals[trait] += weight * value
+
+    # Sports participation is a separate signal from being active at work.
+    # Score it alongside the other traits only when both answers support athlete fit.
+    athlete_evidence = sport_signal is not None and active_work
+    match_traits = quiz.TRAITS
+    if athlete_evidence:
+        totals["sport"] = sport_signal[3] * 4
+        match_traits = (*quiz.TRAITS, "sport")
 
     training = preference(answers)
     ranks = []
     for id_, career in quiz.CAREERS.items():
-        alignment = quiz.cosine(totals, career["traits"])
+        career_traits = career["traits"]
+        if items is ITEMS and id_ == "athlete":
+            if not athlete_evidence:
+                continue
+            career_traits = {**career_traits, "sport": 3}
+        alignment = quiz.cosine(totals, career_traits, traits=match_traits)
         score = alignment
         if education is None:
             kind, fields = quiz.CAREER_PATHS[id_]
@@ -234,7 +263,8 @@ def suggestions(answers, about, stage, skills, items, *, extended_pathways=False
         level = study.profile_education(education)["level"] if education is not None else quiz.EDUCATION[about["education"]]
         route = roadmap_for({"chosen": entry, "stage": stage, "stage_label": "Student" if stage == "student" else "",
                              "education": {"level": level}})
-        relevant = max(signals, key=lambda signal: quiz.cosine(signal[2], career["traits"]) * signal[3], default=None)
+        relevant = (sport_signal if id_ == "athlete" and athlete_evidence else
+                    max(signals, key=lambda signal: quiz.cosine(signal[2], career["traits"]) * signal[3], default=None))
         entry["evidence_option"] = relevant[1] if relevant and quiz.cosine(relevant[2], career["traits"]) >= .45 else ""
         entry["evidence_type"] = "experience" if entry["evidence_option"] and relevant[0] in past_experience else "preference"
         milestone = route["starting_point"] or route["stages"][0]

@@ -2,8 +2,9 @@
 
 import study_routes
 
-FLOW = "booth-v7"
-FLOWS = (FLOW, "booth-v6")
+FLOW = "booth-v8"
+EXTENDED_FLOWS = (FLOW, "booth-v7")
+FLOWS = (*EXTENDED_FLOWS, "booth-v6")
 
 LEVELS = {
     "secondary": "Secondary school / Class 10",

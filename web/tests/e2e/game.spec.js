@@ -44,7 +44,8 @@ async function mockApi(page) {
 async function toQuiz(page) {
   await mockApi(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "AI Career Profiler" })).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("img", { name: "Career Orbit" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Find what fits. See where it leads." })).toBeVisible();
   await expect(page.getByRole("button")).toHaveCount(1);
   await page.getByRole("button", { name: "Play" }).click();
   await page.getByRole("button", { name: "Continue" }).click();
