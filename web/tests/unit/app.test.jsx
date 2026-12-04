@@ -47,7 +47,7 @@ function fakeBackend(overrides = {}) {
     if (overrides[path]) return overrides[path](body, reply, calls);
     if (path === "/api/health") return reply({ status: "ok", ai: "groq", locked: false });
     if (path === "/api/about") {
-      return reply({ study: { levels: { finished: "Finished studying", preu: "Pre-university" },
+      return reply({ study: { levels: { finished: "Finished studying", preu: "Pre-university", secondary: "Secondary" },
         tracks: { preu: { jc: "Junior College" } }, years: { jc: { "2": "JC2" } },
         subjectLevels: { jc: "H2" }, subjects: { chem: "Chemistry", physics: "Physics", unsure: "Not sure" },
         fields: { it_eng: "Computing / IT" }, completed: { degree: "Bachelor's degree" },
@@ -67,6 +67,24 @@ function fakeBackend(overrides = {}) {
                    education: { level: "Bachelor's degree", field: "IT / Engineering" }, career_skills: ["SQL"],
                    interests: { "💻 Tech builder": 90 }, soft_skills: { Teamwork: 60 } } });
     }
+    if (path === "/api/careers") {
+      return reply({ categories: { health: "Healthcare", sports: "Sports" }, careers: [
+        { id: "doctor", name: "Doctor", emoji: "🩺", category: "health", aliases: ["cardiologist"] },
+        { id: "athlete", name: "Athlete / Sportsperson", emoji: "🏅", category: "sports", aliases: ["cricketer"] }] });
+    }
+    if (path === "/api/dream/quiz") {
+      return reply({ ai_used: true, questions: Array.from({ length: 5 }, (_, i) => ({
+        question: `Challenge ${i + 1} for ${body.career_id}`, options: ["W", "X", "Y", "Z"], answer: 1, why: `Because ${i}` })) });
+    }
+    if (path === "/api/dream/result") {
+      const chosen = { id: body.career_id, name: "Doctor", emoji: "🩺", category: "Healthcare" };
+      return reply({ profile_id: "p2", report_url: "https://api.example/r/p2",
+        analysis: { reveal_message: `You scored ${body.score}/${body.total}.` },
+        roadmap: { steps: [{ title: "Plan your subjects", detail: "Pick sciences." }], do: "Shadow a doctor.", dont: "" },
+        profile: { name: body.name, chosen, matches: [chosen], career_skills: ["Biology"],
+                   dream: { score: body.score, total: body.total, label: "Strong start", level: 3 },
+                   nearby: [{ id: "nurse", name: "Nurse" }] } });
+    }
     if (path === "/api/jobs") {
       return reply({ jobs: [], total_found: 0, search_term: "data analyst", message: "No jobs today.",
                      search_url: "https://www.mycareersfuture.gov.sg/" });
@@ -81,15 +99,15 @@ async function startGame(user) {
   render(<ErrorBoundary><App /></ErrorBoundary>);
   await user.click(await screen.findByRole("button", { name: "Play" }));
   await user.click(await screen.findByRole("button", { name: "Continue" }));
-  await screen.findByRole("heading", { name: "Where are you in your studies?" });
+  await screen.findByRole("heading", { name: "Where are you right now?" });
 }
 
 async function fillAbout(user) {
-  await user.click(screen.getByRole("button", { name: "Finished studying" }));
+  await user.click(screen.getByRole("radio", { name: /Fresh graduate/ }));
   await user.click(screen.getByRole("button", { name: "Bachelor's degree" }));
   await user.click(screen.getByRole("button", { name: "Computing / IT" }));
-  await user.click(screen.getByRole("button", { name: "Fresher" }));
-  await user.click(screen.getByRole("button", { name: /Start the questions/ }));
+  await user.click(screen.getByRole("button", { name: "Continue →" }));
+  await user.click(await screen.findByRole("button", { name: /Not yet, help me discover/ }));
 }
 
 async function answerAll(user) {
@@ -102,25 +120,70 @@ async function answerAll(user) {
 // ---------- Tests ----------
 
 describe("Career Orbit", () => {
-  it("asks for the required About-you answers and marks chosen chips for screen readers", async () => {
+  it("asks only the questions that fit the chosen life stage", async () => {
     const user = userEvent.setup();
     fakeBackend();
     await startGame(user);
-    await user.click(screen.getByRole("button", { name: /Start the questions/ }));
-    expect(screen.getByRole("alert")).toHaveTextContent("Please choose your current study stage.");
+    expect(screen.queryByRole("button", { name: "Continue →" })).not.toBeInTheDocument();
+    const school = screen.getByRole("radio", { name: /School student/ });
+    await user.click(school);
+    expect(school).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("button", { name: "Continue →" })).toBeDisabled();
+    expect(screen.queryByRole("group", { name: "Highest qualification" })).not.toBeInTheDocument();
     const preu = screen.getByRole("button", { name: "Pre-university" });
-    expect(preu).toHaveAttribute("aria-pressed", "false");
     await user.click(preu);
     expect(preu).toHaveAttribute("aria-pressed", "true");
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.queryByRole("group", { name: "Your current status" })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Junior College" }));
     await user.click(screen.getByRole("button", { name: "JC2" }));
     await user.click(screen.getByRole("button", { name: "Not sure" }));
     await user.click(screen.getByRole("button", { name: "Chemistry" }));
     expect(screen.getByRole("button", { name: "Not sure" })).toHaveAttribute("aria-pressed", "false");
-    await user.click(screen.getByRole("button", { name: /Start the questions/ }));
+    await user.click(screen.getByRole("button", { name: "Continue →" }));
+    await user.click(await screen.findByRole("button", { name: /Not yet, help me discover/ }));
     expect(await screen.findByRole("heading", { name: /Question about/ })).toBeInTheDocument();
+  });
+
+  it("asks working players for their qualification and shows a job title box", async () => {
+    const user = userEvent.setup();
+    const calls = fakeBackend();
+    await startGame(user);
+    await user.click(screen.getByRole("radio", { name: /Experienced/ }));
+    expect(screen.queryByRole("group", { name: "Which class are you in?" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Bachelor's degree" }));
+    await user.click(screen.getByRole("button", { name: "Computing / IT" }));
+    await user.type(screen.getByLabelText("Current job title (optional)"), "Analyst");
+    await user.click(screen.getByRole("button", { name: "Continue →" }));
+    await user.click(await screen.findByRole("button", { name: /Not yet, help me discover/ }));
+    await screen.findByRole("heading", { name: /Question about/ });
+    const next = calls.find((c) => c.path === "/api/next").body;
+    expect(next.stage).toBe("experienced");
+    expect(next.about.study).toMatchObject({ level: "finished", status: "experienced", role: "Analyst" });
+  });
+
+  it("takes a player with a career in mind through the skill check to a roadmap", async () => {
+    const user = userEvent.setup();
+    const calls = fakeBackend();
+    await startGame(user);
+    await user.click(screen.getByRole("radio", { name: /Fresh graduate/ }));
+    await user.click(screen.getByRole("button", { name: "Bachelor's degree" }));
+    await user.click(screen.getByRole("button", { name: "Computing / IT" }));
+    await user.click(screen.getByRole("button", { name: "Continue →" }));
+    await user.click(await screen.findByRole("button", { name: /Yes, I have one in mind/ }));
+    await user.type(await screen.findByLabelText("Which career?"), "cardio");
+    await user.click(await screen.findByRole("radio", { name: /Doctor/ }));
+    await user.click(screen.getByRole("button", { name: /Test-drive Doctor/ }));
+    await user.click(await screen.findByRole("button", { name: "Start the skill check" }));
+    for (let i = 0; i < 5; i++) {
+      await screen.findByRole("heading", { name: `Challenge ${i + 1} for doctor` });
+      await user.click(screen.getByRole("button", { name: i < 4 ? /X/ : /W/ }));
+      await user.click(screen.getByRole("button", { name: i < 4 ? /Next challenge/ : /See my score/ }));
+    }
+    expect(await screen.findByRole("heading", { name: "Strong start" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /See my roadmap/ }));
+    expect(await screen.findByRole("heading", { name: "How to get there" })).toBeInTheDocument();
+    expect(screen.getByText("Plan your subjects")).toBeInTheDocument();
+    expect(calls.find((c) => c.path === "/api/dream/result").body).toMatchObject({ career_id: "doctor", score: 4, total: 5 });
+    expect(calls.some((c) => c.path === "/api/next")).toBe(false);
   });
 
   it("plays a full game: questions, AI guess, career plan and QR part", async () => {

@@ -2,8 +2,9 @@
 
 import study_routes
 
-FLOW = "booth-v8"
-EXTENDED_FLOWS = (FLOW, "booth-v7")
+FLOW = "booth-v9"
+SPORTS_FLOWS = (FLOW, "booth-v8")   # flows whose quiz includes the sports question
+EXTENDED_FLOWS = (*SPORTS_FLOWS, "booth-v7")
 FLOWS = (*EXTENDED_FLOWS, "booth-v6")
 
 LEVELS = {
@@ -43,7 +44,10 @@ FIELDS = {"it_eng": "Computing / IT", "engineering": "Engineering / Technology",
 COMPLETED = {"secondary": "Secondary school / Class 10", "preu": "Pre-university / Class 12",
              "ite_diploma": "Polytechnic Diploma / ITE qualification", "degree": "Bachelor’s degree",
              "postgrad": "Postgraduate qualification", "other": "Other / Not sure"}
-STATUSES = {"fresher": "Fresher", "working": "Working professional"}
+STATUSES = {"fresher": "Fresh graduate", "early": "Early-career professional (0–3 years)",
+            "experienced": "Experienced professional (3+ years)"}
+ACCEPTED_STATUSES = {**STATUSES, "working": "Working professional"}   # "working" is from older screens
+WORKING = {"early", "experienced", "working"}
 
 
 def options():
@@ -71,9 +75,13 @@ def normalize(about, stage):
     if years:
         info["year"] = choice("year", years)
     if level == "finished":
-        if stage != choice("status", STATUSES):
+        if stage != choice("status", ACCEPTED_STATUSES):
             raise ValueError("Please choose your current status.")
+        info["status"] = stage
         info["completed"] = choice("completed", COMPLETED)
+        role = raw.get("role")
+        if stage in WORKING and isinstance(role, str) and role.strip():
+            info["role"] = role.strip()[:60]
     elif stage != "student":
         raise ValueError("Please choose your current study stage.")
 

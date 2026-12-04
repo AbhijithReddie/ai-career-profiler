@@ -34,6 +34,7 @@ from urllib.parse import quote, quote_plus
 import access
 import ai_engine
 import db
+import dream
 import guidance
 import jobs
 import pamphlet
@@ -240,9 +241,12 @@ def player_summary(stage, about, answers, booth_items=None, simple_intake=False)
         if extra.strip() and extra.strip().lower() not in [skill.lower() for skill in skills]:
             skills.append(extra.strip()[:40])
 
-    stage_label = (guidance.STAGE_CHOICES if simple_intake else STAGES).get(stage, "")
+    stage_label = (guidance.STAGE_LABELS if simple_intake else STAGES).get(stage, "")
     if simple_intake:
-        experience = {"summary": "", "years": 0, "current_role": ""}
+        info = about.get("study", {})
+        experience = {"summary": {"early": "0-3 years of work experience", "experienced": "3+ years of work experience"}
+                      .get(stage, ""), "years": {"early": 1, "experienced": 4}.get(stage, 0),
+                      "current_role": info.get("role", "")}
     elif stage in ["working", "switcher"]:
         experience = {"summary": quiz.YEARS[about["years"]] + " of work experience",
                       "years": quiz.YEARS_NUMBER[about["years"]],
@@ -373,17 +377,74 @@ def create_booth_result(data, stage, answers, items):
     return save_report(profile, analysis)
 
 
+# ---------- Dream Path: the player already has a career in mind ----------
+
+@app.get("/api/careers")
+def career_list():
+    return jsonify({"categories": quiz.CATEGORIES, "careers": dream.catalogue()})
+
+
+def dream_input(data):
+    """Check the About-you answers and the chosen career for the Dream Path."""
+    stage = data.get("stage")
+    if data.get("career_id") not in quiz.CAREERS:
+        return None, "Please choose a career."
+    try:
+        return {"study": study.normalize(data.get("about"), stage)}, None
+    except ValueError as error:
+        return None, str(error)
+
+
+@app.post("/api/dream/quiz")
+def dream_quiz():
+    data = json_body()
+    _, error = dream_input(data)
+    if error:
+        return jsonify({"error": error}), 400
+    questions, ai_used = dream.skill_check(data["career_id"], data["stage"])
+    return jsonify({"questions": questions, "ai_used": ai_used})
+
+
+@app.post("/api/dream/result")
+def dream_result():
+    data = json_body()
+    about, error = dream_input(data)
+    if error:
+        return jsonify({"error": error}), 400
+    score, total = data.get("score", 0), data.get("total", 0)
+    if type(score) is not int or type(total) is not int or total not in (0, dream.QUESTIONS) or not 0 <= score <= total:
+        return jsonify({"error": "Invalid score."}), 400
+    stage, career_id = data["stage"], data["career_id"]
+    player = player_summary(stage, about, [], simple_intake=True)
+    player["interests"] = {}
+    chosen = guidance.career_entry(career_id, about, stage)
+    chosen["evidence_option"], chosen["evidence_type"] = "", "dream"
+    profile = {"name": str(data.get("name", ""))[:40].strip(), "stage": stage, **player,
+               "matches": [chosen], "chosen": chosen, "career_skills": quiz.CAREERS[career_id]["skills"],
+               "dream": {"score": score, "total": total, **dream.readiness(score, total)},
+               "nearby": dream.nearby(career_id)}
+    analysis = {"headline": f"Your path to becoming {dream.a(chosen['name'])}.",
+                "summary": "Follow the roadmap one stage at a time and test your interest early.",
+                "reveal_message": dream.message(chosen["name"], score, total),
+                "careers": [], "strengths": [], "ai_used": False}
+    return save_report(profile, analysis)
+
+
 def save_report(profile, analysis):
-    next_milestone = starting_title(roadmap_for(profile))
+    route = roadmap_for(profile)
+    next_milestone = starting_title(route)
+    steps = ([route["starting_point"]] if route["starting_point"] else []) + list(route["stages"])
+    roadmap = {"steps": [{"title": title, "detail": detail} for title, detail in steps][:5],
+               "do": route.get("do", ""), "dont": route.get("dont", "")}
     try:
         profile_id = db.save_result(profile, analysis, REPORT_DAYS)
     except Exception as error:     # keep the player's plan even if the database is down
         print("Could not save the result:", error)
         return jsonify({"profile_id": None, "profile": profile, "analysis": analysis,
-                        "next_milestone": next_milestone, "report_url": None})
+                        "next_milestone": next_milestone, "roadmap": roadmap, "report_url": None})
     base = (PUBLIC_BACKEND_URL or request.host_url).rstrip("/")
     return jsonify({"profile_id": profile_id, "profile": profile, "analysis": analysis, "next_milestone": next_milestone,
-                    "report_url": f"{base}/r/{profile_id}"})
+                    "roadmap": roadmap, "report_url": f"{base}/r/{profile_id}"})
 
 
 # ---------- Task 3: job matching ----------

@@ -212,7 +212,7 @@ ENGINEERING = SubjectRule(
 SUBJECT_RULES = {
     **dict.fromkeys(("software_engineer", "ai_engineer", "game_developer", "cloud_engineer", "devops_engineer",
                      "mobile_developer", "web_developer", "data_engineer", "qa_engineer",
-                     "blockchain_developer", "database_admin"), COMPUTING),
+                     "database_admin"), COMPUTING),
     **dict.fromkeys(("mechanical_engineer", "electrical_engineer", "chemical_engineer",
                      "biomedical_engineer"), ENGINEERING),
     "cybersecurity": SubjectRule("NUS Information Security", COMPUTING.subjects, COMPUTING.wording,

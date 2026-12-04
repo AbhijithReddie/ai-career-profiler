@@ -1,7 +1,15 @@
 // Calls to the Flask backend. The browser cannot keep a secret API key, so the backend
 // only accepts calls from this website (CORS) and, if a site password is set, an access token.
 
-export const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:5000").replace(/\/$/, "");
+// A Vercel branch preview of this site talks to the same branch preview of the API.
+function previewBackend() {
+  const host = typeof window === "undefined" ? "" : window.location.hostname;
+  const branch = host.match(/^ai-career-profiler-git-(.+)\.vercel\.app$/);
+  return branch ? `https://ai-career-profiler-api-git-${branch[1]}.vercel.app` : "";
+}
+
+export const BACKEND_URL = (previewBackend() || import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:5000")
+  .replace(/\/$/, "");
 
 const TOKEN_KEY = "career_profiler_token";
 

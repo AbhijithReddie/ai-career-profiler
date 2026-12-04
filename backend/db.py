@@ -45,7 +45,8 @@ def load_catalog():
         seed = json.load(file)
     categories = seed["categories"]
     careers, questions = [], []
-    if supabase:
+    # Preview deployments test catalogue edits before they are seeded into the shared database
+    if supabase and os.environ.get("VERCEL_ENV") != "preview":
         try:
             careers = supabase.table("careers").select("*").execute().data
             questions = supabase.table("questions").select("*").order("position").execute().data
@@ -56,6 +57,8 @@ def load_catalog():
         careers = seed["careers"]
         with open(os.path.join(DATA_DIR, "questions.json"), encoding="utf-8") as file:
             questions = json.load(file)["questions"]
+    known = {career["id"] for career in seed["careers"]}
+    careers = [career for career in careers if career["id"] in known]   # careers removed from the JSON stay hidden
     for question in questions:
         question.pop("position", None)
         if not question.get("stages"):

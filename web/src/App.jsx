@@ -14,6 +14,8 @@ import { Alert, TextInput } from "./components/ui.jsx";
 import { JourneyBrand } from "./components/Journey.jsx";
 import { START, clearGame, loadGame, saveGame } from "./game.js";
 import About from "./screens/About.jsx";
+import Dream, { dreamScore } from "./screens/Dream.jsx";
+import Mind from "./screens/Mind.jsx";
 import Hero from "./screens/Hero.jsx";
 import Matching from "./screens/Matching.jsx";
 import Plan, { PlanLoading } from "./screens/Plan.jsx";
@@ -39,6 +41,8 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [matchFailed, setMatchFailed] = useState(false);
   const [resultFailed, setResultFailed] = useState(false);
+  const [dreamFailed, setDreamFailed] = useState(false);
+  const [catalogue, setCatalogue] = useState(null);
   useCareerTranslations(game, health?.ai === "groq");
 
   const gameRef = useRef(game);
@@ -76,6 +80,8 @@ export default function App() {
       if (!target || target.page === "welcome") { playAgain(); return; }
       if (target.page === "boarding") { update({ page: "boarding" }); return; }
       if (target.page === "about" && now.aboutOptions) { update({ page: "about" }); return; }
+      if (target.page === "mind" && now.about) { update({ page: "mind" }); return; }
+      if (target.page === "dream" && now.dreamId) { update({ page: "dream" }); return; }
       if (target.page === "quiz" && now.current) {
         if (target.answers < now.answers.length) loadNext(now.answers.slice(0, target.answers));
         else update({ page: "quiz" });
@@ -134,7 +140,53 @@ export default function App() {
       setError(form.level ? "Please choose your current status." : "Please choose your current study stage.");
       return;
     }
-    loadNext([], { study: form }, stage);
+    update({ about: { study: form }, stage, page: "mind" });
+  }
+
+  // ---------- Career in mind? ----------
+
+  async function loadCatalogue() {
+    const data = await api("/api/careers");
+    if (data) setCatalogue(data);
+  }
+
+  function discover() {
+    if (busy) return;
+    update({ mode: "discover", dreamId: null, dreamName: "", dream: null });
+    loadNext([], gameRef.current.about, gameRef.current.stage);
+  }
+
+  function dreamOf(careerId) {
+    const career = catalogue?.careers.find((item) => item.id === careerId);
+    setDreamFailed(false);
+    update({ mode: "dream", dreamId: careerId, dreamName: career?.name ?? "", dream: null, match: null, page: "dream" });
+  }
+
+  async function startSkillCheck() {
+    if (busy) return;
+    const now = gameRef.current;
+    setBusy(true); setError(""); setDreamFailed(false);
+    const data = await api("/api/dream/quiz", { stage: now.stage, flow: now.flow, about: now.about, career_id: now.dreamId });
+    setBusy(false);
+    if (!data?.questions) { setDreamFailed(true); return; }
+    update({ dream: { questions: data.questions, picks: [], seen: 0, ai_used: data.ai_used } });
+  }
+
+  function pickAnswer(index) {
+    const { dream } = gameRef.current;
+    if (!dream?.questions || dream.picks.length !== dream.seen) return;
+    update({ dream: { ...dream, picks: [...dream.picks, index] } });
+  }
+
+  function nextChallenge() {
+    const { dream } = gameRef.current;
+    if (dream.picks.length > dream.seen) update({ dream: { ...dream, seen: dream.seen + 1 } });
+  }
+
+  function finishDream(skipped = false) {
+    const now = gameRef.current;
+    setResultFailed(false); setError("");
+    update({ chosenId: now.dreamId, result: null, page: "result", ...(skipped ? { dream: null } : {}) });
   }
 
   function choose(questionId, optionIndex) {
@@ -192,6 +244,10 @@ export default function App() {
   const prefetch = useRef(null);
   function requestPlan(careerId) {
     const now = gameRef.current;
+    if (now.mode === "dream") {
+      return callApi("/api/dream/result", { name: now.name, stage: now.stage, flow: now.flow, about: now.about,
+                                           career_id: now.dreamId, ...dreamScore(now.dream) });
+    }
     return callApi("/api/result", {
       name: now.name, stage: now.stage, flow: now.flow, answers: now.answers, career_id: careerId, about: now.about,
       matches: now.match.matches, signature: now.match.signature,
@@ -220,7 +276,7 @@ export default function App() {
     if (reply.data.profile_id) void callApi("/api/jobs", { profile_id: reply.data.profile_id });
   }
   useEffect(() => {
-    if (game.page === "result" && !game.result && game.match) runResult();
+    if (game.page === "result" && !game.result && (game.match || game.mode === "dream")) runResult();
   }, [game.page, game.chosenId]);   // eslint-disable-line react-hooks/exhaustive-deps
 
 
@@ -246,6 +302,13 @@ export default function App() {
   if (game.page === "about") {
     screen = <About game={game} busy={busy} onSubmit={submitAbout}
                     onChange={(form) => { setError(""); update({ form }); }} />;
+  } else if (game.page === "mind" && game.about) {
+    screen = <Mind game={game} catalogue={catalogue} busy={busy} onDiscover={discover} onDream={dreamOf}
+                   onLoadCatalogue={loadCatalogue} />;
+  } else if (game.page === "dream" && game.dreamId) {
+    screen = <Dream game={game} career={{ id: game.dreamId, name: game.dreamName }} busy={busy} failed={dreamFailed}
+                    onStart={startSkillCheck} onSkip={() => finishDream(true)} onPick={pickAnswer}
+                    onNext={nextChallenge} onFinish={() => finishDream()} />;
   } else if (game.page === "quiz" && game.current) {
     screen = <Quiz game={game} busy={busy} onChoose={choose} onUndo={undo} />;
   } else if (game.page === "matching") {

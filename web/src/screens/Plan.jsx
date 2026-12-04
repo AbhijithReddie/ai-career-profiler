@@ -58,11 +58,42 @@ export default function Plan({ result, onPlayAgain }) {
           <span>✦</span><span>✧</span><span>✦</span>
           <CareerPicture id={chosen.id} size={256} />
         </div>
-        <div className="eyebrow">{t("A career worth exploring")}</div>
+        <div className="eyebrow">{t(profile.dream ? "Your roadmap to becoming a" : "A career worth exploring")}</div>
         <h1 id="booth-result-title">{t(chosen.name)}</h1>
+        {profile.dream?.total > 0 && (
+          <div className={`readiness level-${profile.dream.level}`}>
+            {t("Skill check {score}/{total} · {label}", { score: profile.dream.score, total: profile.dream.total,
+                                                          label: t(profile.dream.label) })}
+          </div>
+        )}
       </div>
       <p className="booth-finale-message">{message}</p>
-      {chosen.pathway && (
+      {result.roadmap?.steps?.length > 0 && (
+        <section className="roadmap" aria-labelledby="roadmap-title">
+          <h2 id="roadmap-title">{t("How to get there")}</h2>
+          <ol>
+            {result.roadmap.steps.map((step, index) => (
+              <li key={step.title}>
+                <span className="roadmap-step" aria-hidden="true">{index + 1}</span>
+                <div><h3>{t(step.title)}</h3><p>{t(step.detail)}</p></div>
+              </li>
+            ))}
+          </ol>
+          {(result.roadmap.do || result.roadmap.dont) && (
+            <div className="roadmap-tips">
+              {result.roadmap.do && <p><span aria-hidden="true">👍 </span><strong>{t("Tip:")}</strong> {t(result.roadmap.do)}</p>}
+              {result.roadmap.dont && <p><span aria-hidden="true">⚠️ </span><strong>{t("Watch out:")}</strong> {t(result.roadmap.dont)}</p>}
+            </div>
+          )}
+        </section>
+      )}
+      {chosen.pathway?.requirement && result.roadmap?.steps?.length > 0 && (
+        <div className="booth-pathway">
+          <div className="eyebrow">{t("Singapore entry pathway")}</div>
+          <p>{t(chosen.pathway.requirement)}</p>
+        </div>
+      )}
+      {chosen.pathway && !result.roadmap?.steps?.length && (
         <div className="booth-pathway">
           {chosen.pathway.requirement && <div className="eyebrow">{t("Singapore entry pathway")}</div>}
           <h2>{t(chosen.pathway.title)}</h2>
@@ -75,6 +106,13 @@ export default function Plan({ result, onPlayAgain }) {
           <ul>
             {profile.career_skills.map((skill) => <li key={skill}>{t(skill)}</li>)}
           </ul>
+        </section>
+      )}
+      {profile.nearby?.length > 0 && (
+        <section className="nearby" aria-labelledby="nearby-title">
+          <h2 id="nearby-title">{t("Careers that use similar strengths")}</h2>
+          <p>{t("Good to know while you go for your goal.")}</p>
+          <ul>{profile.nearby.map((item) => <li key={item.id}><CareerPicture id={item.id} size={32} />{t(item.name)}</li>)}</ul>
         </section>
       )}
       {reportUrl ? <ReportCode key={reportUrl} reportUrl={reportUrl} /> :

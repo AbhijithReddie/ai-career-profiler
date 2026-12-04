@@ -13,6 +13,8 @@ install_fakes()
 import ai_engine  # noqa: E402
 import db  # noqa: E402
 import jobs  # noqa: E402
+import dream  # noqa: E402
+import study  # noqa: E402
 import quiz  # noqa: E402
 import requests  # noqa: E402
 from app import app  # noqa: E402
@@ -112,7 +114,7 @@ def test_sports_answers_can_lead_to_professional_athlete():
                                            "signature": match["signature"]})
     assert result.status_code == 200
     pamphlet = client.get(result.get_json()["report_url"])
-    assert pamphlet.status_code == 200 and "<h1>Professional Athlete</h1>" in pamphlet.get_data(as_text=True)
+    assert pamphlet.status_code == 200 and "<h1>Athlete / Sportsperson</h1>" in pamphlet.get_data(as_text=True)
 
     for choices in ((4, 4, 3, 4, 4, 0, 3), (4, 4, 4, 1, 4, 0, 3), (0, 0, 3, 1, 1, 0, 0)):
         other = [{**answer, "o": choice} for answer, choice in zip(answers, choices)]
@@ -364,7 +366,7 @@ def test_shortlist_contains_the_right_career():
 
 
 def test_catalog_is_large_and_complete():
-    assert len(quiz.CAREERS) >= 150 and len(quiz.QUESTIONS) >= 30
+    assert len(quiz.CAREERS) >= 140 and len(quiz.QUESTIONS) >= 30
     assert all(len(question["options"]) == 8 for question in quiz.QUESTIONS)
     assert set(quiz.CATEGORIES) == {career["category"] for career in quiz.CAREERS.values()}
     for career in quiz.CAREERS.values():
@@ -745,3 +747,55 @@ def test_jobs_still_show_when_the_database_fails():
     finally:
         db.get_cached_jobs, db.save_jobs, db.save_job_matches = originals
         requests.get = original_get
+
+
+# ---------- Life stages and Dream Path ----------
+
+GRADUATE = {"level": "finished", "completed": "degree", "field": "it_eng", "role": "Support analyst"}
+
+
+def test_life_stages_cover_fresh_early_and_experienced_players():
+    for stage in ["fresher", "early", "experienced", "working"]:
+        info = study.normalize({"study": {**GRADUATE, "status": stage}}, stage)
+        assert info["status"] == stage and ("role" in info) == (stage != "fresher")
+    try:
+        study.normalize({"study": {**GRADUATE, "status": "early"}}, "student")
+        raise AssertionError("a mismatched stage must be refused")
+    except ValueError:
+        pass
+
+
+def test_catalogue_names_are_broad_and_searchable():
+    data = client.get("/api/careers").get_json()
+    names = {career["id"]: career["name"] for career in data["careers"]}
+    assert names["bank_officer"] == "Banker" and names["uniformed_officer"] == "Police Officer"
+    doctor = next(career for career in data["careers"] if career["id"] == "doctor")
+    assert "cardiologist" in doctor["aliases"]
+    assert not any(word in name for name in names.values() for word in ["Relationship Manager", "Sub Inspector"])
+
+
+def test_dream_path_skill_check_and_roadmap_work_without_ai(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    about = {"study": {**GRADUATE, "status": "early"}}
+    payload = {"flow": study.FLOW, "stage": "early", "about": about, "career_id": "athlete"}
+    quiz_reply = client.post("/api/dream/quiz", json=payload).get_json()
+    assert quiz_reply["ai_used"] is False and len(quiz_reply["questions"]) == 5
+    for question in quiz_reply["questions"]:
+        assert len(question["options"]) == 4 and question["options"][question["answer"]] in quiz.CAREERS["athlete"]["skills"]
+    assert client.post("/api/dream/result", json={**payload, "score": 9, "total": 5}).status_code == 400
+    assert client.post("/api/dream/quiz", json={**payload, "career_id": "nope"}).status_code == 400
+    result = client.post("/api/dream/result", json={**payload, "name": "Ravi", "score": 4, "total": 5}).get_json()
+    assert result["profile"]["chosen"]["id"] == "athlete" and result["profile"]["dream"]["label"] == "Strong start"
+    assert result["profile"]["experience"]["current_role"] == "Support analyst"
+    assert "4/5" in result["analysis"]["reveal_message"] and len(result["roadmap"]["steps"]) >= 3
+    assert len(result["profile"]["nearby"]) == 3
+    skipped = client.post("/api/dream/result", json={**payload, "score": 0, "total": 0}).get_json()
+    assert skipped["profile"]["dream"]["label"] == "Not tested yet"
+
+
+def test_ai_skill_check_answers_are_validated():
+    good = {"questions": [{"question": f"Q{i}", "options": ["a", "b", "c", "d"], "answer": i % 4, "why": "w"}
+                          for i in range(5)]}
+    assert len(dream.clean_questions(good)) == 5
+    bad = {"questions": [{**good["questions"][0], "answer": 7}] * 5}
+    assert dream.clean_questions(bad) is None and dream.clean_questions({"questions": []}) is None

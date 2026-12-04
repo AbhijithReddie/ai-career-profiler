@@ -48,12 +48,12 @@ async function toQuiz(page) {
   await expect(page.getByRole("heading", { name: "Find what fits. See where it leads." })).toBeVisible();
   await expect(page.getByRole("button")).toHaveCount(1);
   await page.getByRole("button", { name: "Play" }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: "Finished studying" }).click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("radio", { name: /Fresh graduate/ }).click();
   await page.getByRole("button", { name: "Bachelor's degree" }).click();
   await page.getByRole("button", { name: "Computing / IT" }).click();
-  await page.getByRole("button", { name: "Fresher" }).click();
-  await page.getByRole("button", { name: /Start the questions/ }).click();
+  await page.getByRole("button", { name: "Continue →" }).click();
+  await page.getByRole("button", { name: /Not yet, help me discover/ }).click();
   await expect(page.getByText("Question 1 · the AI may guess early 👀")).toBeVisible();
 }
 
