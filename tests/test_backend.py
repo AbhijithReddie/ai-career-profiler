@@ -781,8 +781,9 @@ def test_dream_path_skill_check_and_roadmap_work_without_ai(monkeypatch):
     payload = {"flow": study.FLOW, "stage": "early", "about": about, "career_id": "athlete"}
     quiz_reply = client.post("/api/dream/quiz", json=payload).get_json()
     assert quiz_reply["ai_used"] is False and len(quiz_reply["questions"]) == 5
-    for question in quiz_reply["questions"]:
-        assert len(question["options"]) == 4 and question["options"][question["answer"]] in quiz.CAREERS["athlete"]["skills"]
+    bank = {item["question"]: item["options"][0] for item in dream.BANK["athlete"]}
+    for question in quiz_reply["questions"]:        # hand-written check, options shuffled
+        assert question["options"][question["answer"]] == bank[question["question"]]
     assert client.post("/api/dream/result", json={**payload, "score": 9, "total": 5}).status_code == 400
     assert client.post("/api/dream/quiz", json={**payload, "career_id": "nope"}).status_code == 400
     result = client.post("/api/dream/result", json={**payload, "name": "Ravi", "score": 4, "total": 5}).get_json()
@@ -819,8 +820,25 @@ def test_dream_path_accepts_specific_job_titles(monkeypatch):
     about = {"study": {**GRADUATE, "status": "fresher"}}
     payload = {"flow": study.FLOW, "stage": "fresher", "about": about, "career_id": "doctor", "title": "Cardiologist"}
     questions = client.post("/api/dream/quiz", json=payload).get_json()["questions"]
-    assert "Cardiologist" in questions[0]["question"]
+    assert len(questions) == 5      # without the AI, the hand-written Doctor check is used
     result = client.post("/api/dream/result", json={**payload, "score": 0, "total": 0}).get_json()
     assert result["profile"]["chosen"]["name"] == "Cardiologist" and result["profile"]["chosen"]["id"] == "doctor"
     forged = client.post("/api/dream/result", json={**payload, "title": "Astronaut King", "score": 0, "total": 0})
     assert forged.get_json()["profile"]["chosen"]["name"] == "Doctor"
+
+
+def test_built_in_skill_checks_have_plausible_options(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    answers = set()
+    for _ in range(10):
+        questions, _ = dream.skill_check("data_engineer", "student")
+        answers.update(question["answer"] for question in questions)
+        assert any("Apache Airflow" in question["options"] for question in questions)
+    assert len(answers) > 1                                   # the right answer moves around
+    for career_id in ["network_engineer", "actuary", "dentist"]:
+        career = quiz.CAREERS[career_id]
+        for question in dream.skill_check(career_id, "student")[0]:
+            wrong = [option for index, option in enumerate(question["options"]) if index != question["answer"]]
+            assert question["options"][question["answer"]] in career["skills"]
+            assert not set(wrong) & set(career["skills"]) and not set(wrong) & dream.GENERIC_SKILLS
+            assert len(set(question["options"])) == 4

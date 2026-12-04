@@ -17,6 +17,10 @@ DATA = Path(__file__).parent / "data"
 ALIASES = json.loads((DATA / "career-aliases.json").read_text(encoding="utf-8"))
 # Specific job titles players can search for; each one uses its broad career's roadmap and art
 TITLES = json.loads((DATA / "career-titles.json").read_text(encoding="utf-8"))
+# Hand-written easy-to-medium checks for popular careers (correct answer listed first; shuffled when served)
+BANK = json.loads((DATA / "skill-checks.json").read_text(encoding="utf-8"))
+GENERIC_SKILLS = {"Communication", "Teamwork", "Problem Solving", "Attention to Detail", "Decision Making",
+                  "Creativity", "Customer Service", "Writing", "Research", "Resilience", "Discipline", "Leadership"}
 
 LEVEL_HINT = {
     "student": "a school or college student who has not worked in this field yet",
@@ -27,15 +31,18 @@ LEVEL_HINT = {
 }
 
 PROMPT = (
-    "You write a short, fun skill-check game for a career guidance app. The player says they already want "
-    "to become the supplied career. Write exactly 5 multiple-choice questions that test the everyday "
-    "judgement, basic knowledge and aptitude this career needs, pitched at the supplied player level. "
-    "Prefer realistic mini-scenarios ('You are on your first day as ...'). Each question has exactly 4 "
-    "short options, one clearly best answer, and a one-sentence explanation that teaches something. "
-    "Keep questions under 180 characters, options under 80, explanations under 200. No trick questions, "
-    "no country-specific laws, no medical dosing, no dangerous instructions. Vary the position of the "
-    "correct answer. Return JSON: {\"questions\": [{\"question\": str, \"options\": [4 strings], "
-    "\"answer\": index 0-3, \"why\": str}]}"
+    "You write a short skill-check game for a career guidance app. The player wants to become the supplied "
+    "career. Write exactly 5 multiple-choice questions at EASY-TO-MEDIUM level: someone with a little knowledge "
+    "of the field should get most of them right, a complete outsider should not. Mix question types: a realistic "
+    "on-the-job scenario ('A pipeline fails halfway...'), a core concept, the right tool for a job, and a common "
+    "mistake to avoid. Each question has exactly 4 options. All 4 options must be plausible and come from the "
+    "SAME broad field, so the answer cannot be guessed by elimination. For example, for a data engineer the wrong "
+    "options for 'which tool schedules pipelines' should be real IT tools from nearby areas (Splunk, Ansible, "
+    "Jenkins), never unrelated words. Do not ask 'which skill does this career need' with obviously off-topic "
+    "options. Only one option is clearly best. Add a one-sentence explanation that teaches why. "
+    "Keep questions under 180 characters, options under 70, explanations under 200. Pitch it at the supplied "
+    "player level. No country-specific laws, no medical dosing, nothing dangerous. Return JSON: {\"questions\": "
+    "[{\"question\": str, \"options\": [4 strings], \"answer\": index 0-3, \"why\": str}]}"
 )
 
 
@@ -73,39 +80,63 @@ def clean_questions(reply):
                 or not all(isinstance(option, str) and option.strip() for option in options)):
             return None
         question, why = ai_engine.text(item.get("question"), 220), ai_engine.text(item.get("why"), 240)
-        if not question:
+        if not question or len({option.strip().lower() for option in options}) != 4:
             return None
         questions.append({"question": question, "options": [ai_engine.text(option, 100) for option in options],
                           "answer": answer, "why": why})
     return questions
 
 
+def shuffled(questions, rng=random):
+    """Serve options in a random order so the answer isn't always in the same place."""
+    served = []
+    for item in questions:
+        options = list(item["options"])
+        right = options[item["answer"]]
+        rng.shuffle(options)
+        served.append({**item, "options": options, "answer": options.index(right)})
+    return served
+
+
 def fallback_questions(career_id, name=None):
-    """Pick-the-skill questions built from the catalogue, so the game works without the AI."""
-    career = {**quiz.CAREERS[career_id], "name": name or quiz.CAREERS[career_id]["name"]}
+    """Skill questions built from the catalogue, used when there is no hand-written check and no AI.
+    Wrong options come from careers in the same field, so they can't be ruled out at a glance."""
+    career = quiz.CAREERS[career_id]
+    name = name or career["name"]
     rng = random.Random(career_id)
-    others = sorted({skill for id_, other in quiz.CAREERS.items() if other["category"] != career["category"]
-                     for skill in other["skills"]} - set(career["skills"]))
+    own = set(career["skills"])
+    # Related but different fields (e.g. finance for an actuary is too close: maths would also be right)
+    near = sorted((other for other in quiz.CAREERS.values() if other["category"] != career["category"]),
+                  key=lambda other: -quiz.cosine(career["traits"], other["traits"]))[3:]
+    pool = []
+    for other in near:
+        for skill in other["skills"]:
+            if skill not in own and skill not in GENERIC_SKILLS and skill not in pool:
+                pool.append(skill)
+    pool = pool[:12]
+    answers = [skill for skill in career["skills"] if skill not in GENERIC_SKILLS] or career["skills"]
     prompts = [
-        "Which skill would {a} use most often?",
-        "You want to grow as {a}. Which one thing should you practise this week?",
-        "Which of these belongs in {a}'s toolkit?",
-        "Your mentor says one skill matters a lot as {a}. Which is it most likely to be?",
-        "Which skill would you put first on your CV as {a}?",
+        "Which of these is most central to the day-to-day work of {a}?",
+        "You're preparing for your first job as {a}. Which one would you practise first?",
+        "Which of these would {a} use far more than the others?",
+        "An interviewer for {a} role asks about one skill. Which is it most likely to be?",
+        "Which would you list first on your CV as {a}?",
     ]
     questions = []
-    for prompt, skill in zip(prompts, career["skills"]):
-        options = [skill, *rng.sample(others, 3)]
-        rng.shuffle(options)
-        questions.append({"question": prompt.format(a=a(career["name"])), "options": options,
-                          "answer": options.index(skill),
-                          "why": f"{skill} is one of the core skills employers look for in {a(career['name'])}."})
+    for index, prompt in enumerate(prompts):
+        skill = answers[index % len(answers)]
+        options = [skill, *rng.sample(pool, 3)]
+        questions.append({"question": prompt.format(a=a(name)), "options": options, "answer": 0,
+                          "why": f"{skill} is a core skill for {a(name)}; the other options belong to related jobs."})
     return questions
 
 
 def skill_check(career_id, stage, name=None):
     career = quiz.CAREERS[career_id]
     name = name or career["name"]
+    specific = name != career["name"]           # e.g. Cardiologist: the AI can tailor it, the bank can't
+    if career_id in BANK and not (specific and os.environ.get("GROQ_API_KEY")):
+        return shuffled(BANK[career_id]), False
     if os.environ.get("GROQ_API_KEY"):
         facts = {"career": name, "player_level": LEVEL_HINT.get(stage, "a student"),
                  "core_skills": career["skills"]}
@@ -114,10 +145,12 @@ def skill_check(career_id, stage, name=None):
                                             PROMPT, facts)
             questions = clean_questions(reply)
             if questions:
-                return questions, True
+                return shuffled(questions), True
         except Exception:
-            print("AI skill check unavailable; using catalogue questions.")
-    return fallback_questions(career_id, name), False
+            print("AI skill check unavailable; using the built-in questions.")
+    if career_id in BANK:
+        return shuffled(BANK[career_id]), False
+    return shuffled(fallback_questions(career_id, name)), False
 
 
 def readiness(score, total):
