@@ -31,6 +31,7 @@ export const START = {
   result: null,
   mode: null,             // "dream" when the player already has a career in mind, "discover" otherwise
   dreamId: null,          // the career they have in mind
+  dreamTitle: null,       // a specific job title under that career, e.g. Cardiologist under Doctor
   dreamName: "",
   dream: null,            // skill check: { questions, picks, ai_used } or { skipped: true }
 };

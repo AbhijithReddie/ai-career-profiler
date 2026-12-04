@@ -195,6 +195,29 @@ ROLE_TESTS = {
 }
 
 
+# Careers suggested to players who are still deciding: well-known, mainstream careers only.
+# Every catalogue career (and many more specific titles) can still be searched for on the Dream Path.
+DISCOVER = {
+    "software_engineer", "ai_engineer", "data_scientist", "data_analyst", "data_engineer", "cybersecurity",
+    "cloud_engineer", "devops_engineer", "web_developer", "mobile_developer", "game_developer", "network_engineer",
+    "qa_engineer", "ux_designer", "product_manager", "business_analyst", "consultant", "entrepreneur",
+    "hr_specialist", "operations_manager", "project_manager", "sales", "digital_marketer", "brand_manager",
+    "financial_analyst", "accountant", "bank_officer", "actuary", "financial_planner",
+    "doctor", "nurse", "dentist", "pharmacist", "physiotherapist", "counsellor", "vet", "dietitian",
+    "lawyer", "civil_servant", "policy_analyst", "uniformed_officer", "military_officer", "firefighter",
+    "teacher", "lecturer", "social_worker", "journalist", "content_creator", "copywriter", "graphic_designer",
+    "illustrator", "fashion_designer", "interior_designer", "architect", "civil_engineer", "construction_manager",
+    "mechanical_engineer", "electrical_engineer", "semiconductor_engineer", "chemical_engineer",
+    "aerospace_engineer", "biomedical_engineer", "research_scientist", "biomedical_scientist", "sustainability",
+    "chef", "hospitality_manager", "pilot", "logistics_manager", "athlete",
+}
+
+
+STUDY_FIELDS = {"it_eng": {"it_eng"}, "engineering": {"it_eng"}, "science_health": {"science_health"},
+                "maths": {"it_eng", "business"}, "business": {"business"}, "arts_media": {"arts_media"},
+                "humanities": {"humanities"}}
+
+
 def suggestions(answers, about, stage, skills, items, *, extended_pathways=False):
     education = about.get("study")
     totals = dict.fromkeys(quiz.TRAITS, 0)
@@ -225,6 +248,8 @@ def suggestions(answers, about, stage, skills, items, *, extended_pathways=False
     training = preference(answers)
     ranks = []
     for id_, career in quiz.CAREERS.items():
+        if id_ not in DISCOVER:
+            continue
         career_traits = career["traits"]
         if items is ITEMS and id_ == "athlete":
             if not athlete_evidence:
@@ -232,6 +257,9 @@ def suggestions(answers, about, stage, skills, items, *, extended_pathways=False
             career_traits = {**career_traits, "sport": 3}
         alignment = quiz.cosine(totals, career_traits, traits=match_traits)
         score = alignment
+        if (stage != "student" and education is not None
+                and STUDY_FIELDS.get(education.get("field"), set()) & set(career["path_fields"])):
+            score += .07    # graduates and working players lean on the field they studied or work in
         if education is None:
             kind, fields = quiz.CAREER_PATHS[id_]
             have, _ = quiz.skill_gap(id_, skills)

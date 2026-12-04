@@ -76,9 +76,7 @@ test("a player goes from welcome to the QR code", async ({ page }) => {
   await expect(page.getByAltText("QR code for your career report")).toBeVisible();
   await expect(page.getByRole("link", { name: /Open career pamphlet/ })).toHaveAttribute("href", "http://api.test/r/p1");
   await expect(page.locator(".booth-finale-message")).toContainText("Congrats on finishing!");
-  const skills = page.getByRole("region", { name: "Primary skills" });
-  await expect(skills.getByRole("listitem")).toHaveText(["Lesson planning", "Classroom management"]);
-  await expect(skills.getByRole("button")).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Primary skills" })).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Home" }).click();
   await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
 });

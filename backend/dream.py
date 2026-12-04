@@ -13,7 +13,10 @@ import ai_engine
 import quiz
 
 QUESTIONS = 5
-ALIASES = json.loads((Path(__file__).parent / "data" / "career-aliases.json").read_text(encoding="utf-8"))
+DATA = Path(__file__).parent / "data"
+ALIASES = json.loads((DATA / "career-aliases.json").read_text(encoding="utf-8"))
+# Specific job titles players can search for; each one uses its broad career's roadmap and art
+TITLES = json.loads((DATA / "career-titles.json").read_text(encoding="utf-8"))
 
 LEVEL_HINT = {
     "student": "a school or college student who has not worked in this field yet",
@@ -41,10 +44,19 @@ def a(name):
     return ("an " if name[:1].lower() in "aeiou" else "a ") + name
 
 
+TITLE_NAMES = {title.lower() for titles in TITLES.values() for title in titles}
+
+
 def catalogue():
     """Every career the player can pick, with extra names they might search for."""
     return [{"id": id_, "name": career["name"], "emoji": career["emoji"], "category": career["category"],
-             "aliases": ALIASES.get(id_, [])} for id_, career in quiz.CAREERS.items()]
+             "aliases": [alias for alias in ALIASES.get(id_, []) if alias.lower() not in TITLE_NAMES],
+             "titles": TITLES.get(id_, [])} for id_, career in quiz.CAREERS.items()]
+
+
+def display_name(career_id, title):
+    """The specific title the player picked (e.g. Cardiologist), or the broad career name."""
+    return title if title in TITLES.get(career_id, []) else quiz.CAREERS[career_id]["name"]
 
 
 def clean_questions(reply):
@@ -68,9 +80,9 @@ def clean_questions(reply):
     return questions
 
 
-def fallback_questions(career_id):
+def fallback_questions(career_id, name=None):
     """Pick-the-skill questions built from the catalogue, so the game works without the AI."""
-    career = quiz.CAREERS[career_id]
+    career = {**quiz.CAREERS[career_id], "name": name or quiz.CAREERS[career_id]["name"]}
     rng = random.Random(career_id)
     others = sorted({skill for id_, other in quiz.CAREERS.items() if other["category"] != career["category"]
                      for skill in other["skills"]} - set(career["skills"]))
@@ -91,10 +103,11 @@ def fallback_questions(career_id):
     return questions
 
 
-def skill_check(career_id, stage):
+def skill_check(career_id, stage, name=None):
     career = quiz.CAREERS[career_id]
+    name = name or career["name"]
     if os.environ.get("GROQ_API_KEY"):
-        facts = {"career": career["name"], "player_level": LEVEL_HINT.get(stage, "a student"),
+        facts = {"career": name, "player_level": LEVEL_HINT.get(stage, "a student"),
                  "core_skills": career["skills"]}
         try:
             reply = ai_engine.invoke_logged("dream_quiz", ai_engine.build_chain(max_tokens=2200, timeout=20),
@@ -104,7 +117,7 @@ def skill_check(career_id, stage):
                 return questions, True
         except Exception:
             print("AI skill check unavailable; using catalogue questions.")
-    return fallback_questions(career_id), False
+    return fallback_questions(career_id, name), False
 
 
 def readiness(score, total):
@@ -127,12 +140,12 @@ def nearby(career_id, limit=3):
 
 
 def message(name, score, total):
+    scan = "Scan the QR code for your step-by-step roadmap."
     if not total:
-        return f"Here is your step-by-step path to becoming {a(name)}. Take the skill check any time to see where you stand."
+        return f"Great goal. {scan}"
     level = readiness(score, total)["level"]
     if level == 3:
-        return f"You scored {score}/{total}. You already think like {a(name)}. Use the roadmap to turn that into real experience."
+        return f"You scored {score}/{total}. You already think like {a(name)}. {scan}"
     if level == 2:
-        return f"You scored {score}/{total}, a solid base for {a(name)}. The roadmap shows what to build on next."
-    return (f"You scored {score}/{total}. Everyone starts somewhere. "
-            "The roadmap shows the skills to learn first.")
+        return f"You scored {score}/{total}, a solid base for {a(name)}. {scan}"
+    return f"You scored {score}/{total}. Everyone starts somewhere. {scan}"

@@ -152,21 +152,22 @@ export default function App() {
 
   function discover() {
     if (busy) return;
-    update({ mode: "discover", dreamId: null, dreamName: "", dream: null });
+    update({ mode: "discover", dreamId: null, dreamTitle: null, dreamName: "", dream: null });
     loadNext([], gameRef.current.about, gameRef.current.stage);
   }
 
-  function dreamOf(careerId) {
-    const career = catalogue?.careers.find((item) => item.id === careerId);
+  function dreamOf(career) {
     setDreamFailed(false);
-    update({ mode: "dream", dreamId: careerId, dreamName: career?.name ?? "", dream: null, match: null, page: "dream" });
+    update({ mode: "dream", dreamId: career.id, dreamTitle: career.title ?? null, dreamName: career.name,
+             dream: null, match: null, page: "dream" });
   }
 
   async function startSkillCheck() {
     if (busy) return;
     const now = gameRef.current;
     setBusy(true); setError(""); setDreamFailed(false);
-    const data = await api("/api/dream/quiz", { stage: now.stage, flow: now.flow, about: now.about, career_id: now.dreamId });
+    const data = await api("/api/dream/quiz", { stage: now.stage, flow: now.flow, about: now.about, career_id: now.dreamId,
+                                                title: now.dreamTitle });
     setBusy(false);
     if (!data?.questions) { setDreamFailed(true); return; }
     update({ dream: { questions: data.questions, picks: [], seen: 0, ai_used: data.ai_used } });
@@ -246,7 +247,7 @@ export default function App() {
     const now = gameRef.current;
     if (now.mode === "dream") {
       return callApi("/api/dream/result", { name: now.name, stage: now.stage, flow: now.flow, about: now.about,
-                                           career_id: now.dreamId, ...dreamScore(now.dream) });
+                                           career_id: now.dreamId, title: now.dreamTitle, ...dreamScore(now.dream) });
     }
     return callApi("/api/result", {
       name: now.name, stage: now.stage, flow: now.flow, answers: now.answers, career_id: careerId, about: now.about,

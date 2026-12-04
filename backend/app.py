@@ -401,7 +401,8 @@ def dream_quiz():
     _, error = dream_input(data)
     if error:
         return jsonify({"error": error}), 400
-    questions, ai_used = dream.skill_check(data["career_id"], data["stage"])
+    name = dream.display_name(data["career_id"], data.get("title"))
+    questions, ai_used = dream.skill_check(data["career_id"], data["stage"], name)
     return jsonify({"questions": questions, "ai_used": ai_used})
 
 
@@ -418,6 +419,7 @@ def dream_result():
     player = player_summary(stage, about, [], simple_intake=True)
     player["interests"] = {}
     chosen = guidance.career_entry(career_id, about, stage)
+    chosen["name"] = dream.display_name(career_id, data.get("title"))
     chosen["evidence_option"], chosen["evidence_type"] = "", "dream"
     profile = {"name": str(data.get("name", ""))[:40].strip(), "stage": stage, **player,
                "matches": [chosen], "chosen": chosen, "career_skills": quiz.CAREERS[career_id]["skills"],
@@ -515,18 +517,18 @@ def report_page(profile_id):
     job_search = pamphlet.safe_job_url(job_data.get("search_url")) or (
         "https://www.mycareersfuture.gov.sg/search?search=" + quote_plus(chosen["name"])
     )
+    roadmap = roadmap_for(profile)
+    show_start = roadmap["starting_point"] and not (chosen.get("pathway") or {}).get("requirement")
+    steps = ([roadmap["starting_point"]] if show_start else []) + list(roadmap["stages"])
+    skills = profile.get("career_skills") or quiz.CAREERS.get(chosen["id"], {}).get("skills", [])
     page = render_template(
-        "pamphlet.html", profile=profile, story=story, chosen=chosen,
+        "pamphlet.html", profile=profile, story=story, chosen=chosen, roadmap=roadmap,
+        steps=steps[:4], skills=skills,
         guidance_link=(
             "https://www.myskillsfuture.gov.sg/content/student/en/preu/help/user-guides.html"
             if profile.get("stage") == "student" else
             "https://www.life.gov.sg/guides/support-for-your-job-search/get-career-advice-and-coaching"
         ),
-        roadmap=roadmap_for(profile),
-        courses=pamphlet.courses_for(chosen) if chosen.get("category_id") not in {"health", "law", "security"} else [],
-        advert_tracks=pamphlet.advert_tracks(), catalogue=pamphlet.CATALOGUE,
-        contact=pamphlet.CONTACT, whatsapp=pamphlet.WHATSAPP,
-        jobs=[job for job in job_data.get("jobs", []) if pamphlet.safe_job_url(job.get("url"))][:6],
         job_search=job_search, pdf_url=url_for("report_pdf", profile_id=profile_id),
     )
     return Response(page, mimetype="text/html", headers={"Cache-Control": "private, no-store"})

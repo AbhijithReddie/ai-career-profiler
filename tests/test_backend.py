@@ -14,6 +14,7 @@ import ai_engine  # noqa: E402
 import db  # noqa: E402
 import jobs  # noqa: E402
 import dream  # noqa: E402
+import guidance  # noqa: E402
 import study  # noqa: E402
 import quiz  # noqa: E402
 import requests  # noqa: E402
@@ -176,7 +177,7 @@ def test_short_booth_is_repeatable_and_binds_the_result_to_the_original_profile(
     assert result["profile"]["career_skills"] == quiz.CAREERS[chosen["id"]]["skills"]
     assert result["analysis"]["ai_used"] and chosen["name"] in result["analysis"]["reveal_message"]
     pamphlet = client.get(f"/r/{result['profile_id']}").get_data(as_text=True)
-    assert "Sponsored learning options" in pamphlet
+    assert "bellstech" not in pamphlet.lower() and "Your next steps" in pamphlet
     assert "Overall fit" not in pamphlet and "Skills readiness" not in pamphlet
     neutral = [{**answer, "o": 4} for answer in payload["answers"]]
     match = client.post("/api/match", json={**payload, "answers": neutral}).get_json()
@@ -550,13 +551,13 @@ def test_report_link_opens_mobile_page_and_pdf():
     assert page.status_code == 200 and page.mimetype == "text/html"
     assert result["profile"]["chosen"]["name"] in page.get_data(as_text=True)
     html = page.get_data(as_text=True)
-    assert "report.pdf" in html and "BELLS Tech" in html and "Your learning roadmap" in html
-    assert "Download the two-page PDF" in html and "Don’t" in html
-    assert "https://bellstech.sg/course/" in html and "<script" not in html
+    assert "report.pdf" in html and "Your next steps" in html and "Skills to build" in html
+    assert "Download one-page PDF" in html and "Watch out" in html and html.count('class="steps"') == 1
+    assert "bellstech" not in html.lower() and "<script" not in html
     assert page.headers["Cache-Control"] == "private, no-store"
     pdf = client.get(path + "/report.pdf")
     assert pdf.status_code == 200 and pdf.mimetype == "application/pdf"
-    assert pdf.data.startswith(b"%PDF") and len(pdf.data) > 3000
+    assert pdf.data.startswith(b"%PDF") and len(pdf.data) > 3000 and pdf.data.count(b"/Type /Page\n") <= 1
     assert "attachment" in pdf.headers["Content-Disposition"]
 
 
@@ -770,7 +771,7 @@ def test_catalogue_names_are_broad_and_searchable():
     names = {career["id"]: career["name"] for career in data["careers"]}
     assert names["bank_officer"] == "Banker" and names["uniformed_officer"] == "Police Officer"
     doctor = next(career for career in data["careers"] if career["id"] == "doctor")
-    assert "cardiologist" in doctor["aliases"]
+    assert "MBBS" in doctor["aliases"] and "Cardiologist" in doctor["titles"]
     assert not any(word in name for name in names.values() for word in ["Relationship Manager", "Sub Inspector"])
 
 
@@ -799,3 +800,27 @@ def test_ai_skill_check_answers_are_validated():
     assert len(dream.clean_questions(good)) == 5
     bad = {"questions": [{**good["questions"][0], "answer": 7}] * 5}
     assert dream.clean_questions(bad) is None and dream.clean_questions({"questions": []}) is None
+
+
+def test_still_deciding_players_only_see_mainstream_careers():
+    rng = random.Random(7)
+    seen = set()
+    about = {"study": {"level": "finished", "completed": "degree", "field": "it_eng", "status": "early"}}
+    for _ in range(300):
+        answers = [{"q": item[0], "o": rng.randrange(len(item[4]))} for item in guidance.ITEMS]
+        seen.update(match["id"] for match in guidance.suggestions(answers, about, "early", [], guidance.ITEMS))
+    assert seen <= guidance.DISCOVER and "esports_player" not in seen and len(seen) > 20
+
+
+def test_dream_path_accepts_specific_job_titles(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    doctor = next(career for career in client.get("/api/careers").get_json()["careers"] if career["id"] == "doctor")
+    assert "Cardiologist" in doctor["titles"]
+    about = {"study": {**GRADUATE, "status": "fresher"}}
+    payload = {"flow": study.FLOW, "stage": "fresher", "about": about, "career_id": "doctor", "title": "Cardiologist"}
+    questions = client.post("/api/dream/quiz", json=payload).get_json()["questions"]
+    assert "Cardiologist" in questions[0]["question"]
+    result = client.post("/api/dream/result", json={**payload, "score": 0, "total": 0}).get_json()
+    assert result["profile"]["chosen"]["name"] == "Cardiologist" and result["profile"]["chosen"]["id"] == "doctor"
+    forged = client.post("/api/dream/result", json={**payload, "title": "Astronaut King", "score": 0, "total": 0})
+    assert forged.get_json()["profile"]["chosen"]["name"] == "Doctor"

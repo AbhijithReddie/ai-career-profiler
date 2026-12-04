@@ -69,7 +69,7 @@ function fakeBackend(overrides = {}) {
     }
     if (path === "/api/careers") {
       return reply({ categories: { health: "Healthcare", sports: "Sports" }, careers: [
-        { id: "doctor", name: "Doctor", emoji: "🩺", category: "health", aliases: ["cardiologist"] },
+        { id: "doctor", name: "Doctor", emoji: "🩺", category: "health", aliases: [], titles: ["Cardiologist"] },
         { id: "athlete", name: "Athlete / Sportsperson", emoji: "🏅", category: "sports", aliases: ["cricketer"] }] });
     }
     if (path === "/api/dream/quiz") {
@@ -170,8 +170,8 @@ describe("Career Orbit", () => {
     await user.click(screen.getByRole("button", { name: "Continue →" }));
     await user.click(await screen.findByRole("button", { name: /Yes, I have one in mind/ }));
     await user.type(await screen.findByLabelText("Which career?"), "cardio");
-    await user.click(await screen.findByRole("radio", { name: /Doctor/ }));
-    await user.click(screen.getByRole("button", { name: /Test-drive Doctor/ }));
+    await user.click(await screen.findByRole("radio", { name: /Cardiologist/ }));
+    await user.click(screen.getByRole("button", { name: /Test-drive Cardiologist/ }));
     await user.click(await screen.findByRole("button", { name: "Start the skill check" }));
     for (let i = 0; i < 5; i++) {
       await screen.findByRole("heading", { name: `Challenge ${i + 1} for doctor` });
@@ -180,9 +180,11 @@ describe("Career Orbit", () => {
     }
     expect(await screen.findByRole("heading", { name: "Strong start" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /See my roadmap/ }));
-    expect(await screen.findByRole("heading", { name: "How to get there" })).toBeInTheDocument();
-    expect(screen.getByText("Plan your subjects")).toBeInTheDocument();
-    expect(calls.find((c) => c.path === "/api/dream/result").body).toMatchObject({ career_id: "doctor", score: 4, total: 5 });
+    expect(await screen.findByRole("heading", { name: "Scan for your full plan" })).toBeInTheDocument();
+    expect(screen.getByText("Skill check 4/5 · Strong start")).toBeInTheDocument();
+    expect(calls.find((c) => c.path === "/api/dream/quiz").body).toMatchObject({ career_id: "doctor", title: "Cardiologist" });
+    expect(calls.find((c) => c.path === "/api/dream/result").body)
+      .toMatchObject({ career_id: "doctor", title: "Cardiologist", score: 4, total: 5 });
     expect(calls.some((c) => c.path === "/api/next")).toBe(false);
   });
 
@@ -201,11 +203,10 @@ describe("Career Orbit", () => {
     expect(screen.getByRole("link", { name: /Open career pamphlet/ })).toBeInTheDocument();
     const plan = within(screen.getByRole("region", { name: "Data Analyst" }));
     expect(plan.getByText(STORY.reveal_message)).toBeInTheDocument();
-    const skills = plan.getByRole("region", { name: "Primary skills" });
-    expect(within(skills).getByRole("listitem")).toHaveTextContent("SQL");
-    expect(within(skills).queryByRole("button")).not.toBeInTheDocument();
-    const qrHeading = plan.getByRole("heading", { name: "Scan for your full plan" });
-    expect(skills.compareDocumentPosition(qrHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // The booth screen stays short: the detail lives behind the QR code
+    expect(plan.queryByRole("region", { name: "Primary skills" })).not.toBeInTheDocument();
+    expect(plan.queryByRole("heading", { name: "How to get there" })).not.toBeInTheDocument();
+    expect(plan.getByRole("heading", { name: "Scan for your full plan" })).toBeInTheDocument();
     expect(calls.find((c) => c.path === "/api/match").body.about.study)
       .toMatchObject({ level: "finished", completed: "degree", field: "it_eng", status: "fresher" });
     await user.click(screen.getByRole("button", { name: "Back to Home" }));

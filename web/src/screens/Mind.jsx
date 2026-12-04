@@ -6,26 +6,40 @@ const POPULAR = ["doctor", "software_engineer", "athlete", "uniformed_officer", 
                  "teacher", "pilot", "data_scientist", "entrepreneur", "architect", "chef"];
 export const DREAM_STEPS = ["About you", "Your goal", "Skill check", "Your roadmap"];
 
-// Rank careers for a search: name matches first, then other names people use (cardiologist -> Doctor).
-export function searchCareers(careers, categories, query, category) {
-  const pool = category ? careers.filter((career) => career.category === category) : careers;
+// Every broad career plus the specific job titles under it (Cardiologist under Doctor, and so on)
+export function careerEntries(careers) {
+  const entries = [];
+  for (const career of careers) {
+    entries.push({ key: career.id, id: career.id, name: career.name, category: career.category, aliases: career.aliases });
+    for (const title of career.titles || []) {
+      entries.push({ key: `${career.id}|${title}`, id: career.id, title, name: title, parent: career.name,
+                     category: career.category, aliases: [] });
+    }
+  }
+  return entries;
+}
+
+// Rank careers for a search: name matches first, then other names people use (IPS -> Police Officer).
+export function searchCareers(entries, categories, query, category) {
+  const pool = category ? entries.filter((entry) => entry.category === category) : entries;
   const words = query.trim().toLowerCase();
   if (!words) {
     if (category) return pool.map((career) => ({ career }));
-    return POPULAR.map((id) => pool.find((career) => career.id === id)).filter(Boolean).map((career) => ({ career }));
+    return POPULAR.map((id) => pool.find((entry) => entry.key === id)).filter(Boolean).map((career) => ({ career }));
   }
   const ranked = [];
   for (const career of pool) {
     const name = career.name.toLowerCase();
     const alias = career.aliases.find((item) => item.toLowerCase().includes(words));
     let score = 0;
-    if (name.startsWith(words) || name.split(/[\s/]+/).some((part) => part.startsWith(words))) score = 3;
+    if (name.startsWith(words) || name.split(/[\s/()]+/).some((part) => part.startsWith(words))) score = 3;
     else if (name.includes(words)) score = 2;
+    else if ((career.parent || "").toLowerCase().includes(words)) score = 1.6;
     else if (alias) score = 1.5;
     else if ((categories[career.category] || "").toLowerCase().includes(words)) score = 1;
-    if (score) ranked.push({ career, score, alias: score === 1.5 ? alias : null });
+    if (score) ranked.push({ career, score: score + (career.title ? 0 : .1), alias: score === 1.5 ? alias : null });
   }
-  return ranked.sort((a, b) => b.score - a.score || a.career.name.localeCompare(b.career.name)).slice(0, 12);
+  return ranked.sort((a, b) => b.score - a.score || a.career.name.localeCompare(b.career.name)).slice(0, 30);
 }
 
 export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoadCatalogue }) {
@@ -33,7 +47,7 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
   const [open, setOpen] = useState(Boolean(game.dreamId));
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
-  const [picked, setPicked] = useState(game.dreamId);
+  const [picked, setPicked] = useState(game.dreamId ? (game.dreamTitle ? `${game.dreamId}|${game.dreamTitle}` : game.dreamId) : null);
   const search = useRef(null);
 
   useEffect(() => {
@@ -41,9 +55,10 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
     if (open) search.current?.focus({ preventScroll: true });
   }, [open]);   // eslint-disable-line react-hooks/exhaustive-deps
 
-  const results = useMemo(() => catalogue ? searchCareers(catalogue.careers, catalogue.categories, query, category) : [],
-                          [catalogue, query, category]);
-  const chosen = catalogue?.careers.find((career) => career.id === picked);
+  const entries = useMemo(() => catalogue ? careerEntries(catalogue.careers) : [], [catalogue]);
+  const results = useMemo(() => catalogue ? searchCareers(entries, catalogue.categories, query, category) : [],
+                          [catalogue, entries, query, category]);
+  const chosen = entries.find((entry) => entry.key === picked);
   const firstName = game.name ? `, ${game.name}` : "";
 
   return (
@@ -94,19 +109,20 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
             )}
             <div className="dream-grid" role="radiogroup" aria-label={t("Careers")}>
               {results.map(({ career, alias }) => (
-                <button type="button" key={career.id} role="radio" aria-checked={picked === career.id}
-                        className={`dream-card${picked === career.id ? " on" : ""}`} onClick={() => setPicked(career.id)}>
+                <button type="button" key={career.key} role="radio" aria-checked={picked === career.key}
+                        className={`dream-card${picked === career.key ? " on" : ""}`} onClick={() => setPicked(career.key)}>
                   <CareerPicture id={career.id} size={56} />
                   <span>
                     <strong>{t(career.name)}</strong>
-                    <small>{alias ? t("includes “{alias}”", { alias }) : t(catalogue.categories[career.category])}</small>
+                    <small>{alias ? t("includes “{alias}”", { alias }) : career.parent ? t(career.parent)
+                      : t(catalogue.categories[career.category])}</small>
                   </span>
                 </button>
               ))}
             </div>
             {chosen && (
               <div className="dream-cta reveal-in">
-                <button type="button" className="btn primary" disabled={busy} onClick={() => onDream(chosen.id)}>
+                <button type="button" className="btn primary" disabled={busy} onClick={() => onDream(chosen)}>
                   {t("Test-drive {career} →", { career: t(chosen.name) })}
                 </button>
               </div>
