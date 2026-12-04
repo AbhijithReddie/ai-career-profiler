@@ -30,9 +30,10 @@ export function QuestionPicture({ question }) {
 }
 
 // Progress pills at the top of every page, so players always know what comes next
-export function StepsBar({ active }) {
+const DISCOVER_STEPS = ["About you", "Questions", "Your match", "Your career plan"];
+
+export function StepsBar({ active, names = DISCOVER_STEPS }) {
   const { t } = useLanguage();
-  const names = ["About you", "Questions", "Your match", "Your career plan"];
   return (
     <ol className="steps" aria-label={t("Progress")}>
       {names.map((name, index) => (

@@ -35,7 +35,8 @@ export default function Reveal({ game, onConfirm, onNext }) {
         </div>
         <CareerScene scene="plan" lazy />
         {(career.evidence_option || career.reason) && (
-          <p className="booth-match-evidence">{t(career.evidence_option || career.reason)}</p>
+          <p className="booth-match-evidence">{career.evidence_option
+            ? t("Because you chose: “{choice}”", { choice: t(career.evidence_option) }) : t(career.reason)}</p>
         )}
         {career.pathway && (
           <div className="booth-pathway">

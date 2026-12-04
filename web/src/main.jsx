@@ -12,6 +12,7 @@ import "./styles.css";
 import "./journey.css";
 import "./stories/illustration.css";
 import "./booth.css";
+import "./paths.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

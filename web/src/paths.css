@@ -1,0 +1,182 @@
+/* Life stages, "career in mind?", the Dream Path skill check and the roadmap timeline. */
+
+/* ---------- Life stage cards ---------- */
+.life-stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px; }
+.life-stage {
+  display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 12px 14px; text-align: start;
+  border: 1.5px solid #ddd2f0; border-radius: 16px; background: #fffffff0; color: #211852;
+  font: inherit; cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s, opacity .15s;
+}
+.life-stage:hover { border-color: #8b72d6; transform: translateY(-1px); box-shadow: 0 8px 20px #4d35b81a; }
+.life-stage:focus-visible { outline: 3px solid #4d35b8; outline-offset: 2px; }
+.life-stage.on { border-color: #5a3fc2; background: #efe8ff; box-shadow: 0 0 0 3px #5a3fc226; }
+.life-stage.dim { opacity: .62; }
+.life-stage-icon {
+  flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: 13px;
+  background: linear-gradient(145deg, #efe7ff, #e1f5f6); font-size: 1.4rem;
+}
+.life-stage.on .life-stage-icon { background: #fff; }
+.life-stage-text { display: grid; gap: 1px; min-width: 0; }
+.life-stage-text strong { font-size: 1rem; line-height: 1.25; }
+.life-stage-text small { color: #5d5072; font-size: .8rem; line-height: 1.3; }
+.form-hint { margin: 8px 0 0; color: #5d5072; font-size: .86rem; text-align: center; }
+.study-form .btn.primary:disabled { opacity: .45; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-in { animation: reveal-in .28s ease-out both; }
+  @keyframes reveal-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- Career in mind? ---------- */
+.page.page-mind, .page.page-dream { max-width: 980px; }
+.mind {
+  padding: clamp(18px, 4vw, 44px); border: 1px solid #e2d9f3; border-radius: 26px;
+  background: linear-gradient(130deg, #ebe4fb, #f7f1fc 52%, #e5f5f7);
+}
+.mind-head { text-align: center; max-width: 640px; margin: 0 auto 22px; }
+.mind-head h1 {
+  margin: .2em 0 .35em; color: #211852; font: 700 clamp(1.8rem, 4vw, 3rem)/1.08 var(--font-display);
+  letter-spacing: -.04em; text-wrap: balance;
+}
+.mind-head p { color: #4a3f5e; font-size: 1.05rem; }
+.mind-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.mind-choice {
+  display: grid; justify-items: start; align-content: start; gap: 4px; padding: 20px 22px; text-align: start; cursor: pointer;
+  border: 1.5px solid #ddd2f0; border-radius: 20px; background: #fff; color: #211852; font: inherit;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.mind-choice:hover:not(:disabled) { border-color: #8b72d6; transform: translateY(-2px); box-shadow: 0 12px 26px #4d35b81f; }
+.mind-choice:focus-visible { outline: 3px solid #4d35b8; outline-offset: 2px; }
+.mind-choice.on { border-color: #5a3fc2; background: #efe8ff; box-shadow: 0 0 0 3px #5a3fc226; }
+.mind-icon { font-size: 1.9rem; margin-bottom: 4px; }
+.mind-choice strong { font: 700 1.2rem/1.2 var(--font-display); }
+.mind-choice small { color: #5d5072; font-size: .9rem; }
+
+.dream-picker { margin-top: 22px; padding: 18px; border-radius: 20px; background: #fffffff2; border: 1px solid #e2d9f3; }
+.dream-search { display: grid; gap: 6px; font-weight: 700; color: #211852; }
+.dream-search .input { min-height: 50px; font-size: 1.05rem; font-weight: 500; border-radius: 14px; background: #fff; border: 1.5px solid #ddd2f0; }
+.dream-search .input:focus { outline: 3px solid #5a3fc240; border-color: #5a3fc2; }
+.category-chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 6px; scrollbar-width: thin; }
+.category-chips button {
+  flex: none; padding: 6px 12px; border: 1px solid #ddd2f0; border-radius: 999px; background: #fff;
+  color: #4a3f5e; font: inherit; font-size: .84rem; cursor: pointer;
+}
+.category-chips button.on { background: #4d35b8; border-color: #4d35b8; color: #fff; }
+.dream-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 10px; margin-top: 10px; }
+.dream-card {
+  display: flex; align-items: center; gap: 11px; padding: 9px 11px; text-align: start; cursor: pointer;
+  border: 1.5px solid #e6def4; border-radius: 15px; background: #fff; color: #211852; font: inherit;
+  transition: border-color .15s, background .15s;
+}
+.dream-card:hover { border-color: #8b72d6; }
+.dream-card.on { border-color: #5a3fc2; background: #efe8ff; box-shadow: 0 0 0 3px #5a3fc226; }
+.dream-card .career-picture { flex: none; border-radius: 12px; }
+.dream-card span { display: grid; min-width: 0; }
+.dream-card strong { font-size: .95rem; line-height: 1.25; }
+.dream-card small { color: #6a5d80; font-size: .76rem; line-height: 1.3; }
+.dream-cta { position: sticky; bottom: 12px; display: flex; justify-content: center; margin-top: 16px; }
+.dream-cta .btn { min-height: 52px; padding: 0 28px; border-radius: 999px; font-size: 1.05rem; box-shadow: 0 8px 22px #4d35b840; }
+.dream-cta .btn:disabled { opacity: .55; box-shadow: none; }
+
+/* ---------- Dream Path skill check ---------- */
+.dream-stage {
+  max-width: 720px; width: 100%; margin: 12px auto 0; padding: clamp(20px, 4vw, 40px); text-align: center;
+  border: 1px solid #ded5f8; border-radius: 30px; color: #211852;
+  background: linear-gradient(145deg, #fff 45%, #f5f1ff); box-shadow: 0 18px 54px #34237712;
+}
+.dream-stage h1 { margin: .15em auto .4em; font: 700 clamp(2rem, 5vw, 3.4rem)/1.04 var(--font-display); letter-spacing: -.045em; text-wrap: balance; }
+.dream-lead { max-width: 52ch; margin: 0 auto 18px; font-size: 1.06rem; line-height: 1.55; color: #3c3152; }
+.dream-hero-art { position: relative; width: min(100%, 240px); margin: 0 auto 10px; display: grid; place-items: center; }
+.dream-hero-art img { border-radius: 22px; box-shadow: 0 12px 30px #5944a733; }
+.dream-hero-art .spark { position: absolute; color: #6543ba; font-size: 1.4rem; }
+.dream-hero-art .s1 { top: 6%; left: -4%; } .dream-hero-art .s2 { top: 26%; right: -6%; color: #237c87; }
+.dream-hero-art .s3 { bottom: 2%; left: 4%; font-size: .9rem; }
+.dream-perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.dream-perks li { display: flex; gap: 6px; align-items: center; padding: 7px 13px; border-radius: 999px; background: #efe8ff; font-size: .9rem; font-weight: 600; }
+.dream-stage .booth-match-actions { justify-content: center; }
+
+.dream-play { text-align: start; }
+.dream-play-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.dream-play-top .career-picture { border-radius: 12px; }
+.dream-dots { display: flex; gap: 6px; flex: 1; }
+.dream-dots .dot { flex: 1; max-width: 56px; height: 8px; border-radius: 99px; background: #e4dcf3; transition: background .2s; }
+.dream-dots .dot.now { background: #a996e6; }
+.dream-dots .dot.right { background: #2f9e6b; }
+.dream-dots .dot.wrong { background: #d06a7c; }
+.streak { font-size: .86rem; font-weight: 700; color: #5d5072; white-space: nowrap; }
+.streak.hot { color: #b4451f; }
+.dream-play h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.25; letter-spacing: -.02em; margin: .6em 0 .8em; }
+.dream-options { display: grid; gap: 10px; }
+.dream-option {
+  display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 14px; text-align: start; cursor: pointer;
+  border: 1.5px solid #e1d8f1; border-radius: 16px; background: #fff; color: #211852; font: inherit; font-size: 1rem;
+  transition: border-color .15s, background .15s, opacity .15s, transform .15s;
+}
+.dream-option:hover:not(:disabled) { border-color: #8b72d6; transform: translateX(2px); }
+.dream-option:disabled { cursor: default; }
+.dream-option .choice-letter {
+  flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px;
+  background: #efe8ff; font-weight: 700; font-size: .85rem;
+}
+.dream-option .mark { margin-inline-start: auto; font-weight: 800; font-size: 1.1rem; }
+.dream-option.right { border-color: #2f9e6b; background: #e7f7ee; }
+.dream-option.right .choice-letter { background: #2f9e6b; color: #fff; }
+.dream-option.wrong { border-color: #d06a7c; background: #fdecef; }
+.dream-option.wrong .choice-letter { background: #d06a7c; color: #fff; }
+.dream-option.faded { opacity: .55; }
+.dream-feedback { margin-top: 14px; padding: 14px 16px; border-radius: 16px; display: grid; gap: 6px; }
+.dream-feedback.right { background: #e7f7ee; }
+.dream-feedback.wrong { background: #fff3e6; }
+.dream-feedback p { margin: 0; color: #3c3152; }
+.dream-feedback .btn { justify-self: end; min-height: 46px; padding: 0 22px; border-radius: 999px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dream-feedback { animation: reveal-in .25s ease-out both; }
+  .dream-option.right { animation: pop .3s ease-out; }
+  @keyframes pop { 50% { transform: scale(1.02); } }
+}
+
+.score-ring {
+  width: 150px; height: 150px; margin: 0 auto 10px; display: grid; place-items: center; border-radius: 50%;
+  background: conic-gradient(#5a3fc2 var(--share), #e6def6 0);
+}
+.score-ring > div { width: 118px; height: 118px; border-radius: 50%; background: #fff; display: grid; place-items: center; grid-auto-flow: column; align-content: center; }
+.score-ring strong { font: 700 3rem/1 var(--font-display); }
+.score-ring span { font-size: 1.2rem; color: #6a5d80; align-self: end; padding-bottom: 6px; }
+.score-recap { max-width: 520px; margin: 0 auto 20px; padding: 0; list-style: none; display: grid; gap: 6px; text-align: start; }
+.score-recap li { display: flex; gap: 10px; padding: 8px 12px; border-radius: 12px; background: #f7f3ff; font-size: .9rem; line-height: 1.35; }
+.score-recap li span { font-weight: 800; }
+.score-recap li.right span { color: #2f9e6b; }
+.score-recap li.wrong span { color: #c2536a; }
+
+/* ---------- Plan: readiness, roadmap, nearby careers ---------- */
+.readiness { display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: .92rem; background: #fff; }
+.readiness.level-3 { color: #1f7a50; } .readiness.level-2 { color: #4d35b8; } .readiness.level-1 { color: #a2531c; }
+.roadmap { text-align: start; margin: 8px 0 18px; }
+.roadmap h2, .nearby h2 { font: 700 1.35rem/1.2 var(--font-display); margin: 0 0 12px; }
+.roadmap ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.roadmap li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; position: relative; padding-bottom: 16px; }
+.roadmap li:not(:last-child)::before {
+  content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: #ddd2f0;
+}
+.roadmap-step {
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
+  background: #4d35b8; color: #fff; font-weight: 800;
+}
+.roadmap li:first-child .roadmap-step { background: linear-gradient(145deg, #6a4fd6, #2a9aa6); box-shadow: 0 0 0 5px #6a4fd622; }
+.roadmap h3 { margin: 6px 0 3px; font-size: 1.05rem; }
+.roadmap p { margin: 0; color: #3c3152; line-height: 1.5; }
+.roadmap-tips { display: grid; gap: 6px; padding: 12px 14px; border-radius: 14px; background: #f7f3ff; }
+.roadmap-tips p { margin: 0; }
+.nearby { text-align: start; margin: 0 0 16px; padding: 14px 16px; border: 1px solid #ded5f8; border-radius: 16px; }
+.nearby h2 { font-size: 1.1rem; margin-bottom: 2px; }
+.nearby p { margin: 0 0 10px; color: #5d5072; font-size: .9rem; }
+.nearby ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.nearby li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; background: #f4f0fc; font-weight: 600; font-size: .9rem; }
+.nearby li .career-picture { border-radius: 50%; }
+
+@media (max-width: 540px) {
+  .life-stage { min-height: 64px; }
+  .dream-grid { grid-template-columns: 1fr 1fr; }
+  .dream-card { flex-direction: column; text-align: center; }
+  .streak { display: none; }
+}

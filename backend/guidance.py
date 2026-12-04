@@ -9,6 +9,8 @@ REVEAL_FLOW = "booth-v4"
 LEGACY_FLOW = "booth-v2"
 STAGE_EDUCATION = ("degree", "postgrad")
 STAGE_CHOICES = {"student": "Student", "fresher": "Fresher", "working": "Working professional"}
+STAGE_LABELS = {**STAGE_CHOICES, "fresher": "Fresh graduate", "early": "Early-career professional",
+                "experienced": "Experienced professional"}
 EDUCATION_ONLY = "education_only"
 
 # Interests, recent behaviour and preferred work are different signals. The playful
@@ -133,9 +135,9 @@ ITEMS = current_items(include_sports=True)
 
 
 def items_for(flow):
-    if flow == study.FLOW:
+    if flow in study.SPORTS_FLOWS:
         return ITEMS
-    if flow in (*study.FLOWS[1:], FLOW, REVEAL_FLOW):
+    if flow in (*study.FLOWS, FLOW, REVEAL_FLOW):
         return PRE_SPORTS_ITEMS
     if flow == LEGACY_FLOW:
         return LEGACY_ITEMS
@@ -193,6 +195,29 @@ ROLE_TESTS = {
 }
 
 
+# Careers suggested to players who are still deciding: well-known, mainstream careers only.
+# Every catalogue career (and many more specific titles) can still be searched for on the Dream Path.
+DISCOVER = {
+    "software_engineer", "ai_engineer", "data_scientist", "data_analyst", "data_engineer", "cybersecurity",
+    "cloud_engineer", "devops_engineer", "web_developer", "mobile_developer", "game_developer", "network_engineer",
+    "qa_engineer", "ux_designer", "product_manager", "business_analyst", "consultant", "entrepreneur",
+    "hr_specialist", "operations_manager", "project_manager", "sales", "digital_marketer", "brand_manager",
+    "financial_analyst", "accountant", "bank_officer", "actuary", "financial_planner",
+    "doctor", "nurse", "dentist", "pharmacist", "physiotherapist", "counsellor", "vet", "dietitian",
+    "lawyer", "civil_servant", "policy_analyst", "uniformed_officer", "military_officer", "firefighter",
+    "teacher", "lecturer", "social_worker", "journalist", "content_creator", "copywriter", "graphic_designer",
+    "illustrator", "fashion_designer", "interior_designer", "architect", "civil_engineer", "construction_manager",
+    "mechanical_engineer", "electrical_engineer", "semiconductor_engineer", "chemical_engineer",
+    "aerospace_engineer", "biomedical_engineer", "research_scientist", "biomedical_scientist", "sustainability",
+    "chef", "hospitality_manager", "pilot", "logistics_manager", "athlete",
+}
+
+
+STUDY_FIELDS = {"it_eng": {"it_eng"}, "engineering": {"it_eng"}, "science_health": {"science_health"},
+                "maths": {"it_eng", "business"}, "business": {"business"}, "arts_media": {"arts_media"},
+                "humanities": {"humanities"}}
+
+
 def suggestions(answers, about, stage, skills, items, *, extended_pathways=False):
     education = about.get("study")
     totals = dict.fromkeys(quiz.TRAITS, 0)
@@ -223,6 +248,8 @@ def suggestions(answers, about, stage, skills, items, *, extended_pathways=False
     training = preference(answers)
     ranks = []
     for id_, career in quiz.CAREERS.items():
+        if id_ not in DISCOVER:
+            continue
         career_traits = career["traits"]
         if items is ITEMS and id_ == "athlete":
             if not athlete_evidence:
@@ -230,6 +257,9 @@ def suggestions(answers, about, stage, skills, items, *, extended_pathways=False
             career_traits = {**career_traits, "sport": 3}
         alignment = quiz.cosine(totals, career_traits, traits=match_traits)
         score = alignment
+        if (stage != "student" and education is not None
+                and STUDY_FIELDS.get(education.get("field"), set()) & set(career["path_fields"])):
+            score += .07    # graduates and working players lean on the field they studied or work in
         if education is None:
             kind, fields = quiz.CAREER_PATHS[id_]
             have, _ = quiz.skill_gap(id_, skills)
@@ -253,23 +283,30 @@ def suggestions(answers, about, stage, skills, items, *, extended_pathways=False
     past_experience = experience_ids(items)
     for id_ in picked:
         career = quiz.CAREERS[id_]
-        category = career["category"]
-        entry = {"id": id_, "name": career["name"], "emoji": career["emoji"],
-                 "category": quiz.CATEGORIES[category], "category_id": category}
-        if education is not None and extended_pathways:
-            entry["pathway"] = study.extended_pathway_for(id_, career["name"], category, education)
-        elif education is not None:
-            entry["pathway"] = study.pathway_for(id_, education)
-        level = study.profile_education(education)["level"] if education is not None else quiz.EDUCATION[about["education"]]
-        route = roadmap_for({"chosen": entry, "stage": stage, "stage_label": "Student" if stage == "student" else "",
-                             "education": {"level": level}})
+        entry = career_entry(id_, about, stage, extended_pathways=extended_pathways)
         relevant = (sport_signal if id_ == "athlete" and athlete_evidence else
                     max(signals, key=lambda signal: quiz.cosine(signal[2], career["traits"]) * signal[3], default=None))
         entry["evidence_option"] = relevant[1] if relevant and quiz.cosine(relevant[2], career["traits"]) >= .45 else ""
         entry["evidence_type"] = "experience" if entry["evidence_option"] and relevant[0] in past_experience else "preference"
-        milestone = route["starting_point"] or route["stages"][0]
-        entry["check_title"], entry["check_detail"] = milestone
-        entry["try_next"] = ROLE_TESTS.get(id_) or QUICK_TESTS.get(
-            category, "Read two local role descriptions, then ask someone in the field what a typical week looks like.")
         result.append(entry)
     return result
+
+
+def career_entry(id_, about, stage, *, extended_pathways=True):
+    """A career card with its pathway check, first milestone and a quick way to test interest."""
+    education = about.get("study")
+    career = quiz.CAREERS[id_]
+    category = career["category"]
+    entry = {"id": id_, "name": career["name"], "emoji": career["emoji"],
+             "category": quiz.CATEGORIES[category], "category_id": category}
+    if education is not None and extended_pathways:
+        entry["pathway"] = study.extended_pathway_for(id_, career["name"], category, education)
+    elif education is not None:
+        entry["pathway"] = study.pathway_for(id_, education)
+    level = study.profile_education(education)["level"] if education is not None else quiz.EDUCATION[about["education"]]
+    route = roadmap_for({"chosen": entry, "stage": stage, "stage_label": "Student" if stage == "student" else "",
+                         "education": {"level": level}})
+    entry["check_title"], entry["check_detail"] = route["starting_point"] or route["stages"][0]
+    entry["try_next"] = ROLE_TESTS.get(id_) or QUICK_TESTS.get(
+        category, "Read two local role descriptions, then ask someone in the field what a typical week looks like.")
+    return entry

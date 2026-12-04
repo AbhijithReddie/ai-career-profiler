@@ -1,11 +1,23 @@
 // The game's state in one place, so it can be saved and restored after a refresh.
 
-export const EMPTY_FORM = { level: null, track: null, year: null, field: null, subjects: [], completed: null,
-                            status: null, programme: "" };
+export const EMPTY_FORM = { who: null, level: null, track: null, year: null, field: null, subjects: [], completed: null,
+                            status: null, programme: "", role: "" };
+
+// Life stages shown as cards on the About page. Students pick a study level next;
+// graduates and working players pick their highest qualification.
+export const LIFE_STAGES = [
+  { id: "school", icon: "🎒", title: "School student", detail: "Class 10, Class 12, secondary or pre-university",
+    levels: ["secondary", "preu"] },
+  { id: "college", icon: "🎓", title: "College student", detail: "Diploma, ITE, undergraduate or postgraduate",
+    levels: ["poly", "ite", "ug", "pg"] },
+  { id: "fresher", icon: "🚀", title: "Fresh graduate", detail: "Finished studying and looking for a first job" },
+  { id: "early", icon: "🌱", title: "Early career", detail: "Working for up to 3 years" },
+  { id: "experienced", icon: "💼", title: "Experienced", detail: "3+ years of work, maybe ready for a change" },
+];
 
 export const START = {
-  flow: "booth-v8",
-  page: "welcome",        // welcome | boarding | about | quiz | matching | reveal | result
+  flow: "booth-v9",
+  page: "welcome",        // welcome | boarding | about | mind | dream | quiz | matching | reveal | result
   name: "",
   stage: null,
   aboutOptions: null,
@@ -17,6 +29,11 @@ export const START = {
   guess: 0,
   chosenId: null,
   result: null,
+  mode: null,             // "dream" when the player already has a career in mind, "discover" otherwise
+  dreamId: null,          // the career they have in mind
+  dreamTitle: null,       // a specific job title under that career, e.g. Cardiologist under Doctor
+  dreamName: "",
+  dream: null,            // skill check: { questions, picks, ai_used } or { skipped: true }
 };
 
 // ---------- Saving progress for this browser tab ----------
@@ -42,6 +59,8 @@ export function loadGame() {
     if (game.page === "about" && !game.aboutOptions) game.page = "welcome";
     if (game.page === "reveal" && !game.match) game.page = game.answers.length ? "matching" : "welcome";
     if (game.page === "result" && !game.chosenId) game.page = "welcome";
+    if (game.page === "mind" && !game.about) game.page = game.aboutOptions ? "about" : "welcome";
+    if (game.page === "dream" && !game.dreamId) game.page = game.about ? "mind" : "welcome";
     return game;
   } catch {
     return START;

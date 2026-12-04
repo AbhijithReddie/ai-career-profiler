@@ -439,38 +439,6 @@
       ]
     ]
   },
-  "instructional_designer": {
-    "stages": [
-      [
-        "Diagnose the learning need",
-        "Interview a stakeholder and define the real performance gap. Separate knowledge and practice needs from policy, process or tooling problems."
-      ],
-      [
-        "Design a course blueprint",
-        "Write measurable outcomes and map them to practice and assessments. Build accessible materials appropriate for adult, school or workforce learners."
-      ],
-      [
-        "Prototype and test",
-        "Build a short module in an authoring tool or LMS, with feedback and accessibility checks. Pilot the module and revise it using learner evidence."
-      ],
-      [
-        "Show the design decisions",
-        "Document your needs analysis, storyboard, assessment and iteration. Compare curriculum, e-learning and training designer vacancies before targeting a role."
-      ]
-    ],
-    "do": "Use the SkillsFuture framework to understand related roles and choose training that fits your target.",
-    "dont": "Do not treat uploading content to an LMS or adding animations as a substitute for learning design.",
-    "sources": [
-      [
-        "SkillsFuture Training and Adult Education",
-        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/sfw_tae_booklet_20181101_finalv01.pdf"
-      ],
-      [
-        "MySkillsFuture Learning Technology Designer",
-        "https://www.myskillsfuture.gov.sg/content/portal/en/industry-insights/industry-detail/occupation-listing/occupation-detail.Learning-Technology-Designer-120379.html"
-      ]
-    ]
-  },
   "lawyer": {
     "stages": [
       [

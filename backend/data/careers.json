@@ -124,7 +124,7 @@
   },
   {
    "id": "cybersecurity",
-   "name": "Cybersecurity Analyst",
+   "name": "Cybersecurity Specialist",
    "emoji": "🛡️",
    "category": "tech",
    "traits": {
@@ -173,7 +173,7 @@
   },
   {
    "id": "ux_designer",
-   "name": "UX / UI Designer",
+   "name": "UI / UX Designer",
    "emoji": "🎨",
    "category": "design",
    "traits": {
@@ -302,7 +302,7 @@
   },
   {
    "id": "entrepreneur",
-   "name": "Startup Founder",
+   "name": "Entrepreneur",
    "emoji": "🚀",
    "category": "business",
    "traits": {
@@ -353,7 +353,7 @@
   },
   {
    "id": "sales",
-   "name": "Sales / Business Development",
+   "name": "Sales Executive",
    "emoji": "🤝",
    "category": "marketing",
    "traits": {
@@ -402,7 +402,7 @@
   },
   {
    "id": "accountant",
-   "name": "Accountant / Auditor",
+   "name": "Accountant",
    "emoji": "🧾",
    "category": "finance",
    "traits": {
@@ -425,7 +425,7 @@
   },
   {
    "id": "hr_specialist",
-   "name": "HR / Talent Specialist",
+   "name": "HR Professional",
    "emoji": "🧑‍🤝‍🧑",
    "category": "business",
    "traits": {
@@ -480,7 +480,7 @@
   },
   {
    "id": "counsellor",
-   "name": "Counsellor / Psychologist",
+   "name": "Psychologist / Counsellor",
    "emoji": "💬",
    "category": "social",
    "traits": {
@@ -631,7 +631,7 @@
   },
   {
    "id": "content_creator",
-   "name": "Content Creator / Video Producer",
+   "name": "Content Creator",
    "emoji": "🎬",
    "category": "media",
    "traits": {
@@ -681,7 +681,7 @@
   },
   {
    "id": "civil_engineer",
-   "name": "Civil / Structural Engineer",
+   "name": "Civil Engineer",
    "emoji": "🏗️",
    "category": "built",
    "traits": {
@@ -707,7 +707,7 @@
   },
   {
    "id": "mechanical_engineer",
-   "name": "Mechanical / Robotics Engineer",
+   "name": "Mechanical Engineer",
    "emoji": "⚙️",
    "category": "engineering",
    "traits": {
@@ -732,7 +732,7 @@
   },
   {
    "id": "semiconductor_engineer",
-   "name": "Electronics / Semiconductor Engineer",
+   "name": "Electronics Engineer",
    "emoji": "🔌",
    "category": "engineering",
    "traits": {
@@ -757,7 +757,7 @@
   },
   {
    "id": "research_scientist",
-   "name": "Research Scientist / Biotech",
+   "name": "Research Scientist",
    "emoji": "🔬",
    "category": "science",
    "traits": {
@@ -781,7 +781,7 @@
   },
   {
    "id": "sustainability",
-   "name": "Sustainability / Environmental Specialist",
+   "name": "Environmental Specialist",
    "emoji": "🌿",
    "category": "environment",
    "traits": {
@@ -829,7 +829,7 @@
   },
   {
    "id": "hospitality_manager",
-   "name": "Hotel & Hospitality Manager",
+   "name": "Hotel Manager",
    "emoji": "🏨",
    "category": "hospitality",
    "traits": {
@@ -903,7 +903,7 @@
   },
   {
    "id": "uniformed_officer",
-   "name": "Police / Uniformed Services Officer",
+   "name": "Police Officer",
    "emoji": "🚓",
    "category": "security",
    "traits": {
@@ -926,7 +926,7 @@
   },
   {
    "id": "fitness_coach",
-   "name": "Sports Coach / Fitness Trainer",
+   "name": "Fitness Trainer / Coach",
    "emoji": "🏋️",
    "category": "sports",
    "traits": {
@@ -950,7 +950,7 @@
   },
   {
    "id": "logistics_manager",
-   "name": "Logistics / Supply Chain Manager",
+   "name": "Logistics Manager",
    "emoji": "🚢",
    "category": "transport",
    "traits": {
@@ -1165,7 +1165,7 @@
   },
   {
    "id": "qa_engineer",
-   "name": "Software Tester / QA Engineer",
+   "name": "Software Tester",
    "emoji": "🐞",
    "category": "tech",
    "traits": {
@@ -1186,54 +1186,6 @@
     "it_eng"
    ],
    "route": "An IT course or self-study in testing tools; a common first step into tech."
-  },
-  {
-   "id": "blockchain_developer",
-   "name": "Blockchain Developer",
-   "emoji": "⛓️",
-   "category": "tech",
-   "traits": {
-    "tech": 3,
-    "analytic": 2
-   },
-   "skills": [
-    "Solidity",
-    "Cryptography",
-    "JavaScript",
-    "Smart Contracts",
-    "Security"
-   ],
-   "search": "blockchain developer",
-   "path_type": "bridge",
-   "path_fields": [
-    "it_eng"
-   ],
-   "route": "Strong programming foundations first, then blockchain courses and open-source projects."
-  },
-  {
-   "id": "it_project_manager",
-   "name": "IT Project Manager",
-   "emoji": "🗂️",
-   "category": "tech",
-   "traits": {
-    "lead": 2,
-    "order": 3,
-    "tech": 1
-   },
-   "skills": [
-    "Project Management",
-    "Agile",
-    "Stakeholder Management",
-    "Budgeting",
-    "Communication"
-   ],
-   "search": "IT project manager",
-   "path_type": "bridge",
-   "path_fields": [
-    "it_eng",
-    "business"
-   ],
-   "route": "Usually reached after a few years in tech or business roles, plus PMP or Scrum certification."
   },
   {
    "id": "database_admin",
@@ -1261,7 +1213,7 @@
   },
   {
    "id": "illustrator",
-   "name": "Illustrator / Animator",
+   "name": "Animator / Illustrator",
    "emoji": "✏️",
    "category": "design",
    "traits": {
@@ -1377,31 +1329,8 @@
    "route": "Self-taught or a media course, plus a showreel of edited work."
   },
   {
-   "id": "motion_designer",
-   "name": "Motion Graphics Designer",
-   "emoji": "🌀",
-   "category": "design",
-   "traits": {
-    "creative": 3,
-    "tech": 1
-   },
-   "skills": [
-    "After Effects",
-    "Animation",
-    "Typography",
-    "3D Basics",
-    "Storyboarding"
-   ],
-   "search": "motion designer",
-   "path_type": "open",
-   "path_fields": [
-    "arts_media"
-   ],
-   "route": "A design or animation course and a showreel; the tools can be self-learnt."
-  },
-  {
    "id": "musician",
-   "name": "Musician / Music Producer",
+   "name": "Musician",
    "emoji": "🎵",
    "category": "design",
    "traits": {
@@ -1425,7 +1354,7 @@
   },
   {
    "id": "performer",
-   "name": "Actor / Performer",
+   "name": "Actor",
    "emoji": "🎭",
    "category": "design",
    "traits": {
@@ -1449,7 +1378,7 @@
   },
   {
    "id": "product_designer",
-   "name": "Industrial / Product Designer",
+   "name": "Product Designer",
    "emoji": "🧩",
    "category": "design",
    "traits": {
@@ -1474,7 +1403,7 @@
   },
   {
    "id": "copywriter",
-   "name": "Copywriter",
+   "name": "Writer / Copywriter",
    "emoji": "✍️",
    "category": "media",
    "traits": {
@@ -1499,7 +1428,7 @@
   },
   {
    "id": "editor",
-   "name": "Editor / Publisher",
+   "name": "Editor",
    "emoji": "📚",
    "category": "media",
    "traits": {
@@ -1523,7 +1452,7 @@
   },
   {
    "id": "pr_specialist",
-   "name": "Public Relations Specialist",
+   "name": "PR Specialist",
    "emoji": "📣",
    "category": "media",
    "traits": {
@@ -1574,7 +1503,7 @@
   },
   {
    "id": "broadcaster",
-   "name": "TV / Radio Presenter",
+   "name": "News Anchor / Presenter",
    "emoji": "🎙️",
    "category": "media",
    "traits": {
@@ -1599,7 +1528,7 @@
   },
   {
    "id": "translator",
-   "name": "Translator / Interpreter",
+   "name": "Translator",
    "emoji": "🌏",
    "category": "media",
    "traits": {
@@ -1620,32 +1549,6 @@
     "humanities"
    ],
    "route": "Fluency in two or more languages plus a translation course or certification."
-  },
-  {
-   "id": "technical_writer",
-   "name": "Technical Writer",
-   "emoji": "📝",
-   "category": "media",
-   "traits": {
-    "words": 3,
-    "tech": 1,
-    "order": 1
-   },
-   "skills": [
-    "Technical Writing",
-    "Documentation",
-    "Research",
-    "Editing",
-    "Software Tools"
-   ],
-   "search": "technical writer",
-   "path_type": "open",
-   "path_fields": [
-    "it_eng",
-    "humanities",
-    "arts_media"
-   ],
-   "route": "A writing or technical background, plus samples of clear guides and documentation."
   },
   {
    "id": "operations_manager",
@@ -1697,7 +1600,7 @@
   },
   {
    "id": "admin_executive",
-   "name": "Administrative Executive",
+   "name": "Office Administrator",
    "emoji": "🗃️",
    "category": "business",
    "traits": {
@@ -1720,7 +1623,7 @@
   },
   {
    "id": "customer_success",
-   "name": "Customer Success Manager",
+   "name": "Customer Service Manager",
    "emoji": "💬",
    "category": "business",
    "traits": {
@@ -1744,7 +1647,7 @@
   },
   {
    "id": "procurement",
-   "name": "Procurement / Purchasing Specialist",
+   "name": "Purchasing Officer",
    "emoji": "🧾",
    "category": "business",
    "traits": {
@@ -1792,7 +1695,7 @@
   },
   {
    "id": "risk_compliance",
-   "name": "Risk & Compliance Officer",
+   "name": "Compliance Officer",
    "emoji": "🛡️",
    "category": "business",
    "traits": {
@@ -1813,55 +1716,6 @@
     "humanities"
    ],
    "route": "A business, finance or law degree, often starting in banks or audit firms."
-  },
-  {
-   "id": "recruiter",
-   "name": "Recruiter",
-   "emoji": "🧲",
-   "category": "business",
-   "traits": {
-    "people": 3,
-    "words": 1,
-    "lead": 1
-   },
-   "skills": [
-    "Interviewing",
-    "Sourcing",
-    "Communication",
-    "Negotiation",
-    "LinkedIn"
-   ],
-   "search": "recruiter",
-   "path_type": "open",
-   "path_fields": [
-    "business",
-    "humanities"
-   ],
-   "route": "Any degree; recruitment agencies hire and train fresh graduates."
-  },
-  {
-   "id": "investment_banker",
-   "name": "Investment Banker",
-   "emoji": "🏦",
-   "category": "finance",
-   "traits": {
-    "analytic": 3,
-    "lead": 1,
-    "order": 1
-   },
-   "skills": [
-    "Financial Modelling",
-    "Valuation",
-    "Excel",
-    "Negotiation",
-    "Presentation"
-   ],
-   "search": "investment banking",
-   "path_type": "bridge",
-   "path_fields": [
-    "business"
-   ],
-   "route": "A strong finance, economics or business degree and competitive internships."
   },
   {
    "id": "actuary",
@@ -1890,7 +1744,7 @@
   },
   {
    "id": "financial_planner",
-   "name": "Financial Planner",
+   "name": "Financial Advisor",
    "emoji": "💰",
    "category": "finance",
    "traits": {
@@ -1913,31 +1767,8 @@
    "route": "Any degree plus the required MAS licensing exams, then join a firm."
   },
   {
-   "id": "tax_specialist",
-   "name": "Tax Specialist",
-   "emoji": "🧮",
-   "category": "finance",
-   "traits": {
-    "analytic": 2,
-    "order": 3
-   },
-   "skills": [
-    "Tax Law",
-    "Accounting",
-    "Excel",
-    "Attention to Detail",
-    "Research"
-   ],
-   "search": "tax specialist",
-   "path_type": "bridge",
-   "path_fields": [
-    "business"
-   ],
-   "route": "An accounting degree, then tax roles at firms or IRAS; tax certifications help."
-  },
-  {
    "id": "bank_officer",
-   "name": "Bank Relationship Manager",
+   "name": "Banker",
    "emoji": "🤝",
    "category": "finance",
    "traits": {
@@ -1961,7 +1792,7 @@
   },
   {
    "id": "quant_analyst",
-   "name": "Quantitative Analyst",
+   "name": "Quant Analyst",
    "emoji": "📈",
    "category": "finance",
    "traits": {
@@ -1987,7 +1818,7 @@
   },
   {
    "id": "insurance_underwriter",
-   "name": "Insurance Underwriter",
+   "name": "Insurance Professional",
    "emoji": "📑",
    "category": "finance",
    "traits": {
@@ -2010,7 +1841,7 @@
   },
   {
    "id": "brand_manager",
-   "name": "Brand Manager",
+   "name": "Marketing Manager",
    "emoji": "🏷️",
    "category": "marketing",
    "traits": {
@@ -2035,7 +1866,7 @@
   },
   {
    "id": "market_researcher",
-   "name": "Market Research Analyst",
+   "name": "Market Researcher",
    "emoji": "🔍",
    "category": "marketing",
    "traits": {
@@ -2057,32 +1888,6 @@
     "science_health"
    ],
    "route": "Any degree with statistics or analysis skills; research agencies hire graduates."
-  },
-  {
-   "id": "seo_specialist",
-   "name": "SEO / Performance Marketing Specialist",
-   "emoji": "📊",
-   "category": "marketing",
-   "traits": {
-    "analytic": 2,
-    "tech": 2,
-    "words": 1
-   },
-   "skills": [
-    "SEO",
-    "Google Analytics",
-    "Google Ads",
-    "Content Strategy",
-    "A/B Testing"
-   ],
-   "search": "SEO specialist",
-   "path_type": "open",
-   "path_fields": [
-    "business",
-    "it_eng",
-    "arts_media"
-   ],
-   "route": "Learn through free certifications (Google, HubSpot) and real website projects."
   },
   {
    "id": "ecommerce_manager",
@@ -2111,7 +1916,7 @@
   },
   {
    "id": "retail_manager",
-   "name": "Retail Store Manager",
+   "name": "Retail Manager",
    "emoji": "🛍️",
    "category": "marketing",
    "traits": {
@@ -2132,30 +1937,6 @@
     "business"
    ],
    "route": "Start as a retail associate and grow into supervisor and manager roles."
-  },
-  {
-   "id": "key_account",
-   "name": "Key Account Manager",
-   "emoji": "🔑",
-   "category": "marketing",
-   "traits": {
-    "people": 3,
-    "lead": 1,
-    "order": 1
-   },
-   "skills": [
-    "Account Management",
-    "Negotiation",
-    "Sales",
-    "Communication",
-    "CRM Tools"
-   ],
-   "search": "account manager",
-   "path_type": "open",
-   "path_fields": [
-    "business"
-   ],
-   "route": "Usually after a few years in sales or business development."
   },
   {
    "id": "pharmacist",
@@ -2255,7 +2036,7 @@
   },
   {
    "id": "dietitian",
-   "name": "Dietitian / Nutritionist",
+   "name": "Dietitian",
    "emoji": "🥗",
    "category": "health",
    "traits": {
@@ -2326,7 +2107,7 @@
   },
   {
    "id": "medical_lab",
-   "name": "Medical Lab Technologist",
+   "name": "Lab Technician",
    "emoji": "🧫",
    "category": "health",
    "traits": {
@@ -2373,7 +2154,7 @@
   },
   {
    "id": "healthcare_admin",
-   "name": "Healthcare Administrator",
+   "name": "Hospital Administrator",
    "emoji": "🏥",
    "category": "health",
    "traits": {
@@ -2447,7 +2228,7 @@
   },
   {
    "id": "biomedical_scientist",
-   "name": "Biomedical Scientist",
+   "name": "Biotechnologist",
    "emoji": "🧬",
    "category": "science",
    "traits": {
@@ -2470,7 +2251,7 @@
   },
   {
    "id": "food_scientist",
-   "name": "Food Scientist / Technologist",
+   "name": "Food Scientist",
    "emoji": "🍞",
    "category": "science",
    "traits": {
@@ -2494,7 +2275,7 @@
   },
   {
    "id": "materials_scientist",
-   "name": "Physicist / Materials Scientist",
+   "name": "Physicist",
    "emoji": "🔭",
    "category": "science",
    "traits": {
@@ -2518,7 +2299,7 @@
   },
   {
    "id": "clinical_research",
-   "name": "Clinical Research Coordinator",
+   "name": "Clinical Researcher",
    "emoji": "📋",
    "category": "science",
    "traits": {
@@ -2566,7 +2347,7 @@
   },
   {
    "id": "chemical_engineer",
-   "name": "Chemical / Process Engineer",
+   "name": "Chemical Engineer",
    "emoji": "🏭",
    "category": "engineering",
    "traits": {
@@ -2640,7 +2421,7 @@
   },
   {
    "id": "marine_engineer",
-   "name": "Marine / Offshore Engineer",
+   "name": "Marine Engineer",
    "emoji": "⚓",
    "category": "engineering",
    "traits": {
@@ -2664,7 +2445,7 @@
   },
   {
    "id": "manufacturing_engineer",
-   "name": "Manufacturing / Quality Engineer",
+   "name": "Manufacturing Engineer",
    "emoji": "🧰",
    "category": "engineering",
    "traits": {
@@ -2688,7 +2469,7 @@
   },
   {
    "id": "energy_engineer",
-   "name": "Renewable Energy Engineer",
+   "name": "Energy Engineer",
    "emoji": "🔋",
    "category": "engineering",
    "traits": {
@@ -2709,29 +2490,6 @@
     "it_eng"
    ],
    "route": "An electrical, mechanical or environmental engineering degree with clean energy projects."
-  },
-  {
-   "id": "automation_engineer",
-   "name": "Automation / Robotics Technician",
-   "emoji": "🦿",
-   "category": "engineering",
-   "traits": {
-    "tech": 2,
-    "hands": 3
-   },
-   "skills": [
-    "PLC Programming",
-    "Robotics",
-    "Electronics",
-    "Troubleshooting",
-    "Maintenance"
-   ],
-   "search": "automation engineer",
-   "path_type": "bridge",
-   "path_fields": [
-    "it_eng"
-   ],
-   "route": "An ITE or polytechnic engineering course, then hands-on work with factory automation."
   },
   {
    "id": "quantity_surveyor",
@@ -2809,7 +2567,7 @@
   },
   {
    "id": "construction_manager",
-   "name": "Construction / Site Manager",
+   "name": "Construction Manager",
    "emoji": "👷",
    "category": "built",
    "traits": {
@@ -2833,7 +2591,7 @@
   },
   {
    "id": "property_manager",
-   "name": "Property / Facilities Manager",
+   "name": "Property Manager",
    "emoji": "🏢",
    "category": "built",
    "traits": {
@@ -2881,7 +2639,7 @@
   },
   {
    "id": "lecturer",
-   "name": "Lecturer / Professor",
+   "name": "Professor / Lecturer",
    "emoji": "🎓",
    "category": "education",
    "traits": {
@@ -2957,31 +2715,6 @@
    "route": "A degree plus special education training (for example at NIE)."
   },
   {
-   "id": "instructional_designer",
-   "name": "Instructional Designer",
-   "emoji": "🖍️",
-   "category": "education",
-   "traits": {
-    "creative": 2,
-    "words": 2,
-    "tech": 1
-   },
-   "skills": [
-    "Instructional Design",
-    "E-learning Tools",
-    "Writing",
-    "Course Design",
-    "Research"
-   ],
-   "search": "instructional designer",
-   "path_type": "open",
-   "path_fields": [
-    "humanities",
-    "arts_media"
-   ],
-   "route": "A teaching or design background plus e-learning tools; short courses help you switch."
-  },
-  {
    "id": "youth_worker",
    "name": "Youth Worker",
    "emoji": "🧑‍🤝‍🧑",
@@ -3006,33 +2739,8 @@
    "route": "Any diploma or degree; community organisations train youth workers."
   },
   {
-   "id": "community_officer",
-   "name": "Community Development Officer",
-   "emoji": "🏘️",
-   "category": "social",
-   "traits": {
-    "people": 2,
-    "lead": 2,
-    "order": 1
-   },
-   "skills": [
-    "Community Engagement",
-    "Programme Planning",
-    "Communication",
-    "Partnerships",
-    "Event Planning"
-   ],
-   "search": "community development",
-   "path_type": "open",
-   "path_fields": [
-    "humanities",
-    "business"
-   ],
-   "route": "Any degree; town councils and social service agencies hire graduates."
-  },
-  {
    "id": "nonprofit_manager",
-   "name": "Non-profit / Charity Manager",
+   "name": "NGO Manager",
    "emoji": "🎗️",
    "category": "social",
    "traits": {
@@ -3082,7 +2790,7 @@
   },
   {
    "id": "paralegal",
-   "name": "Paralegal / Legal Executive",
+   "name": "Legal Assistant",
    "emoji": "📜",
    "category": "law",
    "traits": {
@@ -3130,7 +2838,7 @@
   },
   {
    "id": "civil_servant",
-   "name": "Public Service Officer",
+   "name": "Government Officer",
    "emoji": "🇸🇬",
    "category": "law",
    "traits": {
@@ -3155,7 +2863,7 @@
   },
   {
    "id": "diplomat",
-   "name": "Foreign Service Officer",
+   "name": "Diplomat",
    "emoji": "🕊️",
    "category": "law",
    "traits": {
@@ -3202,7 +2910,7 @@
   },
   {
    "id": "baker",
-   "name": "Baker / Pastry Chef",
+   "name": "Baker",
    "emoji": "🥐",
    "category": "hospitality",
    "traits": {
@@ -3223,7 +2931,7 @@
   },
   {
    "id": "barista",
-   "name": "Barista / Café Owner",
+   "name": "Café Owner / Barista",
    "emoji": "☕",
    "category": "hospitality",
    "traits": {
@@ -3269,7 +2977,7 @@
   },
   {
    "id": "flight_attendant",
-   "name": "Flight Attendant",
+   "name": "Cabin Crew",
    "emoji": "🧳",
    "category": "hospitality",
    "traits": {
@@ -3291,7 +2999,7 @@
   },
   {
    "id": "travel_consultant",
-   "name": "Travel & Tourism Executive",
+   "name": "Travel Agent",
    "emoji": "🏝️",
    "category": "hospitality",
    "traits": {
@@ -3337,7 +3045,7 @@
   },
   {
    "id": "ship_officer",
-   "name": "Ship Officer / Captain",
+   "name": "Merchant Navy Officer",
    "emoji": "🚢",
    "category": "transport",
    "traits": {
@@ -3358,32 +3066,8 @@
    "route": "A nautical studies diploma or a cadet programme, then sea time and certifications."
   },
   {
-   "id": "supply_chain_analyst",
-   "name": "Supply Chain Analyst",
-   "emoji": "📦",
-   "category": "transport",
-   "traits": {
-    "analytic": 3,
-    "order": 2
-   },
-   "skills": [
-    "Supply Chain",
-    "Excel",
-    "Forecasting",
-    "Data Analysis",
-    "ERP Systems"
-   ],
-   "search": "supply chain analyst",
-   "path_type": "bridge",
-   "path_fields": [
-    "business",
-    "it_eng"
-   ],
-   "route": "A business, logistics or engineering degree plus Excel and data skills."
-  },
-  {
    "id": "delivery_driver",
-   "name": "Driver / Delivery Professional",
+   "name": "Driver",
    "emoji": "🚚",
    "category": "transport",
    "traits": {
@@ -3405,7 +3089,7 @@
   },
   {
    "id": "firefighter",
-   "name": "Firefighter (SCDF)",
+   "name": "Firefighter",
    "emoji": "🚒",
    "category": "security",
    "traits": {
@@ -3427,7 +3111,7 @@
   },
   {
    "id": "military_officer",
-   "name": "Military Officer (SAF)",
+   "name": "Army / Military Officer",
    "emoji": "🎖️",
    "category": "security",
    "traits": {
@@ -3449,7 +3133,7 @@
   },
   {
    "id": "customs_officer",
-   "name": "Immigration / Customs Officer",
+   "name": "Customs & Immigration Officer",
    "emoji": "🛂",
    "category": "security",
    "traits": {
@@ -3471,7 +3155,7 @@
   },
   {
    "id": "athlete",
-   "name": "Professional Athlete",
+   "name": "Athlete / Sportsperson",
    "emoji": "🏅",
    "category": "sports",
    "traits": {
@@ -3492,7 +3176,7 @@
   },
   {
    "id": "yoga_instructor",
-   "name": "Yoga / Pilates Instructor",
+   "name": "Yoga Instructor",
    "emoji": "🧘",
    "category": "sports",
    "traits": {
@@ -3539,7 +3223,7 @@
   },
   {
    "id": "esports_player",
-   "name": "Esports Player / Caster",
+   "name": "Esports Player",
    "emoji": "🕹️",
    "category": "sports",
    "traits": {
@@ -3559,30 +3243,6 @@
    "path_type": "open",
    "path_fields": [],
    "route": "Compete, stream and build an audience; very competitive with few full-time spots."
-  },
-  {
-   "id": "environmental_scientist",
-   "name": "Environmental Scientist",
-   "emoji": "🌿",
-   "category": "environment",
-   "traits": {
-    "science": 3,
-    "active": 1,
-    "analytic": 1
-   },
-   "skills": [
-    "Environmental Science",
-    "Field Work",
-    "Data Analysis",
-    "GIS",
-    "Report Writing"
-   ],
-   "search": "environmental scientist",
-   "path_type": "bridge",
-   "path_fields": [
-    "science_health"
-   ],
-   "route": "An environmental science degree; NEA, PUB and consultancies hire graduates."
   },
   {
    "id": "marine_biologist",
@@ -3609,7 +3269,7 @@
   },
   {
    "id": "agritech",
-   "name": "Urban Farmer / Agritech Specialist",
+   "name": "Farmer / Agritech Specialist",
    "emoji": "🌱",
    "category": "environment",
    "traits": {
@@ -3634,7 +3294,7 @@
   },
   {
    "id": "wildlife_keeper",
-   "name": "Zookeeper / Wildlife Carer",
+   "name": "Zookeeper",
    "emoji": "🦒",
    "category": "environment",
    "traits": {
@@ -3655,31 +3315,6 @@
     "science_health"
    ],
    "route": "A life sciences diploma helps; wildlife parks train their keepers."
-  },
-  {
-   "id": "esg_analyst",
-   "name": "ESG / Carbon Analyst",
-   "emoji": "📗",
-   "category": "environment",
-   "traits": {
-    "analytic": 3,
-    "science": 1,
-    "order": 1
-   },
-   "skills": [
-    "ESG Reporting",
-    "Carbon Accounting",
-    "Data Analysis",
-    "Regulations",
-    "Excel"
-   ],
-   "search": "ESG analyst",
-   "path_type": "bridge",
-   "path_fields": [
-    "business",
-    "science_health"
-   ],
-   "route": "A business, finance or environmental degree plus ESG certifications."
   },
   {
    "id": "electrician",
@@ -3704,7 +3339,7 @@
   },
   {
    "id": "mechanic",
-   "name": "Automotive Technician",
+   "name": "Car Mechanic",
    "emoji": "🚗",
    "category": "trades",
    "traits": {
@@ -3725,7 +3360,7 @@
   },
   {
    "id": "aircraft_technician",
-   "name": "Aircraft Maintenance Technician",
+   "name": "Aircraft Technician",
    "emoji": "🔩",
    "category": "trades",
    "traits": {
@@ -3749,7 +3384,7 @@
   },
   {
    "id": "hvac_technician",
-   "name": "Air-con / HVAC Technician",
+   "name": "AC Technician",
    "emoji": "❄️",
    "category": "trades",
    "traits": {
@@ -3770,7 +3405,7 @@
   },
   {
    "id": "carpenter",
-   "name": "Carpenter / Furniture Maker",
+   "name": "Carpenter",
    "emoji": "🪚",
    "category": "trades",
    "traits": {
@@ -3793,7 +3428,7 @@
   },
   {
    "id": "hairstylist",
-   "name": "Hairstylist / Beauty Therapist",
+   "name": "Beautician / Hairstylist",
    "emoji": "💇",
    "category": "trades",
    "traits": {

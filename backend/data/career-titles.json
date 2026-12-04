@@ -1,0 +1,808 @@
+{
+ "software_engineer": [
+  "Full Stack Developer",
+  "Backend Developer",
+  "Frontend Developer",
+  "Java Developer",
+  "Python Developer",
+  "Blockchain Developer",
+  "Embedded Software Engineer",
+  "Site Reliability Engineer",
+  "Solutions Architect",
+  "Software Architect"
+ ],
+ "ai_engineer": [
+  "Machine Learning Engineer",
+  "Generative AI Engineer",
+  "Computer Vision Engineer",
+  "NLP Engineer",
+  "MLOps Engineer",
+  "Prompt Engineer",
+  "AI Researcher",
+  "Robotics Software Engineer"
+ ],
+ "data_scientist": [
+  "Applied Scientist",
+  "Decision Scientist",
+  "Statistician"
+ ],
+ "data_analyst": [
+  "Business Intelligence Analyst",
+  "Power BI Developer",
+  "Product Analyst",
+  "Marketing Analyst",
+  "Operations Analyst",
+  "Healthcare Data Analyst",
+  "Sports Data Analyst"
+ ],
+ "data_engineer": [
+  "Big Data Engineer",
+  "ETL Developer",
+  "Analytics Engineer",
+  "Data Architect",
+  "Data Warehouse Engineer",
+  "Cloud Data Engineer"
+ ],
+ "cybersecurity": [
+  "Ethical Hacker",
+  "Penetration Tester",
+  "Security Analyst",
+  "SOC Analyst",
+  "Cloud Security Engineer",
+  "Digital Forensics Analyst",
+  "Security Architect"
+ ],
+ "cloud_engineer": [
+  "AWS Cloud Engineer",
+  "Azure Cloud Engineer",
+  "Cloud Architect",
+  "Platform Engineer"
+ ],
+ "devops_engineer": [
+  "DevSecOps Engineer",
+  "Release Engineer",
+  "Kubernetes Engineer"
+ ],
+ "web_developer": [
+  "React Developer",
+  "WordPress Developer",
+  "Web Designer",
+  "Shopify Developer"
+ ],
+ "mobile_developer": [
+  "Android Developer",
+  "iOS Developer",
+  "Flutter Developer"
+ ],
+ "game_developer": [
+  "Game Designer",
+  "Unity Developer",
+  "Unreal Engine Developer",
+  "Level Designer",
+  "Game Artist"
+ ],
+ "network_engineer": [
+  "Network Administrator",
+  "Telecom Engineer",
+  "System Administrator"
+ ],
+ "qa_engineer": [
+  "Automation Test Engineer",
+  "Manual Tester",
+  "Performance Tester"
+ ],
+ "it_support": [
+  "Help Desk Technician",
+  "Desktop Support Engineer",
+  "IT Administrator"
+ ],
+ "database_admin": [
+  "SQL Database Administrator",
+  "Oracle DBA"
+ ],
+ "ux_designer": [
+  "UI Designer",
+  "UX Researcher",
+  "Interaction Designer",
+  "Product Designer (Digital)"
+ ],
+ "graphic_designer": [
+  "Logo Designer",
+  "Visual Designer",
+  "Brand Identity Designer",
+  "Packaging Designer"
+ ],
+ "illustrator": [
+  "2D Animator",
+  "3D Animator",
+  "Motion Graphics Designer",
+  "VFX Artist",
+  "Character Artist",
+  "Cartoonist",
+  "Concept Artist"
+ ],
+ "interior_designer": [
+  "Interior Decorator",
+  "Set Designer",
+  "Exhibition Designer"
+ ],
+ "fashion_designer": [
+  "Textile Designer",
+  "Costume Designer",
+  "Fashion Stylist",
+  "Jewellery Designer"
+ ],
+ "photographer": [
+  "Wedding Photographer",
+  "Wildlife Photographer",
+  "Fashion Photographer",
+  "Photojournalist"
+ ],
+ "video_editor": [
+  "Film Editor",
+  "Filmmaker",
+  "Film Director",
+  "Cinematographer",
+  "Documentary Maker",
+  "Screenwriter"
+ ],
+ "musician": [
+  "Singer",
+  "Music Producer",
+  "Music Composer",
+  "Sound Engineer",
+  "DJ",
+  "Music Teacher"
+ ],
+ "performer": [
+  "Film Actor",
+  "Theatre Actor",
+  "Dancer",
+  "Stand-up Comedian",
+  "Voice Actor",
+  "Choreographer"
+ ],
+ "product_designer": [
+  "Industrial Designer",
+  "Furniture Designer",
+  "Automotive Designer"
+ ],
+ "product_manager": [
+  "Product Owner",
+  "Technical Product Manager",
+  "Growth Product Manager"
+ ],
+ "business_analyst": [
+  "Business Systems Analyst",
+  "Process Analyst",
+  "Strategy Analyst"
+ ],
+ "consultant": [
+  "Strategy Consultant",
+  "IT Consultant",
+  "SAP Consultant",
+  "Business Consultant"
+ ],
+ "entrepreneur": [
+  "Startup Founder",
+  "Small Business Owner",
+  "Franchise Owner",
+  "Social Entrepreneur"
+ ],
+ "hr_specialist": [
+  "Recruiter",
+  "Talent Acquisition Specialist",
+  "HR Manager",
+  "Payroll Specialist",
+  "Learning and Development Manager"
+ ],
+ "operations_manager": [
+  "Plant Manager",
+  "General Manager",
+  "Chief Operating Officer"
+ ],
+ "project_manager": [
+  "IT Project Manager",
+  "Scrum Master",
+  "Programme Manager",
+  "Construction Project Manager"
+ ],
+ "admin_executive": [
+  "Executive Assistant",
+  "Office Manager",
+  "Receptionist"
+ ],
+ "customer_success": [
+  "Customer Support Executive",
+  "Call Centre Executive",
+  "Client Relationship Manager"
+ ],
+ "procurement": [
+  "Procurement Manager",
+  "Buyer",
+  "Supply Planner"
+ ],
+ "real_estate_agent": [
+  "Property Agent",
+  "Real Estate Broker",
+  "Property Valuer"
+ ],
+ "risk_compliance": [
+  "Risk Analyst",
+  "Anti-Money Laundering Analyst",
+  "Internal Auditor",
+  "Fraud Analyst"
+ ],
+ "sales": [
+  "Business Development Executive",
+  "Key Account Manager",
+  "Sales Manager",
+  "Inside Sales Representative",
+  "Medical Representative",
+  "Pre-sales Consultant"
+ ],
+ "digital_marketer": [
+  "SEO Specialist",
+  "Performance Marketer",
+  "Email Marketing Specialist",
+  "Growth Marketer"
+ ],
+ "brand_manager": [
+  "Brand Manager",
+  "Advertising Executive",
+  "Marketing Executive",
+  "Product Marketing Manager"
+ ],
+ "market_researcher": [
+  "Consumer Insights Analyst",
+  "Survey Researcher"
+ ],
+ "ecommerce_manager": [
+  "Amazon Seller",
+  "E-commerce Executive"
+ ],
+ "retail_manager": [
+  "Store Manager",
+  "Visual Merchandiser",
+  "Retail Buyer"
+ ],
+ "financial_analyst": [
+  "Equity Research Analyst",
+  "Credit Analyst",
+  "FP&A Analyst",
+  "Stock Market Trader",
+  "Portfolio Manager"
+ ],
+ "accountant": [
+  "Chartered Accountant (CA)",
+  "Auditor",
+  "Tax Consultant",
+  "Cost Accountant (CMA)",
+  "Company Secretary (CS)",
+  "Bookkeeper"
+ ],
+ "bank_officer": [
+  "Investment Banker",
+  "Bank PO",
+  "Bank Clerk",
+  "Relationship Manager",
+  "Bank Manager",
+  "Loan Officer",
+  "Wealth Manager"
+ ],
+ "actuary": [
+  "Actuarial Analyst"
+ ],
+ "financial_planner": [
+  "Investment Advisor",
+  "Mutual Fund Distributor",
+  "Certified Financial Planner"
+ ],
+ "quant_analyst": [
+  "Quantitative Trader",
+  "Algorithmic Trader",
+  "Risk Quant"
+ ],
+ "insurance_underwriter": [
+  "Insurance Agent",
+  "Claims Adjuster",
+  "Underwriter"
+ ],
+ "teacher": [
+  "Primary School Teacher",
+  "Maths Teacher",
+  "Science Teacher",
+  "English Teacher",
+  "Computer Teacher",
+  "PE Teacher",
+  "Tuition Teacher",
+  "School Principal"
+ ],
+ "preschool_teacher": [
+  "Kindergarten Teacher",
+  "Montessori Teacher",
+  "Nanny"
+ ],
+ "lecturer": [
+  "Professor",
+  "Assistant Professor",
+  "Research Fellow"
+ ],
+ "corporate_trainer": [
+  "Instructional Designer",
+  "Soft Skills Trainer",
+  "Technical Trainer",
+  "Life Coach"
+ ],
+ "special_needs_teacher": [
+  "Sign Language Teacher",
+  "Learning Support Teacher"
+ ],
+ "counsellor": [
+  "Clinical Psychologist",
+  "School Counsellor",
+  "Child Psychologist",
+  "Therapist",
+  "Industrial-Organisational Psychologist",
+  "Sports Psychologist"
+ ],
+ "social_worker": [
+  "NGO Worker",
+  "Community Development Officer",
+  "Child Welfare Officer",
+  "Medical Social Worker"
+ ],
+ "youth_worker": [
+  "Youth Mentor",
+  "Camp Counsellor"
+ ],
+ "nonprofit_manager": [
+  "Fundraising Manager",
+  "CSR Manager"
+ ],
+ "career_coach": [
+  "Career Counsellor",
+  "Education Counsellor"
+ ],
+ "doctor": [
+  "Cardiologist",
+  "Surgeon",
+  "Neurologist",
+  "Paediatrician",
+  "Gynaecologist",
+  "Dermatologist",
+  "Psychiatrist",
+  "Orthopaedic Surgeon",
+  "Oncologist",
+  "Ophthalmologist",
+  "ENT Specialist",
+  "Anaesthesiologist",
+  "Radiologist",
+  "General Physician",
+  "Plastic Surgeon",
+  "Ayurvedic Doctor",
+  "Homeopathic Doctor"
+ ],
+ "nurse": [
+  "Staff Nurse",
+  "Midwife",
+  "ICU Nurse",
+  "Nurse Practitioner",
+  "Community Health Nurse"
+ ],
+ "physiotherapist": [
+  "Sports Physiotherapist",
+  "Chiropractor"
+ ],
+ "pharmacist": [
+  "Hospital Pharmacist",
+  "Drug Inspector",
+  "Pharmacologist",
+  "Clinical Pharmacist"
+ ],
+ "dentist": [
+  "Orthodontist",
+  "Dental Surgeon",
+  "Dental Hygienist"
+ ],
+ "radiographer": [
+  "X-ray Technician",
+  "MRI Technologist",
+  "Sonographer"
+ ],
+ "occupational_therapist": [
+  "Rehabilitation Therapist"
+ ],
+ "dietitian": [
+  "Nutritionist",
+  "Sports Nutritionist"
+ ],
+ "paramedic": [
+  "Emergency Medical Technician",
+  "Ambulance Officer"
+ ],
+ "vet": [
+  "Veterinary Surgeon",
+  "Animal Doctor",
+  "Pet Groomer"
+ ],
+ "medical_lab": [
+  "Pathology Lab Technician",
+  "Phlebotomist"
+ ],
+ "optometrist": [
+  "Optician"
+ ],
+ "healthcare_admin": [
+  "Hospital Manager",
+  "Medical Coder",
+  "Health Administrator"
+ ],
+ "speech_therapist": [
+  "Audiologist"
+ ],
+ "lawyer": [
+  "Advocate",
+  "Corporate Lawyer",
+  "Criminal Lawyer",
+  "Judge",
+  "Legal Advisor",
+  "Public Prosecutor",
+  "Cyber Lawyer",
+  "Patent Attorney"
+ ],
+ "paralegal": [
+  "Legal Executive",
+  "Court Clerk"
+ ],
+ "policy_analyst": [
+  "Public Policy Researcher",
+  "Economist",
+  "Think Tank Researcher"
+ ],
+ "civil_servant": [
+  "IAS Officer",
+  "Administrative Officer",
+  "Tax Officer (IRS)",
+  "Government Clerk",
+  "Municipal Officer"
+ ],
+ "diplomat": [
+  "IFS Officer",
+  "Ambassador",
+  "International Relations Officer"
+ ],
+ "forensic_scientist": [
+  "Crime Scene Investigator",
+  "Forensic Pathologist"
+ ],
+ "journalist": [
+  "News Reporter",
+  "Sports Journalist",
+  "Investigative Journalist",
+  "News Editor"
+ ],
+ "content_creator": [
+  "YouTuber",
+  "Instagram Influencer",
+  "Podcaster",
+  "Blogger",
+  "Streamer"
+ ],
+ "copywriter": [
+  "Content Writer",
+  "Author",
+  "Novelist",
+  "Technical Writer",
+  "Scriptwriter",
+  "Poet",
+  "Ghostwriter"
+ ],
+ "editor": [
+  "Book Editor",
+  "Publisher",
+  "Proofreader"
+ ],
+ "pr_specialist": [
+  "Public Relations Manager",
+  "Corporate Communications Manager",
+  "Event Publicist"
+ ],
+ "social_media_manager": [
+  "Social Media Executive",
+  "Community Manager"
+ ],
+ "broadcaster": [
+  "News Anchor",
+  "Radio Jockey (RJ)",
+  "TV Host",
+  "Sports Commentator",
+  "Video Jockey (VJ)"
+ ],
+ "translator": [
+  "Interpreter",
+  "Linguist",
+  "Subtitle Writer"
+ ],
+ "architect": [
+  "Urban Designer",
+  "Conservation Architect"
+ ],
+ "civil_engineer": [
+  "Structural Engineer",
+  "Site Engineer",
+  "Highway Engineer",
+  "Geotechnical Engineer",
+  "Water Resources Engineer"
+ ],
+ "quantity_surveyor": [
+  "Cost Estimator"
+ ],
+ "urban_planner": [
+  "Town Planner",
+  "Transport Planner"
+ ],
+ "construction_manager": [
+  "Site Manager",
+  "Building Contractor"
+ ],
+ "property_manager": [
+  "Facilities Manager",
+  "Estate Manager"
+ ],
+ "mechanical_engineer": [
+  "Automobile Engineer",
+  "Robotics Engineer",
+  "Automation Engineer",
+  "Design Engineer",
+  "HVAC Engineer",
+  "Production Engineer",
+  "Mechatronics Engineer"
+ ],
+ "semiconductor_engineer": [
+  "Electronics and Communication Engineer",
+  "VLSI Engineer",
+  "Chip Design Engineer",
+  "Embedded Systems Engineer",
+  "Hardware Engineer"
+ ],
+ "electrical_engineer": [
+  "Power Engineer",
+  "Electrical Design Engineer",
+  "Instrumentation Engineer"
+ ],
+ "chemical_engineer": [
+  "Process Engineer",
+  "Petroleum Engineer",
+  "Polymer Engineer"
+ ],
+ "biomedical_engineer": [
+  "Medical Device Engineer",
+  "Clinical Engineer",
+  "Biotechnology Engineer"
+ ],
+ "aerospace_engineer": [
+  "Aeronautical Engineer",
+  "ISRO Scientist",
+  "Rocket Engineer",
+  "Astronaut",
+  "Drone Engineer"
+ ],
+ "marine_engineer": [
+  "Naval Architect",
+  "Offshore Engineer"
+ ],
+ "manufacturing_engineer": [
+  "Quality Engineer",
+  "Industrial Engineer",
+  "Production Manager"
+ ],
+ "energy_engineer": [
+  "Solar Energy Engineer",
+  "Wind Energy Engineer",
+  "Nuclear Engineer",
+  "Mining Engineer"
+ ],
+ "research_scientist": [
+  "Scientist",
+  "DRDO Scientist",
+  "Biotechnology Researcher",
+  "Neuroscientist",
+  "Geneticist"
+ ],
+ "chemist": [
+  "Analytical Chemist",
+  "Pharmaceutical Chemist",
+  "Cosmetic Chemist"
+ ],
+ "biomedical_scientist": [
+  "Microbiologist",
+  "Biochemist",
+  "Immunologist"
+ ],
+ "food_scientist": [
+  "Food Technologist",
+  "Food Safety Officer"
+ ],
+ "materials_scientist": [
+  "Astrophysicist",
+  "Astronomer",
+  "Nuclear Physicist",
+  "Materials Scientist"
+ ],
+ "clinical_research": [
+  "Clinical Research Associate",
+  "Clinical Data Manager"
+ ],
+ "sustainability": [
+  "Environmental Scientist",
+  "ESG Analyst",
+  "Climate Scientist",
+  "Environmental Engineer",
+  "Carbon Analyst"
+ ],
+ "marine_biologist": [
+  "Oceanographer",
+  "Fisheries Scientist"
+ ],
+ "agritech": [
+  "Farmer",
+  "Agricultural Officer",
+  "Agronomist",
+  "Horticulturist",
+  "Dairy Farmer"
+ ],
+ "wildlife_keeper": [
+  "Forest Officer (IFS)",
+  "Wildlife Biologist",
+  "Animal Trainer"
+ ],
+ "chef": [
+  "Head Chef",
+  "Pastry Chef",
+  "Restaurant Owner",
+  "Food Stylist",
+  "Caterer"
+ ],
+ "hospitality_manager": [
+  "Hotel General Manager",
+  "Front Office Manager",
+  "Restaurant Manager",
+  "Cruise Ship Staff"
+ ],
+ "event_manager": [
+  "Wedding Planner",
+  "Event Coordinator"
+ ],
+ "tour_guide": [
+  "Travel Guide",
+  "Travel Vlogger"
+ ],
+ "flight_attendant": [
+  "Air Hostess",
+  "Airline Ground Staff"
+ ],
+ "travel_consultant": [
+  "Tour Operator",
+  "Visa Consultant"
+ ],
+ "pilot": [
+  "Commercial Pilot",
+  "Airline Captain",
+  "Fighter Pilot",
+  "Helicopter Pilot",
+  "Drone Pilot"
+ ],
+ "logistics_manager": [
+  "Supply Chain Manager",
+  "Supply Chain Analyst",
+  "Warehouse Manager",
+  "Import Export Manager",
+  "Shipping Manager"
+ ],
+ "air_traffic_controller": [
+  "Airport Operations Officer"
+ ],
+ "ship_officer": [
+  "Merchant Navy Captain",
+  "Deck Officer",
+  "Marine Engineer Officer"
+ ],
+ "delivery_driver": [
+  "Truck Driver",
+  "Taxi Driver",
+  "Bus Driver",
+  "Delivery Partner"
+ ],
+ "uniformed_officer": [
+  "Sub Inspector",
+  "IPS Officer",
+  "Police Constable",
+  "Detective",
+  "Traffic Police Officer",
+  "Cyber Crime Officer",
+  "CBI Officer"
+ ],
+ "firefighter": [
+  "Fire Officer",
+  "Disaster Response Officer"
+ ],
+ "military_officer": [
+  "Army Officer",
+  "Navy Officer",
+  "Air Force Officer",
+  "Soldier",
+  "Commando",
+  "Defence Scientist"
+ ],
+ "customs_officer": [
+  "Immigration Officer",
+  "Customs Inspector",
+  "Border Security Officer"
+ ],
+ "fitness_coach": [
+  "Gym Trainer",
+  "Personal Trainer",
+  "Cricket Coach",
+  "Football Coach",
+  "Sports Coach",
+  "Strength and Conditioning Coach"
+ ],
+ "athlete": [
+  "Cricketer",
+  "Footballer",
+  "Badminton Player",
+  "Tennis Player",
+  "Athlete (Track and Field)",
+  "Swimmer",
+  "Boxer",
+  "Wrestler",
+  "Kabaddi Player",
+  "Hockey Player",
+  "Basketball Player",
+  "Chess Player",
+  "Shooter",
+  "Olympian"
+ ],
+ "yoga_instructor": [
+  "Pilates Instructor",
+  "Meditation Teacher",
+  "Zumba Instructor"
+ ],
+ "sports_scientist": [
+  "Sports Analyst",
+  "Biomechanist"
+ ],
+ "esports_player": [
+  "Pro Gamer",
+  "Game Streamer",
+  "Esports Caster"
+ ],
+ "electrician": [
+  "Wireman",
+  "Electrical Technician",
+  "Solar Panel Installer"
+ ],
+ "mechanic": [
+  "Bike Mechanic",
+  "Automobile Technician",
+  "EV Technician"
+ ],
+ "aircraft_technician": [
+  "Aircraft Maintenance Engineer (AME)"
+ ],
+ "hvac_technician": [
+  "Refrigeration Technician"
+ ],
+ "carpenter": [
+  "Furniture Maker",
+  "Woodworker"
+ ],
+ "hairstylist": [
+  "Makeup Artist",
+  "Beautician",
+  "Barber",
+  "Nail Artist",
+  "Tattoo Artist"
+ ]
+}

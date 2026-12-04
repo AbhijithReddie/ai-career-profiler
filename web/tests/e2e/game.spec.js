@@ -48,12 +48,12 @@ async function toQuiz(page) {
   await expect(page.getByRole("heading", { name: "Find what fits. See where it leads." })).toBeVisible();
   await expect(page.getByRole("button")).toHaveCount(1);
   await page.getByRole("button", { name: "Play" }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: "Finished studying" }).click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("radio", { name: /Fresh graduate/ }).click();
   await page.getByRole("button", { name: "Bachelor's degree" }).click();
   await page.getByRole("button", { name: "Computing / IT" }).click();
-  await page.getByRole("button", { name: "Fresher" }).click();
-  await page.getByRole("button", { name: /Start the questions/ }).click();
+  await page.getByRole("button", { name: "Continue →" }).click();
+  await page.getByRole("button", { name: /Not yet, help me discover/ }).click();
   await expect(page.getByText("Question 1 · the AI may guess early 👀")).toBeVisible();
 }
 
@@ -76,9 +76,7 @@ test("a player goes from welcome to the QR code", async ({ page }) => {
   await expect(page.getByAltText("QR code for your career report")).toBeVisible();
   await expect(page.getByRole("link", { name: /Open career pamphlet/ })).toHaveAttribute("href", "http://api.test/r/p1");
   await expect(page.locator(".booth-finale-message")).toContainText("Congrats on finishing!");
-  const skills = page.getByRole("region", { name: "Primary skills" });
-  await expect(skills.getByRole("listitem")).toHaveText(["Lesson planning", "Classroom management"]);
-  await expect(skills.getByRole("button")).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Primary skills" })).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Home" }).click();
   await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
 });

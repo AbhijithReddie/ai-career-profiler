@@ -211,38 +211,6 @@
       ]
     ]
   },
-  "motion_designer": {
-    "stages": [
-      [
-        "Build the craft",
-        "Learn typography, storyboards and animation timing. A visual communication or animation programme can provide practice."
-      ],
-      [
-        "Learn the workflow",
-        "Build a reliable After Effects or equivalent workflow for shape animation, compositing and exporting assets."
-      ],
-      [
-        "Make portfolio evidence",
-        "Create a title sequence and an explainer; test legibility, mobile layouts and the motion-reduced version."
-      ],
-      [
-        "Find a first role",
-        "Apply for junior motion or post-production work with a short reel, your role, and style frames or storyboards."
-      ]
-    ],
-    "do": "Label your contribution to team pieces clearly.",
-    "dont": "Avoid effects that obscure meaning or reduce accessibility.",
-    "sources": [
-      [
-        "IMDA and SkillsFuture media framework",
-        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
-      ],
-      [
-        "DesignSingapore skills framework",
-        "https://designsingapore.org/initiatives/skills-framework-for-design/"
-      ]
-    ]
-  },
   "musician": {
     "stages": [
       [
@@ -663,42 +631,6 @@
       ]
     ]
   },
-  "recruiter": {
-    "stages": [
-      [
-        "Build foundations",
-        "Learn job intake, sourcing, structured screening and fair hiring. Check employment-agency personnel rules if applicable."
-      ],
-      [
-        "Practise the workflow",
-        "Use an applicant tracking system, Boolean searching and standardised scorecards; learn consent and record retention."
-      ],
-      [
-        "Demonstrate impact",
-        "Run a fictional requisition end to end, then show qualified pipeline, time-to-fill and reasons for drop-off."
-      ],
-      [
-        "Enter and grow",
-        "Start in talent coordination or agency support; confirm training and registration requirements for your actual role."
-      ]
-    ],
-    "do": "Use consistent, job-related selection criteria.",
-    "dont": "Avoid retaining or sharing CVs without a valid purpose.",
-    "sources": [
-      [
-        "MOM employment agency personnel",
-        "https://www.mom.gov.sg/employment-agencies/eligibility-and-requirements/eligiblity-for-ea-personnel"
-      ],
-      [
-        "TAFEP fair employment guidelines",
-        "https://www.tal.sg/tafep/getting-started/fair/tripartite-guidelines"
-      ],
-      [
-        "Human Resource skills framework",
-        "https://www.skillsfuture.gov.sg/skills-framework/hr"
-      ]
-    ]
-  },
   "digital_marketer": {
     "stages": [
       [
@@ -819,38 +751,6 @@
       ]
     ]
   },
-  "seo_specialist": {
-    "stages": [
-      [
-        "Learn the market",
-        "Learn search intent, crawlability, site structure, analytics and technical fundamentals such as metadata and redirects."
-      ],
-      [
-        "Practise the work",
-        "Use Search Console, GA4 and a crawler; practise keyword grouping and accessible, helpful content briefs."
-      ],
-      [
-        "Measure a project",
-        "Audit a small site and prioritise issues, then show before-and-after measurement with seasonality and tracking limits."
-      ],
-      [
-        "Find a first role",
-        "Apply for junior SEO or content roles with an audit, a brief and verified performance evidence where available."
-      ]
-    ],
-    "do": "Measure conversions alongside relevant search visibility.",
-    "dont": "Avoid buying links or promising a specific ranking.",
-    "sources": [
-      [
-        "IMDA and SkillsFuture media framework",
-        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
-      ],
-      [
-        "SkillsFuture retail framework",
-        "https://www.skillsfuture.gov.sg/skills-framework/retail"
-      ]
-    ]
-  },
   "ecommerce_manager": {
     "stages": [
       [
@@ -901,38 +801,6 @@
     "do": "Coach from real shifts and measurable examples.",
     "dont": "Avoid improving sales targets by compromising staffing or safety.",
     "sources": [
-      [
-        "SkillsFuture retail framework",
-        "https://www.skillsfuture.gov.sg/skills-framework/retail"
-      ]
-    ]
-  },
-  "key_account": {
-    "stages": [
-      [
-        "Learn the market",
-        "Learn account mapping, value propositions, contracts and revenue basics in a target sector before managing major customers."
-      ],
-      [
-        "Practise the work",
-        "Build stakeholder maps, account plans, opportunity forecasts and a CRM rhythm; practise negotiation and joint planning."
-      ],
-      [
-        "Measure a project",
-        "Prepare a quarterly account review with renewal risks, delivered value and a mutually agreed growth plan."
-      ],
-      [
-        "Find a first role",
-        "Start in account support, inside sales or account executive work; take larger accounts as you prove delivery."
-      ]
-    ],
-    "do": "Share commitments and escalation owners in writing.",
-    "dont": "Avoid forecasting renewal from a single friendly contact.",
-    "sources": [
-      [
-        "Wholesale Trade skills framework",
-        "https://www.skillsfuture.gov.sg/skills-framework/wholesaletrade"
-      ],
       [
         "SkillsFuture retail framework",
         "https://www.skillsfuture.gov.sg/skills-framework/retail"
@@ -1007,34 +875,6 @@
       ]
     ]
   },
-  "investment_banker": {
-    "stages": [
-      [
-        "Choose a study route",
-        "Build accounting and corporate finance foundations through relevant study; learn how debt and equity markets work."
-      ],
-      [
-        "Build role foundations",
-        "Practise comparable company analysis, DCF and transaction modelling in Excel using public filings and clear sources."
-      ],
-      [
-        "Practise with evidence",
-        "Build a transaction case and concise pitch deck. Show valuation sensitivities, risks and the limits of the valuation range."
-      ],
-      [
-        "Enter the profession",
-        "Seek deal advisory, corporate finance or banking internships; apply for analyst programmes with a reason for your sector focus."
-      ]
-    ],
-    "do": "Cross-check valuation assumptions against public evidence.",
-    "dont": "Avoid using one valuation multiple as an investment conclusion.",
-    "sources": [
-      [
-        "IBF financial services framework",
-        "https://www.ibf.org.sg/skills/sfwfs"
-      ]
-    ]
-  },
   "actuary": {
     "stages": [
       [
@@ -1088,42 +928,6 @@
       [
         "MAS competency requirements",
         "https://www.mas.gov.sg/-/media/mas-media-library/regulation/notices/cmg/notice-faa-n26/faa-n26-notice-on-competency-requirements-for-representatives-of-financial-advisers-1.pdf"
-      ],
-      [
-        "IBF financial services framework",
-        "https://www.ibf.org.sg/skills/sfwfs"
-      ]
-    ]
-  },
-  "tax_specialist": {
-    "stages": [
-      [
-        "Choose a study route",
-        "Study accounting or tax fundamentals. Learn how to read IRAS guidance on income tax, GST and record-keeping."
-      ],
-      [
-        "Build role foundations",
-        "Practise tax reconciliations, adjustments and filing calendars using fictional figures. Keep a source trail for positions."
-      ],
-      [
-        "Practise with evidence",
-        "Build a simple corporate tax or GST case and document open questions, assumptions and review controls."
-      ],
-      [
-        "Enter the profession",
-        "Start in tax support or an associate programme. Compare specialist training with your future employer’s work."
-      ]
-    ],
-    "do": "Check current IRAS guidance for the right filing period.",
-    "dont": "Avoid advising on complex positions without qualified review.",
-    "sources": [
-      [
-        "IRAS guide to GST",
-        "https://www.iras.gov.sg/docs/default-source/e-tax/etaxguide_gst_gst-general-guide-for-businesses%281%29.pdf"
-      ],
-      [
-        "ACRA accountancy framework",
-        "https://www.acra.gov.sg/advancing-accountancy/skills-framework/"
       ],
       [
         "IBF financial services framework",
@@ -1304,34 +1108,6 @@
     ],
     "do": "Follow reporting and youth safeguarding procedures.",
     "dont": "Avoid private arrangements that bypass organisation protocols.",
-    "sources": [
-      [
-        "NCSS social service careers",
-        "https://www.ncss.gov.sg/careers/social-service-careers/"
-      ]
-    ]
-  },
-  "community_officer": {
-    "stages": [
-      [
-        "Choose training",
-        "Learn community engagement, resource mapping and event coordination. Volunteer with a local organisation to observe its work."
-      ],
-      [
-        "Practise under guidance",
-        "Practise inclusive outreach and meeting facilitation; set up attendance, accessibility and feedback measures."
-      ],
-      [
-        "Build supervised experience",
-        "Help deliver a community project and present what residents requested, who participated and what changed."
-      ],
-      [
-        "Apply within your scope",
-        "Apply for programme coordination, community engagement or outreach roles with references from local partners."
-      ]
-    ],
-    "do": "Design with community members and follow up with them.",
-    "dont": "Avoid measuring community impact from attendance alone.",
     "sources": [
       [
         "NCSS social service careers",
@@ -1612,34 +1388,6 @@
     ],
     "do": "Protect private text and document terminology choices.",
     "dont": "Avoid relying on machine translation without qualified review.",
-    "sources": [
-      [
-        "IMDA and SkillsFuture media framework",
-        "https://www.skillsfuture.gov.sg/docs/default-source/skills-framework/skills-framework-for-media-2025.pdf"
-      ]
-    ]
-  },
-  "technical_writer": {
-    "stages": [
-      [
-        "Build foundations",
-        "Learn task-based writing, information architecture, editing and a domain such as software or product operations."
-      ],
-      [
-        "Practise the workflow",
-        "Practise Markdown, Git, diagrams and accessible examples. Learn how to interview specialists and work from reliable source material."
-      ],
-      [
-        "Make portfolio evidence",
-        "Build an onboarding guide, troubleshooting page or API tutorial and validate each procedural step with a user."
-      ],
-      [
-        "Find a first role",
-        "Apply for documentation, content design or junior technical writing roles with testable samples and clean revision history."
-      ]
-    ],
-    "do": "Test instructions in the same conditions as the reader.",
-    "dont": "Avoid copying developer jargon without explaining required context.",
     "sources": [
       [
         "IMDA and SkillsFuture media framework",
@@ -2123,38 +1871,6 @@
       ]
     ]
   },
-  "automation_engineer": {
-    "stages": [
-      [
-        "Choose a study route",
-        "Study mechatronics, controls or electrical engineering. Learn sensors, actuators, interlocks and control fundamentals."
-      ],
-      [
-        "Build technical depth",
-        "Practise PLC and HMI programming in simulation, industrial networking, fault diagnosis and controlled documentation."
-      ],
-      [
-        "Get supervised experience",
-        "Build a simulator or supervised system with alarms, a safe test plan and a commissioning checklist reviewed by a mentor."
-      ],
-      [
-        "Enter the sector",
-        "Target controls, integration or manufacturing graduate roles. Learn site procedures and required safety authorisations."
-      ]
-    ],
-    "do": "Include failure modes and sign-off steps in commissioning evidence.",
-    "dont": "Avoid bypassing interlocks or testing unauthorised equipment.",
-    "sources": [
-      [
-        "Precision Engineering skills framework",
-        "https://www.skillsfuture.gov.sg/skills-framework/pe"
-      ],
-      [
-        "Engineering Services skills framework",
-        "https://www.skillsfuture.gov.sg/skills-framework/engineeringservices"
-      ]
-    ]
-  },
   "research_scientist": {
     "stages": [
       [
@@ -2375,38 +2091,6 @@
       ]
     ]
   },
-  "environmental_scientist": {
-    "stages": [
-      [
-        "Build foundations",
-        "Study environmental science or a related discipline. Build ecology, statistics, GIS and environmental regulation literacy."
-      ],
-      [
-        "Learn practical methods",
-        "Practise field-data quality review, spatial analysis and technical reporting in coursework or supervised projects."
-      ],
-      [
-        "Prove the work",
-        "Support a supervised monitoring or assessment case and explain sampling limits, uncertainty and mitigation options."
-      ],
-      [
-        "Enter the profession",
-        "Seek graduate environment, compliance or research roles. Check role-specific requirements before planning specialisation."
-      ]
-    ],
-    "do": "Report data limitations and fieldwork constraints.",
-    "dont": "Avoid implying that a small dataset establishes a long-term trend.",
-    "sources": [
-      [
-        "NParks conservation masterplan",
-        "https://www.nparks.gov.sg/nature/nature-conservation-masterplan"
-      ],
-      [
-        "Environmental Services skills framework",
-        "https://www.skillsfuture.gov.sg/skills-framework/environmental-services"
-      ]
-    ]
-  },
   "marine_biologist": {
     "stages": [
       [
@@ -2492,38 +2176,6 @@
       [
         "NParks conservation masterplan",
         "https://www.nparks.gov.sg/nature/nature-conservation-masterplan"
-      ],
-      [
-        "Environmental Services skills framework",
-        "https://www.skillsfuture.gov.sg/skills-framework/environmental-services"
-      ]
-    ]
-  },
-  "esg_analyst": {
-    "stages": [
-      [
-        "Build foundations",
-        "Study finance, sustainability or data analysis. Learn ESG metrics, corporate disclosures and materiality concepts."
-      ],
-      [
-        "Learn practical methods",
-        "Practise reviewing annual reports, reconciling measures and tracing reported claims to evidence; learn SGX reporting context."
-      ],
-      [
-        "Prove the work",
-        "Build a comparative company report using public data with methodology, uncertainty and explicit data gaps."
-      ],
-      [
-        "Enter the profession",
-        "Seek entry ESG, investment research or disclosure support roles. Deepen sector knowledge before selecting optional credentials."
-      ]
-    ],
-    "do": "Separate company disclosures from independently verified results.",
-    "dont": "Avoid treating third-party scores as complete or directly comparable.",
-    "sources": [
-      [
-        "SGX sustainability reporting guide",
-        "https://rulebook.sgx.com/rulebook/practice-note-7f-sustainability-reporting-guide"
       ],
       [
         "Environmental Services skills framework",
@@ -2816,34 +2468,6 @@
     ],
     "do": "Measure fulfilment quality and safety alongside cost.",
     "dont": "Avoid improving dispatch time by bypassing stock or vehicle checks.",
-    "sources": [
-      [
-        "Logistics skills framework",
-        "https://www.skillsfuture.gov.sg/skills-framework/logistics"
-      ]
-    ]
-  },
-  "supply_chain_analyst": {
-    "stages": [
-      [
-        "Check the starting route",
-        "Learn procurement, inventory, demand planning and logistics fundamentals through business or logistics study."
-      ],
-      [
-        "Practise key operations",
-        "Practise Excel, SQL and visualisation. Learn forecast error, lead-time variability, safety stock and data quality checks."
-      ],
-      [
-        "Build work evidence",
-        "Create a demand or inventory project with assumptions, service-level trade-offs and clear business implications."
-      ],
-      [
-        "Enter and grow",
-        "Apply for planning, inventory or supply chain analytics roles; choose employer-specific ERP skills after foundational work."
-      ]
-    ],
-    "do": "Explain how data limitations affect your recommendation.",
-    "dont": "Avoid judging forecasts purely on aggregate accuracy.",
     "sources": [
       [
         "Logistics skills framework",

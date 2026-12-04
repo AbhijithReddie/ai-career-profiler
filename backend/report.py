@@ -1,5 +1,5 @@
 """
-Builds the two-page PDF with a career roadmap and a BELLS Tech advertisement.
+Builds the one-page PDF career roadmap opened from the QR code.
 """
 
 import logging
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fpdf import FPDF
 
-from pamphlet import CATALOGUE, CONTACT, WHATSAPP, advert_tracks
+import quiz
 from roadmaps import roadmap_for
 
 logging.getLogger("fpdf").setLevel(logging.ERROR)     # quiet "missing glyph" notices
@@ -81,10 +81,11 @@ def circle(pdf, x, y, diameter, fill):
 
 def roadmap_page(pdf, profile):
     route = roadmap_for(profile)
-    stages = route["stages"]
+    chosen = profile["chosen"]
+    pathway = chosen.get("pathway") or {}
     pdf.add_page()
     box(pdf, 0, 0, 210, 297, (248, 246, 255))
-    box(pdf, 0, 0, 210, 53, INK)
+    box(pdf, 0, 0, 210, 50, INK)
     pdf.set_draw_color(111, 89, 184)
     pdf.set_line_width(.45)
     for size in (24, 34, 45):
@@ -94,94 +95,73 @@ def roadmap_page(pdf, profile):
     name = (profile.get("name") or "").strip()
     text(pdf, 14, 8, 136, f"{name}’s career roadmap" if name else "Your career roadmap",
          size=10.2, bold=True, colour=(220, 207, 255), lines=1)
-    text(pdf, 14, 17, 152, profile["chosen"]["name"], size=22, bold=True, colour=WHITE, lines=2)
-    text(pdf, 14, 43, 151, "Singapore career pathways", size=9.3, colour=(220, 207, 255))
+    text(pdf, 14, 17, 152, chosen["name"], size=22, bold=True, colour=WHITE, lines=2)
+    dream = profile.get("dream") or {}
+    note = (f"Skill check {dream['score']}/{dream['total']} · {dream['label']}" if dream.get("total")
+            else "Career Orbit · your next steps")
+    text(pdf, 14, 40, 151, note, size=9.3, colour=(220, 207, 255))
 
-    school = route["starting_point"]
-    top = 63
-    if school:
-        box(pdf, 15, 58, 180, 22, LILAC)
-        text(pdf, 18, 59.5, 174, school[0], size=9.1, bold=True)
-        text(pdf, 18, 65, 174, school[1], size=9.5, colour=MUTED, lines=3)
-        top = 85
+    top = 58
+    first = None
+    if pathway.get("requirement"):
+        first = ("Before you start", f"{pathway['requirement']} {pathway.get('title', '')}: {pathway.get('detail', '')}")
+    elif route["starting_point"]:
+        first = route["starting_point"]
+    if first:
+        box(pdf, 15, top, 180, 24, AQUA)
+        text(pdf, 18, top + 2, 174, first[0], size=10, bold=True)
+        text(pdf, 18, top + 8, 174, first[1], size=9.3, colour=MUTED, lines=3)
+        top += 29
 
-    bottom = 221
-    stride = min(39, (bottom - top) / len(stages))
+    text(pdf, 14, top, 180, "Your next steps", size=13, bold=True)
+    top += 9
+    stages = list(route["stages"])[:4]
+    stride = 25
     pdf.set_draw_color(159, 137, 220)
     pdf.set_line_width(.8)
-    pdf.line(19, top + 9, 19, top + (len(stages) - 1) * stride + 9)
+    pdf.line(19, top + 8, 19, top + (len(stages) - 1) * stride + 8)
     for index, (label, guidance) in enumerate(stages):
         y = top + index * stride
-        box(pdf, 29, y, 166, stride - 3.1, WHITE)
-        box(pdf, 29, y, 1.6, stride - 3.1, (LILAC, AQUA, PEACH)[index % 3])
+        box(pdf, 29, y, 166, stride - 3, WHITE)
         circle(pdf, 15, y + 4, 8, VIOLET)
         text(pdf, 16.25, y + 6, 5.5, str(index + 1), size=8.4, bold=True, colour=WHITE)
-        text(pdf, 33, y + 2, 158, label, size=11.5, bold=True)
-        text(pdf, 33, y + 8.2, 158, guidance, size=9.55, colour=MUTED, lines=3)
+        text(pdf, 33, y + 2, 158, label, size=11, bold=True)
+        text(pdf, 33, y + 8, 158, guidance, size=9.2, colour=MUTED, lines=3)
+    top += len(stages) * stride + 4
+
+    skills = profile.get("career_skills") or quiz.CAREERS.get(chosen["id"], {}).get("skills", [])
+    if skills:
+        text(pdf, 14, top, 180, "Skills to build", size=13, bold=True)
+        pdf.set_font(FONT, "B", 9.5)
+        x, y = 15, top + 9
+        for skill in skills[:6]:
+            width = pdf.get_string_width(clean(skill)) + 10
+            if x + width > 195:
+                x, y = 15, y + 10
+            box(pdf, x, y, width, 8, LILAC)
+            text(pdf, x + 3, y + 1.6, width - 4, skill, size=9.5, bold=True)
+            x += width + 4
+        top = y + 15
 
     for index, (label, content, colour) in enumerate([
-        ("Do", route["do"], AQUA), ("Don’t", route["dont"], PEACH),
+        ("Do", route["do"], AQUA), ("Watch out", route["dont"], PEACH),
     ]):
         x = 15 + index * 92
-        box(pdf, x, 226, 88, 34, colour)
-        text(pdf, x + 3, 228.5, 82, label, size=12, bold=True)
-        text(pdf, x + 3, 236, 82, content, size=9.3, colour=MUTED, lines=5)
+        box(pdf, x, top, 88, 30, colour)
+        text(pdf, x + 3, top + 2.5, 82, label, size=11.5, bold=True)
+        text(pdf, x + 3, top + 9.5, 82, content, size=9.2, colour=MUTED, lines=4)
+    top += 36
 
-    text(pdf, 14, 265, 181, "Check the current requirements", size=9.3, bold=True)
+    text(pdf, 14, top, 181, "Check the current requirements", size=9.3, bold=True)
     for index, (label, url) in enumerate(route["sources"][:3]):
-        text(pdf, 14 + index * 61, 271, 59, label, size=8.3, colour=VIOLET, lines=2, link=url)
-    text(pdf, 14, 285, 181, "Use this roadmap to plan next steps. Admission, registration and hiring decisions depend on the relevant organisation.",
+        text(pdf, 14 + index * 61, top + 6, 59, label, size=8.3, colour=VIOLET, lines=2, link=url)
+    text(pdf, 14, 285, 181, "A starting point, not a decision. Admission, registration and hiring depend on the relevant organisation.",
          size=7.6, colour=MUTED, lines=2)
-
-
-def advert_page(pdf):
-    pdf.add_page()
-    box(pdf, 0, 0, 210, 297, (250, 248, 255))
-    box(pdf, 0, 0, 210, 102, LILAC)
-    box(pdf, 0, 0, 210, 3, VIOLET)
-    text(pdf, 14, 12, 150, "BELLS TECH", size=16, bold=True, colour=VIOLET)
-    text(pdf, 14, 21, 150, "BELLS Institute of Higher Learning  ·  Singapore", size=9.5, colour=MUTED)
-    text(pdf, 14, 33, 143, "Build the skills for\nyour next move", size=29, bold=True, lines=2)
-    text(pdf, 14, 68, 126, "Explore hands-on short courses and career transition programmes in technology and digital skills.",
-         size=11, colour=MUTED, lines=3)
-    pdf.set_draw_color(160, 136, 225)
-    pdf.set_line_width(.5)
-    for size in (32, 44, 57):
-        pdf.ellipse(174 - size / 2, 62 - size / 2, size, size)
-    circle(pdf, 164, 52, 20, WHITE)
-    circle(pdf, 170, 58, 8, VIOLET)
-    circle(pdf, 146, 56, 6, (20, 123, 141))
-    circle(pdf, 190, 42, 5, (178, 97, 148))
-    circle(pdf, 181, 83, 4, VIOLET)
-
-    text(pdf, 14, 110, 182, "Explore BELLS Tech courses", size=17, bold=True)
-    for index, (title, courses) in enumerate(advert_tracks()):
-        x = 15 + index % 2 * 92
-        y = 124 + index // 2 * 47
-        colour = (AQUA, PEACH, LILAC, (238, 232, 252))[index]
-        box(pdf, x, y, 88, 43, colour)
-        text(pdf, x + 4, y + 3, 80, title, size=12.2, bold=True)
-        for course_index, course in enumerate(courses):
-            course_y = y + 13 + course_index * 12
-            circle(pdf, x + 5, course_y + 1.6, 1.6, VIOLET)
-            text(pdf, x + 9, course_y, 73, course["name"], size=9.7, colour=VIOLET, lines=2, link=course["url"])
-
-    box(pdf, 15, 222, 180, 15, WHITE)
-    text(pdf, 19, 225, 171, "Check the course page for schedules, entry requirements and funding eligibility.",
-         size=9.2, colour=MUTED, lines=2)
-    box(pdf, 15, 242, 180, 35, INK)
-    text(pdf, 19, 245, 172, "Find a course that fits your goals", size=14, bold=True, colour=WHITE)
-    text(pdf, 19, 256, 77, "Browse bellstech.sg/courses", size=10, bold=True, colour=(220, 207, 255), link=CATALOGUE)
-    text(pdf, 104, 256, 85, "WhatsApp +65 8087 0497", size=10, bold=True, colour=(199, 244, 247), link=WHATSAPP)
-    text(pdf, 19, 265, 171, "2 Leng Kee Road, Thye Hong Centre #04-08, Singapore 159086",
-         size=8.8, colour=WHITE, link=CONTACT)
-    text(pdf, 14, 284, 182, "Sponsored course guide  /  BELLS Tech", size=8.4, colour=MUTED)
 
 
 def build_pdf(profile):
     pdf = new_pdf()
-    pdf.set_title("Singapore career roadmap | BELLS Tech")
+    pdf.set_title(f"{clean(profile['chosen']['name'])} roadmap | Career Orbit")
     pdf.set_auto_page_break(False)
     roadmap_page(pdf, profile)
-    advert_page(pdf)
     return bytes(pdf.output())

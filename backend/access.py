@@ -27,14 +27,16 @@ ALLOWED_ORIGINS = [origin.strip().rstrip("/") for origin in os.environ.get("ALLO
                    if origin.strip()]
 # Optional pattern for preview deployments, e.g. ^https://ai-career-profiler-[a-z0-9-]+\.vercel\.app$
 ALLOWED_ORIGIN_REGEX = os.environ.get("ALLOWED_ORIGIN_REGEX", "")
+PREVIEW_ORIGIN = r"https://ai-career-profiler-git-[a-z0-9-]+\.vercel\.app"
 APP_PASSWORD = os.environ.get("APP_PASSWORD", "")
 ACCESS_TOKEN = hmac.new((APP_PASSWORD or "open").encode(), b"career-profiler-access", hashlib.sha256).hexdigest()
 
 RATE_LIMIT = int(os.environ.get("RATE_LIMIT", 20))              # AI calls per IP per 10 minutes (0 = off)
 DAILY_AI_LIMIT = int(os.environ.get("DAILY_AI_LIMIT", 1500))    # AI calls per day for everyone (0 = off)
 RATE_WINDOW_MINUTES = 10
-RATE_LIMITED = {"/api/match": 1, "/api/result": 1, "/api/jobs": 2, "/api/translate": 2}   # x RATE_LIMIT
-AI_PATHS = ["/api/match", "/api/result", "/api/translate"]
+RATE_LIMITED = {"/api/match": 1, "/api/result": 1, "/api/jobs": 2, "/api/translate": 2,
+                "/api/dream/quiz": 1, "/api/dream/result": 1}   # x RATE_LIMIT
+AI_PATHS = ["/api/match", "/api/result", "/api/translate", "/api/dream/quiz"]
 
 # Key for signing the AI's career picks. Derived from the server's secrets so every instance agrees.
 _secret_source = os.environ.get("SIGNING_SECRET") or "".join(
@@ -58,6 +60,9 @@ def origin_allowed(origin):
     if origin in ALLOWED_ORIGINS:
         return True
     if ALLOWED_ORIGIN_REGEX and re.fullmatch(ALLOWED_ORIGIN_REGEX, origin):
+        return True
+    # A branch preview of the API serves the branch preview of the website
+    if os.environ.get("VERCEL_ENV") == "preview" and re.fullmatch(PREVIEW_ORIGIN, origin):
         return True
     return not ALLOWED_ORIGINS and not ALLOWED_ORIGIN_REGEX
 

@@ -31,10 +31,10 @@ function ReportCode({ reportUrl }) {
   }, [reportUrl]);
   return (
     <div className="booth-report">
-      {qrImage && <img src={qrImage} alt={t("QR code for your career report")} width={144} height={144} />}
+      {qrImage && <img src={qrImage} alt={t("QR code for your career report")} width={176} height={176} />}
       <div>
         <h2>{t("Scan for your full plan")}</h2>
-        <p>{t("Your roadmap, BELLS Tech courses and a downloadable PDF.")}</p>
+        <p>{t("Your step-by-step roadmap and a one-page PDF, on your phone.")}</p>
         <a href={reportUrl} target="_blank" rel="noreferrer">{t("Open career pamphlet")} ↗</a>
       </div>
     </div>
@@ -58,25 +58,16 @@ export default function Plan({ result, onPlayAgain }) {
           <span>✦</span><span>✧</span><span>✦</span>
           <CareerPicture id={chosen.id} size={256} />
         </div>
-        <div className="eyebrow">{t("A career worth exploring")}</div>
+        <div className="eyebrow">{t(profile.dream ? "Your goal" : "A career worth exploring")}</div>
         <h1 id="booth-result-title">{t(chosen.name)}</h1>
+        {profile.dream?.total > 0 && (
+          <div className={`readiness level-${profile.dream.level}`}>
+            {t("Skill check {score}/{total} · {label}", { score: profile.dream.score, total: profile.dream.total,
+                                                          label: t(profile.dream.label) })}
+          </div>
+        )}
       </div>
       <p className="booth-finale-message">{message}</p>
-      {chosen.pathway && (
-        <div className="booth-pathway">
-          {chosen.pathway.requirement && <div className="eyebrow">{t("Singapore entry pathway")}</div>}
-          <h2>{t(chosen.pathway.title)}</h2>
-          <p>{t(chosen.pathway.detail)}</p>
-        </div>
-      )}
-      {profile.career_skills?.length > 0 && (
-        <section className="booth-primary-skills" aria-labelledby="booth-skills-title">
-          <h2 id="booth-skills-title">{t("Primary skills")}</h2>
-          <ul>
-            {profile.career_skills.map((skill) => <li key={skill}>{t(skill)}</li>)}
-          </ul>
-        </section>
-      )}
       {reportUrl ? <ReportCode key={reportUrl} reportUrl={reportUrl} /> :
         <Alert kind="info">{t("Your career pamphlet could not be saved.")}</Alert>}
       <button type="button" className="booth-button booth-return" onClick={onPlayAgain}>{t("Back to Home")}</button>
