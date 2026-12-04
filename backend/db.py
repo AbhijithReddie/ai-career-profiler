@@ -57,8 +57,10 @@ def load_catalog():
         careers = seed["careers"]
         with open(os.path.join(DATA_DIR, "questions.json"), encoding="utf-8") as file:
             questions = json.load(file)["questions"]
-    known = {career["id"] for career in seed["careers"]}
-    careers = [career for career in careers if career["id"] in known]   # careers removed from the JSON stay hidden
+    # data/careers.json is the source of truth for which careers exist and what they are called;
+    # database rows only add to it, so a catalogue edit works before it is re-seeded
+    stored = {career["id"]: career for career in careers}
+    careers = [{**stored.get(career["id"], {}), **career} for career in seed["careers"]]
     for question in questions:
         question.pop("position", None)
         if not question.get("stages"):
