@@ -1,9 +1,15 @@
 import { useEffect, useRef } from "react";
 import { useLanguage } from "../language.jsx";
-import { Alert, Button, CareerPicture, StepsBar } from "../components/ui.jsx";
+import { Alert, Button, CareerPicture, StepsBar, revealIntoView } from "../components/ui.jsx";
 import { DREAM_STEPS } from "./Mind.jsx";
 
 const LETTERS = "ABCD";
+
+// Questions get a little harder each time: warm-up, then building up, then medium
+export function levelOf(index, total) {
+  const share = index / Math.max(total - 1, 1);
+  return share < .3 ? "Warm-up" : share < .7 ? "Building up" : "Medium";
+}
 
 export function dreamScore(dream) {
   if (!dream?.questions) return { score: 0, total: 0 };
@@ -30,10 +36,10 @@ function Intro({ career, busy, failed, onStart, onSkip }) {
       <div className="eyebrow">{t("Your goal")}</div>
       <h1 id="dream-title">{t(career.name)}</h1>
       <p className="dream-lead">
-        {t("Great choice. Take a 5-question skill check built around real situations in this career. It takes about 2 minutes and shows where you already shine.")}
+        {t("Great choice. Take a 7-question skill check built around real situations in this career. It starts easy and gets a little harder each time, and shows where you already shine.")}
       </p>
       <ul className="dream-perks">
-        <li><span aria-hidden="true">⚡</span>{t("5 quick challenges")}</li>
+        <li><span aria-hidden="true">⚡</span>{t("7 challenges, easy to medium")}</li>
         <li><span aria-hidden="true">💡</span>{t("Learn something from every answer")}</li>
         <li><span aria-hidden="true">🗺️</span>{t("Your roadmap at the end")}</li>
       </ul>
@@ -58,8 +64,16 @@ function Challenge({ dream, career, onPick, onNext }) {
   const streak = streakOf(dream);
   const heading = useRef(null);
   const next = useRef(null);
-  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [index]);
-  useEffect(() => { if (answered) next.current?.focus({ preventScroll: true }); }, [answered]);
+  const feedback = useRef(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    requestAnimationFrame(() => revealIntoView(heading.current, "center"));
+  }, [index]);
+  useEffect(() => {
+    if (!answered) return;
+    next.current?.focus({ preventScroll: true });
+    requestAnimationFrame(() => revealIntoView(feedback.current, "nearest"));
+  }, [answered]);
 
   return (
     <section className="dream-stage dream-play" aria-labelledby="challenge-title">
@@ -75,6 +89,9 @@ function Challenge({ dream, career, onPick, onNext }) {
           {streak >= 2 ? t("🔥 {count} in a row", { count: streak }) : t("Challenge {number}/{total}", { number: index + 1, total: dream.questions.length })}
         </div>
       </div>
+      <span className={`level-chip level-${levelOf(index, dream.questions.length).split(" ")[0].toLowerCase()}`}>
+        {t(levelOf(index, dream.questions.length))}
+      </span>
       <h1 id="challenge-title" ref={heading} tabIndex={-1}>{question.question}</h1>
       <div className="dream-options">
         {question.options.map((option, at) => {
@@ -91,7 +108,7 @@ function Challenge({ dream, career, onPick, onNext }) {
         })}
       </div>
       {answered && (
-        <div className={`dream-feedback ${right ? "right" : "wrong"}`} role="status">
+        <div ref={feedback} className={`dream-feedback ${right ? "right" : "wrong"}`} role="status">
           <strong>{right ? t("Nice, that’s it!") : t("Not quite, here’s why")}</strong>
           {question.why && <p>{question.why}</p>}
           <button type="button" ref={next} className="btn primary" onClick={onNext}>

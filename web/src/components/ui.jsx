@@ -140,3 +140,13 @@ export function Tags({ skills, kind }) {
   const mark = kind === "have" ? "✓ " : "+ ";
   return skills.map((skill) => <span key={skill} className={`tag ${kind}`}>{mark}{t(skill)}</span>);
 }
+
+// Bring something that just appeared into view, only if it isn't already fully visible
+export function revealIntoView(element, block = "center") {
+  if (!element || typeof element.scrollIntoView !== "function") return;
+  const box = element.getBoundingClientRect();
+  const header = 72;   // sticky brand bar
+  if (box.top >= header && box.bottom <= window.innerHeight) return;
+  const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  element.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block });
+}

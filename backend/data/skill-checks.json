@@ -1,17 +1,6 @@
 {
  "data_engineer": [
   {
-   "question": "A daily job loads yesterday's sales into a warehouse. It fails halfway and is re-run. What stops the re-run from creating duplicate rows?",
-   "options": [
-    "Making the load idempotent, e.g. MERGE/upsert on a key",
-    "Adding more Spark executors",
-    "Switching the file format from CSV to JSON",
-    "Running the job with a bigger timeout"
-   ],
-   "answer": 0,
-   "why": "Idempotent loads (upsert/MERGE on a business key) give the same result however many times they run."
-  },
-  {
    "question": "Which tool is most commonly used to schedule and monitor batch data pipelines with dependencies between tasks?",
    "options": [
     "Apache Airflow",
@@ -21,17 +10,6 @@
    ],
    "answer": 0,
    "why": "Airflow models pipelines as DAGs of dependent tasks with retries and scheduling. Splunk is log search, Ansible is config management, Jenkins is CI/CD."
-  },
-  {
-   "question": "You need to store a huge table so analysts can read only 3 of its 80 columns quickly. Which format fits best?",
-   "options": [
-    "Parquet (columnar)",
-    "CSV",
-    "JSON lines",
-    "XML"
-   ],
-   "answer": 0,
-   "why": "Columnar formats like Parquet let queries read just the columns they need and compress well."
   },
   {
    "question": "In a star schema, where do measurable numbers like order amount usually live?",
@@ -45,6 +23,17 @@
    "why": "Fact tables hold measures; dimension tables hold descriptive attributes like customer or product."
   },
   {
+   "question": "You need to store a huge table so analysts can read only 3 of its 80 columns quickly. Which format fits best?",
+   "options": [
+    "Parquet (columnar)",
+    "CSV",
+    "JSON lines",
+    "XML"
+   ],
+   "answer": 0,
+   "why": "Columnar formats like Parquet let queries read just the columns they need and compress well."
+  },
+  {
    "question": "What is the main difference between ETL and ELT?",
    "options": [
     "ELT loads raw data first and transforms inside the warehouse",
@@ -54,19 +43,52 @@
    ],
    "answer": 0,
    "why": "In ELT the warehouse's compute does the transformation after loading; ETL transforms before loading."
+  },
+  {
+   "question": "A daily job loads yesterday's sales into a warehouse. It fails halfway and is re-run. What stops the re-run from creating duplicate rows?",
+   "options": [
+    "Making the load idempotent, e.g. MERGE/upsert on a key",
+    "Adding more Spark executors",
+    "Switching the file format from CSV to JSON",
+    "Running the job with a bigger timeout"
+   ],
+   "answer": 0,
+   "why": "Idempotent loads (upsert/MERGE on a business key) give the same result however many times they run."
+  },
+  {
+   "question": "An orders dashboard must update within seconds of each purchase. Which approach fits best?",
+   "options": [
+    "Stream events with Kafka and process them continuously",
+    "A nightly Airflow batch job",
+    "A weekly CSV export",
+    "Manual uploads to the warehouse"
+   ],
+   "answer": 0,
+   "why": "Near-real-time needs streaming; batch jobs only refresh on a schedule."
+  },
+  {
+   "question": "A customer moves city and you must keep both the old and new address for history. Which technique?",
+   "options": [
+    "Slowly Changing Dimension Type 2",
+    "Overwrite the row (Type 1)",
+    "Delete and re-insert the customer",
+    "Store the address in a log file"
+   ],
+   "answer": 0,
+   "why": "SCD Type 2 adds a new row with validity dates, preserving history."
   }
  ],
  "data_analyst": [
   {
-   "question": "Sales rose 20% in December. What is the best first check before calling it a success?",
+   "question": "You want to show how monthly revenue changed over two years. Which chart is clearest?",
    "options": [
-    "Compare with December last year to rule out seasonality",
-    "Add a pie chart",
-    "Remove the smallest stores",
-    "Change the date format"
+    "Line chart",
+    "Pie chart",
+    "Scatter plot",
+    "Treemap"
    ],
    "answer": 0,
-   "why": "Comparing like-for-like periods separates real growth from normal seasonal peaks."
+   "why": "Line charts show trends over time best."
   },
   {
    "question": "Which SQL clause filters results AFTER a GROUP BY aggregation?",
@@ -80,15 +102,15 @@
    "why": "WHERE filters rows before grouping; HAVING filters groups after aggregation."
   },
   {
-   "question": "You want to show how monthly revenue changed over two years. Which chart is clearest?",
+   "question": "Two columns move together strongly (correlation 0.9). What can you safely say?",
    "options": [
-    "Line chart",
-    "Pie chart",
-    "Scatter plot",
-    "Treemap"
+    "They are related, but one doesn't necessarily cause the other",
+    "One definitely causes the other",
+    "The data must be wrong",
+    "They are unrelated"
    ],
    "answer": 0,
-   "why": "Line charts show trends over time best."
+   "why": "Correlation shows association, not causation."
   },
   {
    "question": "Average salary in a team is far above the median. What does this usually suggest?",
@@ -102,18 +124,73 @@
    "why": "The mean is sensitive to outliers; the median is not."
   },
   {
-   "question": "Two columns move together strongly (correlation 0.9). What can you safely say?",
+   "question": "Sales rose 20% in December. What is the best first check before calling it a success?",
    "options": [
-    "They are related, but one doesn't necessarily cause the other",
-    "One definitely causes the other",
-    "The data must be wrong",
-    "They are unrelated"
+    "Compare with December last year to rule out seasonality",
+    "Add a pie chart",
+    "Remove the smallest stores",
+    "Change the date format"
    ],
    "answer": 0,
-   "why": "Correlation shows association, not causation."
+   "why": "Comparing like-for-like periods separates real growth from normal seasonal peaks."
+  },
+  {
+   "question": "Which SQL JOIN keeps every customer, even those with no orders?",
+   "options": [
+    "LEFT JOIN from customers to orders",
+    "INNER JOIN",
+    "CROSS JOIN",
+    "A self JOIN on orders"
+   ],
+   "answer": 0,
+   "why": "A LEFT JOIN keeps all rows from the left table."
+  },
+  {
+   "question": "Conversion improved after a website redesign, but traffic sources also changed that month. What's the safest conclusion?",
+   "options": [
+    "Compare like-for-like segments before crediting the redesign",
+    "The redesign caused the improvement",
+    "The data must be wrong",
+    "Traffic sources never matter"
+   ],
+   "answer": 0,
+   "why": "Mix changes can create apparent improvements (Simpson's paradox)."
   }
  ],
  "data_scientist": [
+  {
+   "question": "Which method predicts a number such as house price?",
+   "options": [
+    "Regression",
+    "Classification",
+    "Clustering",
+    "Association rules"
+   ],
+   "answer": 0,
+   "why": "Regression predicts continuous values; classification predicts categories."
+  },
+  {
+   "question": "Grouping customers into segments without any labels is an example of…",
+   "options": [
+    "Unsupervised learning (clustering)",
+    "Supervised learning",
+    "Reinforcement learning",
+    "Time-series forecasting"
+   ],
+   "answer": 0,
+   "why": "Clustering finds structure in unlabelled data."
+  },
+  {
+   "question": "Why do we keep a separate test set that the model never sees during training?",
+   "options": [
+    "To estimate how it will perform on new data",
+    "To make training faster",
+    "To increase training accuracy",
+    "To reduce the number of features"
+   ],
+   "answer": 0,
+   "why": "Held-out data gives an honest estimate of real-world performance."
+  },
   {
    "question": "Your model scores 99% accuracy on training data but 65% on new data. What is most likely happening?",
    "options": [
@@ -137,51 +214,29 @@
    "why": "With imbalanced classes, use precision, recall or F1 instead."
   },
   {
-   "question": "Which method predicts a number such as house price?",
+   "question": "You scale features using the mean of the whole dataset before splitting into train and test. What's the problem?",
    "options": [
-    "Regression",
-    "Classification",
-    "Clustering",
-    "Association rules"
+    "Data leakage from the test set",
+    "The model will train faster",
+    "Nothing, this is best practice",
+    "It removes outliers"
    ],
    "answer": 0,
-   "why": "Regression predicts continuous values; classification predicts categories."
+   "why": "Fit preprocessing on training data only, then apply it to test data."
   },
   {
-   "question": "Why do we keep a separate test set that the model never sees during training?",
+   "question": "Which technique gives a more reliable estimate of performance on a small dataset?",
    "options": [
-    "To estimate how it will perform on new data",
-    "To make training faster",
-    "To increase training accuracy",
-    "To reduce the number of features"
+    "k-fold cross-validation",
+    "One random 50/50 split",
+    "Testing on the training data",
+    "Removing half the features"
    ],
    "answer": 0,
-   "why": "Held-out data gives an honest estimate of real-world performance."
-  },
-  {
-   "question": "Grouping customers into segments without any labels is an example of…",
-   "options": [
-    "Unsupervised learning (clustering)",
-    "Supervised learning",
-    "Reinforcement learning",
-    "Time-series forecasting"
-   ],
-   "answer": 0,
-   "why": "Clustering finds structure in unlabelled data."
+   "why": "Cross-validation averages results over several splits."
   }
  ],
  "software_engineer": [
-  {
-   "question": "Two developers changed the same lines of a file in Git. What happens when merging?",
-   "options": [
-    "A merge conflict that someone must resolve",
-    "Git keeps the newest change silently",
-    "The repository is deleted",
-    "Both changes are discarded"
-   ],
-   "answer": 0,
-   "why": "Git can't decide automatically, so it marks a conflict for a human to resolve."
-  },
   {
    "question": "Which HTTP status code means the requested resource was not found?",
    "options": [
@@ -192,17 +247,6 @@
    ],
    "answer": 0,
    "why": "404 = Not Found, 200 = OK, 500 = server error, 301 = moved permanently."
-  },
-  {
-   "question": "Searching a sorted list of 1 million items, which approach is fastest?",
-   "options": [
-    "Binary search",
-    "Checking every item in order",
-    "Sorting it again first",
-    "Random guessing"
-   ],
-   "answer": 0,
-   "why": "Binary search halves the range each step: about 20 steps for a million items."
   },
   {
    "question": "What is the main purpose of a unit test?",
@@ -216,6 +260,28 @@
    "why": "Unit tests check individual functions or classes in isolation."
   },
   {
+   "question": "Two developers changed the same lines of a file in Git. What happens when merging?",
+   "options": [
+    "A merge conflict that someone must resolve",
+    "Git keeps the newest change silently",
+    "The repository is deleted",
+    "Both changes are discarded"
+   ],
+   "answer": 0,
+   "why": "Git can't decide automatically, so it marks a conflict for a human to resolve."
+  },
+  {
+   "question": "Searching a sorted list of 1 million items, which approach is fastest?",
+   "options": [
+    "Binary search",
+    "Checking every item in order",
+    "Sorting it again first",
+    "Random guessing"
+   ],
+   "answer": 0,
+   "why": "Binary search halves the range each step: about 20 steps for a million items."
+  },
+  {
    "question": "A web page loads slowly because it calls the database inside a loop for each item. What usually fixes it?",
    "options": [
     "Fetch all needed rows in one query",
@@ -225,30 +291,41 @@
    ],
    "answer": 0,
    "why": "This is the 'N+1 query' problem; batching into one query removes many round trips."
+  },
+  {
+   "question": "Which data structure gives the fastest lookup of a user by their unique ID?",
+   "options": [
+    "Hash map (dictionary)",
+    "Linked list",
+    "Unsorted array",
+    "Stack"
+   ],
+   "answer": 0,
+   "why": "Hash maps give average constant-time lookups by key."
+  },
+  {
+   "question": "Two users update the same bank balance at the same moment and one update is lost. This is a…",
+   "options": [
+    "Race condition",
+    "Memory leak",
+    "Syntax error",
+    "Deadlock-free update"
+   ],
+   "answer": 0,
+   "why": "Concurrent writes need locking or transactions."
   }
  ],
  "ai_engineer": [
   {
-   "question": "A chatbot must answer questions from a company's own documents. Which approach fits best?",
+   "question": "Which library is widely used for building deep learning models?",
    "options": [
-    "Retrieval-augmented generation (RAG)",
-    "Training a model from scratch",
-    "Image classification",
-    "Linear regression"
+    "PyTorch",
+    "jQuery",
+    "Bootstrap",
+    "Pandas Profiling"
    ],
    "answer": 0,
-   "why": "RAG retrieves relevant document chunks and gives them to the language model as context."
-  },
-  {
-   "question": "What does an embedding represent?",
-   "options": [
-    "Text or images as numeric vectors that capture meaning",
-    "A compressed ZIP file",
-    "A database password",
-    "A neural network's error"
-   ],
-   "answer": 0,
-   "why": "Similar meanings end up close together in embedding space."
+   "why": "PyTorch and TensorFlow are the main deep learning frameworks."
   },
   {
    "question": "An LLM confidently invents a fact that isn't true. This is called…",
@@ -262,15 +339,26 @@
    "why": "Grounding answers in sources (e.g. RAG) helps reduce hallucinations."
   },
   {
-   "question": "Which library is widely used for building deep learning models?",
+   "question": "What does an embedding represent?",
    "options": [
-    "PyTorch",
-    "jQuery",
-    "Bootstrap",
-    "Pandas Profiling"
+    "Text or images as numeric vectors that capture meaning",
+    "A compressed ZIP file",
+    "A database password",
+    "A neural network's error"
    ],
    "answer": 0,
-   "why": "PyTorch and TensorFlow are the main deep learning frameworks."
+   "why": "Similar meanings end up close together in embedding space."
+  },
+  {
+   "question": "A chatbot must answer questions from a company's own documents. Which approach fits best?",
+   "options": [
+    "Retrieval-augmented generation (RAG)",
+    "Training a model from scratch",
+    "Image classification",
+    "Linear regression"
+   ],
+   "answer": 0,
+   "why": "RAG retrieves relevant document chunks and gives them to the language model as context."
   },
   {
    "question": "Before deploying a model, why test it on data from a different time period?",
@@ -282,6 +370,28 @@
    ],
    "answer": 0,
    "why": "Data drift over time is a common reason models fail after deployment."
+  },
+  {
+   "question": "A RAG chatbot gives answers from the wrong documents. What should you check first?",
+   "options": [
+    "How documents are chunked and retrieved",
+    "The colour of the chat window",
+    "The model's training date",
+    "The number of users"
+   ],
+   "answer": 0,
+   "why": "Poor chunking or retrieval feeds the model irrelevant context."
+  },
+  {
+   "question": "You need a model to always return valid JSON for your app. What helps most?",
+   "options": [
+    "Structured output / a JSON schema with validation",
+    "A higher temperature",
+    "Longer prompts with no format",
+    "Removing the system prompt"
+   ],
+   "answer": 0,
+   "why": "Schemas plus validation make outputs reliable."
   }
  ],
  "cybersecurity": [
@@ -308,17 +418,6 @@
    "why": "Even if a password leaks, the attacker still needs the second factor."
   },
   {
-   "question": "A tool collects logs from many servers and alerts on suspicious activity. This is a…",
-   "options": [
-    "SIEM (e.g. Splunk)",
-    "Compiler",
-    "Load balancer",
-    "Version control system"
-   ],
-   "answer": 0,
-   "why": "SIEM tools centralise logs and detect threats."
-  },
-  {
    "question": "Which practice best limits damage if one employee account is compromised?",
    "options": [
     "Least privilege: give only the access each role needs",
@@ -330,6 +429,17 @@
    "why": "Least privilege limits what an attacker can reach."
   },
   {
+   "question": "A tool collects logs from many servers and alerts on suspicious activity. This is a…",
+   "options": [
+    "SIEM (e.g. Splunk)",
+    "Compiler",
+    "Load balancer",
+    "Version control system"
+   ],
+   "answer": 0,
+   "why": "SIEM tools centralise logs and detect threats."
+  },
+  {
    "question": "Ransomware has encrypted a company's files. What makes recovery possible without paying?",
    "options": [
     "Recent offline backups",
@@ -339,9 +449,64 @@
    ],
    "answer": 0,
    "why": "Offline, tested backups are the key defence against ransomware."
+  },
+  {
+   "question": "A website puts user input directly into a database query. Which attack does this allow?",
+   "options": [
+    "SQL injection",
+    "Phishing",
+    "Brute force",
+    "DDoS"
+   ],
+   "answer": 0,
+   "why": "Parameterised queries prevent SQL injection."
+  },
+  {
+   "question": "Which principle means checking every request, even from inside the company network?",
+   "options": [
+    "Zero trust",
+    "Security through obscurity",
+    "Open access",
+    "Air gapping"
+   ],
+   "answer": 0,
+   "why": "Zero trust never assumes the internal network is safe."
   }
  ],
  "doctor": [
+  {
+   "question": "Which organ produces insulin?",
+   "options": [
+    "Pancreas",
+    "Liver",
+    "Kidney",
+    "Spleen"
+   ],
+   "answer": 0,
+   "why": "Beta cells in the pancreas make insulin."
+  },
+  {
+   "question": "A normal resting heart rate for an adult is about…",
+   "options": [
+    "60–100 beats per minute",
+    "20–40 beats per minute",
+    "150–180 beats per minute",
+    "5–10 beats per minute"
+   ],
+   "answer": 0,
+   "why": "60–100 bpm is the usual adult resting range."
+  },
+  {
+   "question": "Before a procedure, what must a doctor get from the patient?",
+   "options": [
+    "Informed consent",
+    "A social media follow",
+    "A written exam",
+    "A second phone number"
+   ],
+   "answer": 0,
+   "why": "Patients must understand the risks and agree."
+  },
   {
    "question": "A patient has a fever and a cough. What should a doctor do first?",
    "options": [
@@ -365,37 +530,26 @@
    "why": "Antibiotics act on bacteria, not viruses."
   },
   {
-   "question": "Which organ produces insulin?",
+   "question": "A patient with chest pain spreading to the left arm and sweating should be treated as a possible…",
    "options": [
-    "Pancreas",
-    "Liver",
-    "Kidney",
-    "Spleen"
+    "Heart attack, needing urgent care",
+    "Muscle strain only",
+    "Indigestion to treat at home",
+    "Anxiety, so no tests"
    ],
    "answer": 0,
-   "why": "Beta cells in the pancreas make insulin."
+   "why": "These are classic warning signs of a heart attack."
   },
   {
-   "question": "Before a procedure, what must a doctor get from the patient?",
+   "question": "Why do doctors ask about all medicines a patient already takes?",
    "options": [
-    "Informed consent",
-    "A social media follow",
-    "A written exam",
-    "A second phone number"
+    "To avoid harmful drug interactions",
+    "For billing only",
+    "To fill in time",
+    "Because it's tradition"
    ],
    "answer": 0,
-   "why": "Patients must understand the risks and agree."
-  },
-  {
-   "question": "A normal resting heart rate for an adult is about…",
-   "options": [
-    "60–100 beats per minute",
-    "20–40 beats per minute",
-    "150–180 beats per minute",
-    "5–10 beats per minute"
-   ],
-   "answer": 0,
-   "why": "60–100 bpm is the usual adult resting range."
+   "why": "Interactions can make treatment unsafe."
   }
  ],
  "nurse": [
@@ -411,6 +565,17 @@
    "why": "Hand hygiene is the cornerstone of infection control."
   },
   {
+   "question": "Why are patients who can't move turned regularly?",
+   "options": [
+    "To prevent pressure sores",
+    "To keep them awake",
+    "To change the bedsheets",
+    "To measure their height"
+   ],
+   "answer": 0,
+   "why": "Pressure relief prevents skin breakdown."
+  },
+  {
    "question": "Before giving medication, a nurse checks the 'rights'. Which is one of them?",
    "options": [
     "Right patient",
@@ -420,6 +585,17 @@
    ],
    "answer": 0,
    "why": "Right patient, drug, dose, route and time."
+  },
+  {
+   "question": "A patient's family asks for their medical details by phone. What should the nurse do?",
+   "options": [
+    "Check the patient's consent before sharing",
+    "Share everything to be helpful",
+    "Hang up immediately",
+    "Post an update online"
+   ],
+   "answer": 0,
+   "why": "Patient confidentiality comes first."
   },
   {
    "question": "A patient suddenly becomes confused and breathless. What should the nurse do first?",
@@ -433,50 +609,39 @@
    "why": "ABC (airway, breathing, circulation) comes first."
   },
   {
-   "question": "Why are patients who can't move turned regularly?",
+   "question": "A patient's oxygen saturation drops from 97% to 88%. What does this suggest?",
    "options": [
-    "To prevent pressure sores",
-    "To keep them awake",
-    "To change the bedsheets",
-    "To measure their height"
+    "Their oxygen level is falling and needs urgent review",
+    "A normal reading",
+    "The patient is dehydrated only",
+    "The thermometer is broken"
    ],
    "answer": 0,
-   "why": "Pressure relief prevents skin breakdown."
+   "why": "Below about 92% usually needs prompt escalation."
   },
   {
-   "question": "A patient's family asks for their medical details by phone. What should the nurse do?",
+   "question": "Handing over to the next shift, what is most important to share?",
    "options": [
-    "Check the patient's consent before sharing",
-    "Share everything to be helpful",
-    "Hang up immediately",
-    "Post an update online"
+    "Each patient's condition, changes and pending tasks",
+    "Your break times",
+    "The ward's cleaning schedule",
+    "Visitor names only"
    ],
    "answer": 0,
-   "why": "Patient confidentiality comes first."
+   "why": "Structured handovers (e.g. SBAR) keep care safe."
   }
  ],
  "lawyer": [
   {
-   "question": "A client tells you something in confidence about their case. What protects it?",
+   "question": "Which document sets out the terms two companies agree to follow?",
    "options": [
-    "Lawyer–client privilege",
-    "Freedom of information",
-    "Copyright",
-    "A trademark"
+    "A contract",
+    "An affidavit",
+    "A summons",
+    "A will"
    ],
    "answer": 0,
-   "why": "Privilege protects confidential legal communications."
-  },
-  {
-   "question": "You are asked to represent two parties on opposite sides of the same dispute. What's the problem?",
-   "options": [
-    "A conflict of interest",
-    "Too much paperwork",
-    "Double the fees",
-    "Nothing, it's allowed"
-   ],
-   "answer": 0,
-   "why": "A lawyer can't act for both sides of the same matter."
+   "why": "Contracts record legally binding agreements."
   },
   {
    "question": "In a criminal trial, who usually has to prove guilt?",
@@ -490,15 +655,15 @@
    "why": "The accused is presumed innocent until proven guilty."
   },
   {
-   "question": "Which document sets out the terms two companies agree to follow?",
+   "question": "A client tells you something in confidence about their case. What protects it?",
    "options": [
-    "A contract",
-    "An affidavit",
-    "A summons",
-    "A will"
+    "Lawyer–client privilege",
+    "Freedom of information",
+    "Copyright",
+    "A trademark"
    ],
    "answer": 0,
-   "why": "Contracts record legally binding agreements."
+   "why": "Privilege protects confidential legal communications."
   },
   {
    "question": "What is a 'precedent'?",
@@ -510,20 +675,42 @@
    ],
    "answer": 0,
    "why": "Common-law systems rely on precedents."
+  },
+  {
+   "question": "You are asked to represent two parties on opposite sides of the same dispute. What's the problem?",
+   "options": [
+    "A conflict of interest",
+    "Too much paperwork",
+    "Double the fees",
+    "Nothing, it's allowed"
+   ],
+   "answer": 0,
+   "why": "A lawyer can't act for both sides of the same matter."
+  },
+  {
+   "question": "A contract term is unclear and both sides read it differently. What usually decides its meaning?",
+   "options": [
+    "How a reasonable reader would understand it in context",
+    "Whoever is richer",
+    "The longest clause",
+    "The lawyer's opinion alone"
+   ],
+   "answer": 0,
+   "why": "Courts look at the objective meaning in context."
+  },
+  {
+   "question": "Missing a court filing deadline can most likely…",
+   "options": [
+    "Damage or lose the client's case",
+    "Have no effect",
+    "Earn extra fees",
+    "Delay the judge's holiday"
+   ],
+   "answer": 0,
+   "why": "Limitation and filing deadlines are strictly enforced."
   }
  ],
  "accountant": [
-  {
-   "question": "Which statement shows a company's revenue and expenses over a period?",
-   "options": [
-    "Income statement (profit and loss)",
-    "Balance sheet",
-    "Bank reconciliation",
-    "Share register"
-   ],
-   "answer": 0,
-   "why": "The P&L shows performance; the balance sheet shows position at a date."
-  },
   {
    "question": "Assets = Liabilities + …?",
    "options": [
@@ -536,15 +723,15 @@
    "why": "This is the accounting equation."
   },
   {
-   "question": "A company buys a machine that will last 5 years. How is its cost usually spread?",
+   "question": "Which statement shows a company's revenue and expenses over a period?",
    "options": [
-    "Depreciation over its useful life",
-    "All expensed today",
-    "Never recorded",
-    "Added to revenue"
+    "Income statement (profit and loss)",
+    "Balance sheet",
+    "Bank reconciliation",
+    "Share register"
    ],
    "answer": 0,
-   "why": "Depreciation matches the cost to the years the asset is used."
+   "why": "The P&L shows performance; the balance sheet shows position at a date."
   },
   {
    "question": "The bank statement and the cash book don't match. What do you prepare?",
@@ -558,6 +745,17 @@
    "why": "Reconciliation explains differences like uncleared cheques."
   },
   {
+   "question": "A company buys a machine that will last 5 years. How is its cost usually spread?",
+   "options": [
+    "Depreciation over its useful life",
+    "All expensed today",
+    "Never recorded",
+    "Added to revenue"
+   ],
+   "answer": 0,
+   "why": "Depreciation matches the cost to the years the asset is used."
+  },
+  {
    "question": "Why do auditors test a sample of transactions?",
    "options": [
     "To get reasonable assurance the accounts are fairly stated",
@@ -567,9 +765,42 @@
    ],
    "answer": 0,
    "why": "Auditors give an independent opinion on the accounts."
+  },
+  {
+   "question": "Income earned in March but paid in April is recorded in March under…",
+   "options": [
+    "Accrual accounting",
+    "Cash accounting",
+    "Tax accounting only",
+    "Budgeting"
+   ],
+   "answer": 0,
+   "why": "Accruals match income and expenses to the period they relate to."
+  },
+  {
+   "question": "A company has profit but cannot pay its bills. What is the issue?",
+   "options": [
+    "Poor liquidity / cash flow",
+    "Too much equity",
+    "High depreciation",
+    "Too few auditors"
+   ],
+   "answer": 0,
+   "why": "Profit is not the same as cash available."
   }
  ],
  "bank_officer": [
+  {
+   "question": "Which product lets a customer earn a fixed interest rate for a fixed period?",
+   "options": [
+    "Fixed deposit",
+    "Current account",
+    "Credit card",
+    "Demand draft"
+   ],
+   "answer": 0,
+   "why": "FDs lock money for a term at a set rate."
+  },
   {
    "question": "A customer wants to open an account. What must the bank verify first?",
    "options": [
@@ -580,17 +811,6 @@
    ],
    "answer": 0,
    "why": "Know-Your-Customer checks are required by law."
-  },
-  {
-   "question": "Someone deposits large cash amounts just below the reporting limit, again and again. What might this signal?",
-   "options": [
-    "Possible money laundering ('structuring')",
-    "Good saving habits",
-    "A bank error",
-    "A tax refund"
-   ],
-   "answer": 0,
-   "why": "Structuring to avoid reporting thresholds is a red flag."
   },
   {
    "question": "If interest rates rise, what usually happens to new loan EMIs?",
@@ -604,17 +824,6 @@
    "why": "Higher rates mean higher repayments."
   },
   {
-   "question": "Which product lets a customer earn a fixed interest rate for a fixed period?",
-   "options": [
-    "Fixed deposit",
-    "Current account",
-    "Credit card",
-    "Demand draft"
-   ],
-   "answer": 0,
-   "why": "FDs lock money for a term at a set rate."
-  },
-  {
    "question": "Before recommending an investment product, what should a banker check?",
    "options": [
     "The customer's goals and risk appetite",
@@ -624,42 +833,42 @@
    ],
    "answer": 0,
    "why": "Suitability protects the customer."
+  },
+  {
+   "question": "Someone deposits large cash amounts just below the reporting limit, again and again. What might this signal?",
+   "options": [
+    "Possible money laundering ('structuring')",
+    "Good saving habits",
+    "A bank error",
+    "A tax refund"
+   ],
+   "answer": 0,
+   "why": "Structuring to avoid reporting thresholds is a red flag."
+  },
+  {
+   "question": "A borrower's loan EMI is unpaid for over 90 days. In banking this is usually classed as…",
+   "options": [
+    "A non-performing asset (NPA)",
+    "A fixed deposit",
+    "A current account",
+    "A premium customer"
+   ],
+   "answer": 0,
+   "why": "Loans overdue 90+ days are typically treated as NPAs."
+  },
+  {
+   "question": "Why does a bank check a borrower's credit score?",
+   "options": [
+    "To judge how likely they are to repay",
+    "To set their account colour",
+    "To choose their branch",
+    "To decide their salary"
+   ],
+   "answer": 0,
+   "why": "Credit history predicts repayment risk."
   }
  ],
  "financial_analyst": [
-  {
-   "question": "A company's revenue grows but its cash keeps falling. What should you look at?",
-   "options": [
-    "The cash flow statement and working capital",
-    "The logo design",
-    "Employee birthdays",
-    "The share price only"
-   ],
-   "answer": 0,
-   "why": "Profit isn't cash; receivables and inventory can tie up cash."
-  },
-  {
-   "question": "What does a P/E ratio compare?",
-   "options": [
-    "Share price with earnings per share",
-    "Profit with expenses",
-    "Price with employees",
-    "Pay with experience"
-   ],
-   "answer": 0,
-   "why": "P/E shows how much investors pay for each unit of earnings."
-  },
-  {
-   "question": "Money received in 5 years is worth less than the same money today mainly because of…",
-   "options": [
-    "The time value of money",
-    "Exchange rates only",
-    "Taxes only",
-    "Accounting rules"
-   ],
-   "answer": 0,
-   "why": "Money today can be invested to earn a return."
-  },
   {
    "question": "Which tool do analysts use most to build financial models?",
    "options": [
@@ -681,9 +890,97 @@
    ],
    "answer": 0,
    "why": "Diversification reduces the impact of any single investment failing."
+  },
+  {
+   "question": "Money received in 5 years is worth less than the same money today mainly because of…",
+   "options": [
+    "The time value of money",
+    "Exchange rates only",
+    "Taxes only",
+    "Accounting rules"
+   ],
+   "answer": 0,
+   "why": "Money today can be invested to earn a return."
+  },
+  {
+   "question": "What does a P/E ratio compare?",
+   "options": [
+    "Share price with earnings per share",
+    "Profit with expenses",
+    "Price with employees",
+    "Pay with experience"
+   ],
+   "answer": 0,
+   "why": "P/E shows how much investors pay for each unit of earnings."
+  },
+  {
+   "question": "A company's revenue grows but its cash keeps falling. What should you look at?",
+   "options": [
+    "The cash flow statement and working capital",
+    "The logo design",
+    "Employee birthdays",
+    "The share price only"
+   ],
+   "answer": 0,
+   "why": "Profit isn't cash; receivables and inventory can tie up cash."
+  },
+  {
+   "question": "A company's debt-to-equity ratio jumps sharply. What does that suggest?",
+   "options": [
+    "Higher financial risk from more borrowing",
+    "Higher cash in hand",
+    "Lower interest costs",
+    "More shareholders"
+   ],
+   "answer": 0,
+   "why": "More leverage means more fixed obligations."
+  },
+  {
+   "question": "Discounted cash flow (DCF) valuation depends most on…",
+   "options": [
+    "Future cash flow forecasts and the discount rate",
+    "Last year's logo",
+    "The number of employees",
+    "Share trading volume"
+   ],
+   "answer": 0,
+   "why": "Small changes in these inputs move the value a lot."
   }
  ],
  "teacher": [
+  {
+   "question": "What makes a learning objective useful?",
+   "options": [
+    "It is specific and can be checked",
+    "It is very long",
+    "It uses difficult words",
+    "It is secret"
+   ],
+   "answer": 0,
+   "why": "Clear, measurable objectives guide teaching and assessment."
+  },
+  {
+   "question": "Why plan different tasks for different students in one class?",
+   "options": [
+    "Students learn at different levels and speeds",
+    "It looks busier",
+    "To reduce marking",
+    "Rules require it daily"
+   ],
+   "answer": 0,
+   "why": "This is differentiation."
+  },
+  {
+   "question": "A student is often disruptive. What usually works best first?",
+   "options": [
+    "Talk privately to understand the cause",
+    "Shout in front of the class",
+    "Ignore it forever",
+    "Give the whole class extra homework"
+   ],
+   "answer": 0,
+   "why": "Understanding the reason helps solve the behaviour."
+  },
   {
    "question": "Half the class got the same question wrong in a test. What's the best next step?",
    "options": [
@@ -707,37 +1004,26 @@
    "why": "Formative checks guide teaching in the moment."
   },
   {
-   "question": "A student is often disruptive. What usually works best first?",
+   "question": "Students forget a topic a week after the test. What helps long-term memory?",
    "options": [
-    "Talk privately to understand the cause",
-    "Shout in front of the class",
-    "Ignore it forever",
-    "Give the whole class extra homework"
+    "Spaced revision and low-stakes quizzes",
+    "One long revision the night before",
+    "Reading notes once",
+    "Skipping practice"
    ],
    "answer": 0,
-   "why": "Understanding the reason helps solve the behaviour."
+   "why": "Spaced retrieval practice strengthens memory."
   },
   {
-   "question": "Why plan different tasks for different students in one class?",
+   "question": "A student with dyslexia struggles with reading tasks. What's a fair adjustment?",
    "options": [
-    "Students learn at different levels and speeds",
-    "It looks busier",
-    "To reduce marking",
-    "Rules require it daily"
+    "Extra time or audio versions of texts",
+    "Lower their grade",
+    "Ignore it",
+    "Move them to the back"
    ],
    "answer": 0,
-   "why": "This is differentiation."
-  },
-  {
-   "question": "What makes a learning objective useful?",
-   "options": [
-    "It is specific and can be checked",
-    "It is very long",
-    "It uses difficult words",
-    "It is secret"
-   ],
-   "answer": 0,
-   "why": "Clear, measurable objectives guide teaching and assessment."
+   "why": "Reasonable adjustments help students show what they know."
   }
  ],
  "uniformed_officer": [
@@ -753,6 +1039,17 @@
    "why": "Safety of life comes first."
   },
   {
+   "question": "What should an officer do when taking a statement from a witness?",
+   "options": [
+    "Record their own words accurately",
+    "Suggest what they should say",
+    "Skip the details",
+    "Only write a summary from memory"
+   ],
+   "answer": 0,
+   "why": "Accurate statements are key evidence."
+  },
+  {
    "question": "Why must evidence be handled carefully and logged?",
    "options": [
     "To keep a clear chain of custody for court",
@@ -762,6 +1059,17 @@
    ],
    "answer": 0,
    "why": "Broken chain of custody can make evidence unusable."
+  },
+  {
+   "question": "A senior colleague asks you to ignore a minor crime by a friend. What should you do?",
+   "options": [
+    "Act with integrity and follow the law",
+    "Ignore it to fit in",
+    "Ask for money",
+    "Post about it"
+   ],
+   "answer": 0,
+   "why": "Integrity is central to policing."
   },
   {
    "question": "A crowd is getting angry during an argument. What usually helps most at first?",
@@ -775,40 +1083,29 @@
    "why": "De-escalation reduces risk for everyone."
   },
   {
-   "question": "What should an officer do when taking a statement from a witness?",
+   "question": "A suspect is arrested. What must they be told?",
    "options": [
-    "Record their own words accurately",
-    "Suggest what they should say",
-    "Skip the details",
-    "Only write a summary from memory"
+    "The reason for arrest and their rights",
+    "Nothing until court",
+    "Only the officer's name",
+    "The station's phone number"
    ],
    "answer": 0,
-   "why": "Accurate statements are key evidence."
+   "why": "Informing people of grounds and rights is a basic legal duty."
   },
   {
-   "question": "A senior colleague asks you to ignore a minor crime by a friend. What should you do?",
+   "question": "Several witnesses give slightly different versions of an incident. What should you do?",
    "options": [
-    "Act with integrity and follow the law",
-    "Ignore it to fit in",
-    "Ask for money",
-    "Post about it"
+    "Record each account separately and compare with evidence",
+    "Choose the most confident witness",
+    "Merge them into one story",
+    "Discard them all"
    ],
    "answer": 0,
-   "why": "Integrity is central to policing."
+   "why": "Separate statements avoid contaminating evidence."
   }
  ],
  "military_officer": [
-  {
-   "question": "Your team must cross a river at night. What do you do first?",
-   "options": [
-    "Plan the route and brief everyone on roles",
-    "Start crossing immediately",
-    "Wait for morning without telling anyone",
-    "Let each person choose their own way"
-   ],
-   "answer": 0,
-   "why": "Clear planning and briefing come first."
-  },
   {
    "question": "In a chain of command, whom do you report to?",
    "options": [
@@ -819,17 +1116,6 @@
    ],
    "answer": 0,
    "why": "Orders and reports flow through the chain of command."
-  },
-  {
-   "question": "A soldier in your unit is exhausted and making mistakes. As a leader you should…",
-   "options": [
-    "Check on them and adjust tasks",
-    "Punish them in public",
-    "Ignore it",
-    "Give them more duties"
-   ],
-   "answer": 0,
-   "why": "Looking after people keeps the team effective."
   },
   {
    "question": "Why are drills practised repeatedly?",
@@ -843,6 +1129,28 @@
    "why": "Repetition builds reliable responses."
   },
   {
+   "question": "A soldier in your unit is exhausted and making mistakes. As a leader you should…",
+   "options": [
+    "Check on them and adjust tasks",
+    "Punish them in public",
+    "Ignore it",
+    "Give them more duties"
+   ],
+   "answer": 0,
+   "why": "Looking after people keeps the team effective."
+  },
+  {
+   "question": "Your team must cross a river at night. What do you do first?",
+   "options": [
+    "Plan the route and brief everyone on roles",
+    "Start crossing immediately",
+    "Wait for morning without telling anyone",
+    "Let each person choose their own way"
+   ],
+   "answer": 0,
+   "why": "Clear planning and briefing come first."
+  },
+  {
    "question": "What does 'mission first, people always' mean?",
    "options": [
     "Achieve the task while caring for your team",
@@ -852,6 +1160,28 @@
    ],
    "answer": 0,
    "why": "Good officers balance both."
+  },
+  {
+   "question": "During an exercise, your plan is failing because conditions changed. What should a good leader do?",
+   "options": [
+    "Adapt the plan and communicate changes clearly",
+    "Stick to the plan no matter what",
+    "Stop all communication",
+    "Blame the team"
+   ],
+   "answer": 0,
+   "why": "Flexibility with clear communication keeps the mission on track."
+  },
+  {
+   "question": "Why is a debrief held after an operation?",
+   "options": [
+    "To learn what worked and what to improve",
+    "To assign punishments",
+    "To skip reporting",
+    "To celebrate only"
+   ],
+   "answer": 0,
+   "why": "After-action reviews drive improvement."
   }
  ],
  "pilot": [
@@ -865,6 +1195,17 @@
    ],
    "answer": 0,
    "why": "Checklists prevent missed critical steps."
+  },
+  {
+   "question": "Which instrument shows the aircraft's height above sea level?",
+   "options": [
+    "Altimeter",
+    "Compass",
+    "Fuel gauge",
+    "Tachometer"
+   ],
+   "answer": 0,
+   "why": "The altimeter shows altitude."
   },
   {
    "question": "What does air traffic control (ATC) mainly do?",
@@ -889,17 +1230,6 @@
    "why": "Alternates are planned for exactly this."
   },
   {
-   "question": "Which instrument shows the aircraft's height above sea level?",
-   "options": [
-    "Altimeter",
-    "Compass",
-    "Fuel gauge",
-    "Tachometer"
-   ],
-   "answer": 0,
-   "why": "The altimeter shows altitude."
-  },
-  {
    "question": "Why do two pilots cross-check each other's actions?",
    "options": [
     "To catch mistakes early (crew resource management)",
@@ -909,20 +1239,31 @@
    ],
    "answer": 0,
    "why": "CRM reduces errors in the cockpit."
+  },
+  {
+   "question": "During take-off roll an engine fails before decision speed (V1). What is the standard action?",
+   "options": [
+    "Reject (abort) the take-off",
+    "Continue the take-off",
+    "Turn off all lights",
+    "Call the cabin crew first"
+   ],
+   "answer": 0,
+   "why": "Before V1 there's enough runway to stop safely."
+  },
+  {
+   "question": "Why do pilots calculate weight and balance before flight?",
+   "options": [
+    "The aircraft must be within safe limits to fly and handle properly",
+    "To decide meal service",
+    "For passenger comfort only",
+    "To choose a gate"
+   ],
+   "answer": 0,
+   "why": "Out-of-limit loading affects control and performance."
   }
  ],
  "civil_engineer": [
-  {
-   "question": "Which material is strong in compression but weak in tension, so steel bars are added?",
-   "options": [
-    "Concrete",
-    "Glass",
-    "Rubber",
-    "Copper"
-   ],
-   "answer": 0,
-   "why": "Reinforced concrete combines concrete's compression strength with steel's tensile strength."
-  },
   {
    "question": "Before designing a building's foundation, what must be tested?",
    "options": [
@@ -933,6 +1274,17 @@
    ],
    "answer": 0,
    "why": "Soil tests decide the foundation type."
+  },
+  {
+   "question": "Which material is strong in compression but weak in tension, so steel bars are added?",
+   "options": [
+    "Concrete",
+    "Glass",
+    "Rubber",
+    "Copper"
+   ],
+   "answer": 0,
+   "why": "Reinforced concrete combines concrete's compression strength with steel's tensile strength."
   },
   {
    "question": "Why are 'curing' periods needed after pouring concrete?",
@@ -946,6 +1298,17 @@
    "why": "Keeping concrete moist lets it hydrate and gain strength."
   },
   {
+   "question": "What does a bill of quantities list?",
+   "options": [
+    "Materials and work items with quantities for costing",
+    "Workers' phone numbers",
+    "Safety slogans",
+    "Site photos"
+   ],
+   "answer": 0,
+   "why": "It's the basis of estimating and tendering."
+  },
+  {
    "question": "A beam bends too much under load. What usually helps?",
    "options": [
     "Increase its depth or use stiffer material",
@@ -957,15 +1320,26 @@
    "why": "Deeper sections resist bending better."
   },
   {
-   "question": "What does a bill of quantities list?",
+   "question": "A building on soft clay starts sinking unevenly. This is called…",
    "options": [
-    "Materials and work items with quantities for costing",
-    "Workers' phone numbers",
-    "Safety slogans",
-    "Site photos"
+    "Differential settlement",
+    "Thermal expansion",
+    "Corrosion",
+    "Creep of steel"
    ],
    "answer": 0,
-   "why": "It's the basis of estimating and tendering."
+   "why": "Uneven settlement can crack structures; foundations must suit the soil."
+  },
+  {
+   "question": "Why are expansion joints left in long concrete roads and bridges?",
+   "options": [
+    "To allow movement from temperature changes",
+    "To save concrete",
+    "For drainage only",
+    "To mark lanes"
+   ],
+   "answer": 0,
+   "why": "Joints prevent cracking as materials expand and contract."
   }
  ],
  "mechanical_engineer": [
@@ -981,17 +1355,6 @@
    "why": "F = ma."
   },
   {
-   "question": "A shaft keeps breaking after many cycles of loading, though each load is small. This is…",
-   "options": [
-    "Fatigue failure",
-    "Corrosion only",
-    "Thermal expansion",
-    "Buckling of a column"
-   ],
-   "answer": 0,
-   "why": "Repeated loading causes fatigue cracks."
-  },
-  {
    "question": "Which software is used to design 3D parts?",
    "options": [
     "CAD software (e.g. SolidWorks)",
@@ -1001,6 +1364,17 @@
    ],
    "answer": 0,
    "why": "CAD tools create detailed 3D models and drawings."
+  },
+  {
+   "question": "What does a heat exchanger do?",
+   "options": [
+    "Transfers heat between two fluids",
+    "Generates electricity directly",
+    "Measures pressure",
+    "Stores fuel"
+   ],
+   "answer": 0,
+   "why": "Used in AC units, car radiators and plants."
   },
   {
    "question": "Why are tolerances written on engineering drawings?",
@@ -1014,15 +1388,37 @@
    "why": "Tolerances ensure parts fit together."
   },
   {
-   "question": "What does a heat exchanger do?",
+   "question": "A shaft keeps breaking after many cycles of loading, though each load is small. This is…",
    "options": [
-    "Transfers heat between two fluids",
-    "Generates electricity directly",
-    "Measures pressure",
-    "Stores fuel"
+    "Fatigue failure",
+    "Corrosion only",
+    "Thermal expansion",
+    "Buckling of a column"
    ],
    "answer": 0,
-   "why": "Used in AC units, car radiators and plants."
+   "why": "Repeated loading causes fatigue cracks."
+  },
+  {
+   "question": "A part made of steel rusts quickly in a humid factory. Which is a practical fix?",
+   "options": [
+    "Use a protective coating or stainless steel",
+    "Paint it a darker colour",
+    "Increase its size",
+    "Run the machine faster"
+   ],
+   "answer": 0,
+   "why": "Coatings or corrosion-resistant materials protect against rust."
+  },
+  {
+   "question": "Why add a safety factor when designing a part?",
+   "options": [
+    "To cover uncertainty in loads and material strength",
+    "To make it lighter",
+    "To reduce cost",
+    "Only for appearance"
+   ],
+   "answer": 0,
+   "why": "Designs are made stronger than the expected load."
   }
  ],
  "architect": [
@@ -1038,15 +1434,15 @@
    "why": "Elevations show outside faces; sections cut through the building."
   },
   {
-   "question": "Why do architects study the sun's path for a site?",
+   "question": "What makes a building accessible?",
    "options": [
-    "To plan light, shade and heat gain",
-    "To choose the paint brand",
-    "To set the building price",
-    "To pick the contractor"
+    "Ramps, wide doors and lifts for people with disabilities",
+    "Expensive furniture",
+    "Tall windows only",
+    "A big parking lot"
    ],
    "answer": 0,
-   "why": "Orientation affects comfort and energy use."
+   "why": "Universal design serves everyone."
   },
   {
    "question": "Which rules limit how tall or large you can build on a plot?",
@@ -1060,15 +1456,15 @@
    "why": "Local codes set height, setbacks and floor area."
   },
   {
-   "question": "What makes a building accessible?",
+   "question": "Why do architects study the sun's path for a site?",
    "options": [
-    "Ramps, wide doors and lifts for people with disabilities",
-    "Expensive furniture",
-    "Tall windows only",
-    "A big parking lot"
+    "To plan light, shade and heat gain",
+    "To choose the paint brand",
+    "To set the building price",
+    "To pick the contractor"
    ],
    "answer": 0,
-   "why": "Universal design serves everyone."
+   "why": "Orientation affects comfort and energy use."
   },
   {
    "question": "Which software is widely used for Building Information Modelling (BIM)?",
@@ -1080,19 +1476,41 @@
    ],
    "answer": 0,
    "why": "BIM tools like Revit model a building's data in 3D."
+  },
+  {
+   "question": "A client wants a hot, sunny room to stay cooler without more AC. What's a good design move?",
+   "options": [
+    "Add shading like overhangs or louvres",
+    "Use bigger west-facing windows",
+    "Paint the interior black",
+    "Remove insulation"
+   ],
+   "answer": 0,
+   "why": "External shading blocks solar heat before it enters."
+  },
+  {
+   "question": "Why is a site survey done before design starts?",
+   "options": [
+    "To know levels, boundaries and existing features",
+    "To choose furniture",
+    "To set the client's budget",
+    "For marketing photos"
+   ],
+   "answer": 0,
+   "why": "Accurate site data prevents costly redesign."
   }
  ],
  "athlete": [
   {
-   "question": "An athlete feels sharp pain in a muscle during training. What should they do?",
+   "question": "Before a match, what is the main purpose of a warm-up?",
    "options": [
-    "Stop, and get it checked",
-    "Push through the pain",
-    "Train harder tomorrow",
-    "Ignore it"
+    "Raise body temperature and reduce injury risk",
+    "Tire the muscles",
+    "Show off to the crowd",
+    "Waste time"
    ],
    "answer": 0,
-   "why": "Training through injury often makes it worse."
+   "why": "Warm-ups prepare the body for intense effort."
   },
   {
    "question": "Why are rest days part of a training plan?",
@@ -1106,15 +1524,15 @@
    "why": "Adaptation happens during recovery."
   },
   {
-   "question": "Before a match, what is the main purpose of a warm-up?",
+   "question": "An athlete feels sharp pain in a muscle during training. What should they do?",
    "options": [
-    "Raise body temperature and reduce injury risk",
-    "Tire the muscles",
-    "Show off to the crowd",
-    "Waste time"
+    "Stop, and get it checked",
+    "Push through the pain",
+    "Train harder tomorrow",
+    "Ignore it"
    ],
    "answer": 0,
-   "why": "Warm-ups prepare the body for intense effort."
+   "why": "Training through injury often makes it worse."
   },
   {
    "question": "A cricketer wants to improve consistency. What helps most?",
@@ -1137,6 +1555,28 @@
    ],
    "answer": 0,
    "why": "Athletes are responsible for everything in their body."
+  },
+  {
+   "question": "An athlete improves fast at first, then progress stalls. What usually helps?",
+   "options": [
+    "Gradually changing training load or methods",
+    "Training the same way harder every day",
+    "Stopping all training",
+    "Only watching videos"
+   ],
+   "answer": 0,
+   "why": "Progressive overload and variety break plateaus."
+  },
+  {
+   "question": "Why do athletes track sleep and recovery?",
+   "options": [
+    "Recovery strongly affects performance and injury risk",
+    "To post on social media",
+    "It doesn't matter",
+    "To skip training"
+   ],
+   "answer": 0,
+   "why": "Poor recovery leads to fatigue and injuries."
   }
  ],
  "entrepreneur": [
@@ -1174,6 +1614,17 @@
    "why": "Willingness to pay shows real value."
   },
   {
+   "question": "Revenue is up but profit is down. What should you look at first?",
+   "options": [
+    "Costs and margins",
+    "Number of social posts",
+    "Website colours",
+    "Office decor"
+   ],
+   "answer": 0,
+   "why": "Rising costs can eat into growing revenue."
+  },
+  {
    "question": "Why do investors care about the size of the market?",
    "options": [
     "It limits how big the business can grow",
@@ -1185,29 +1636,29 @@
    "why": "Big markets allow big outcomes."
   },
   {
-   "question": "Revenue is up but profit is down. What should you look at first?",
+   "question": "Your startup gets many sign-ups but most stop using it after a week. What is the main problem?",
    "options": [
-    "Costs and margins",
-    "Number of social posts",
-    "Website colours",
-    "Office decor"
+    "Low retention: the product isn't delivering lasting value",
+    "Too many customers",
+    "The logo",
+    "Too much funding"
    ],
    "answer": 0,
-   "why": "Rising costs can eat into growing revenue."
+   "why": "Growth without retention isn't sustainable."
+  },
+  {
+   "question": "What is a 'pivot'?",
+   "options": [
+    "Changing strategy based on what you learned",
+    "Closing the company",
+    "Hiring a CEO",
+    "Raising prices only"
+   ],
+   "answer": 0,
+   "why": "Pivots change direction while keeping what works."
   }
  ],
  "digital_marketer": [
-  {
-   "question": "Your ad has many clicks but very few purchases. What should you check?",
-   "options": [
-    "The landing page and whether the ad matches it",
-    "The number of likes",
-    "The company logo",
-    "The office Wi-Fi"
-   ],
-   "answer": 0,
-   "why": "Conversion problems often sit on the landing page."
-  },
   {
    "question": "What does SEO mainly aim to improve?",
    "options": [
@@ -1218,17 +1669,6 @@
    ],
    "answer": 0,
    "why": "SEO grows unpaid search traffic."
-  },
-  {
-   "question": "You test two versions of an email subject line to see which performs better. This is…",
-   "options": [
-    "A/B testing",
-    "Retargeting",
-    "Influencer marketing",
-    "Affiliate marketing"
-   ],
-   "answer": 0,
-   "why": "A/B tests compare variants with real users."
   },
   {
    "question": "Which metric shows the share of visitors who complete a goal?",
@@ -1242,6 +1682,17 @@
    "why": "Conversions / visitors."
   },
   {
+   "question": "You test two versions of an email subject line to see which performs better. This is…",
+   "options": [
+    "A/B testing",
+    "Retargeting",
+    "Influencer marketing",
+    "Affiliate marketing"
+   ],
+   "answer": 0,
+   "why": "A/B tests compare variants with real users."
+  },
+  {
    "question": "Why define a target audience before running ads?",
    "options": [
     "So the message and budget reach the right people",
@@ -1251,41 +1702,52 @@
    ],
    "answer": 0,
    "why": "Targeting improves results per rupee spent."
+  },
+  {
+   "question": "Your ad has many clicks but very few purchases. What should you check?",
+   "options": [
+    "The landing page and whether the ad matches it",
+    "The number of likes",
+    "The company logo",
+    "The office Wi-Fi"
+   ],
+   "answer": 0,
+   "why": "Conversion problems often sit on the landing page."
+  },
+  {
+   "question": "Customer acquisition cost is higher than the customer's lifetime value. What does it mean?",
+   "options": [
+    "You lose money on each new customer",
+    "Marketing is very efficient",
+    "Prices are too low only",
+    "You need more followers"
+   ],
+   "answer": 0,
+   "why": "LTV should comfortably exceed CAC."
+  },
+  {
+   "question": "Showing ads to people who visited your site but didn't buy is called…",
+   "options": [
+    "Retargeting",
+    "SEO",
+    "Cold emailing",
+    "Influencer seeding"
+   ],
+   "answer": 0,
+   "why": "Retargeting reminds warm visitors to return."
   }
  ],
  "product_manager": [
   {
-   "question": "Users keep asking for a feature. What should a PM do first?",
+   "question": "Who should a PM work most closely with to build features?",
    "options": [
-    "Understand the underlying problem they're trying to solve",
-    "Build it immediately",
-    "Ignore it",
-    "Ask the CEO to decide"
+    "Engineers and designers",
+    "Only the finance team",
+    "Only customers",
+    "Nobody"
    ],
    "answer": 0,
-   "why": "Solve the real need, not just the request."
-  },
-  {
-   "question": "Which metric best shows whether users keep coming back?",
-   "options": [
-    "Retention",
-    "Page views",
-    "Number of features",
-    "Team size"
-   ],
-   "answer": 0,
-   "why": "Retention reflects lasting value."
-  },
-  {
-   "question": "There are 20 ideas and time for 3. What helps choose?",
-   "options": [
-    "Prioritise by impact versus effort",
-    "Pick the newest ideas",
-    "Let the loudest person decide",
-    "Do all 20 badly"
-   ],
-   "answer": 0,
-   "why": "Frameworks like RICE weigh value against cost."
+   "why": "PMs align engineering, design and business."
   },
   {
    "question": "What is an MVP?",
@@ -1299,29 +1761,62 @@
    "why": "It's built to learn quickly."
   },
   {
-   "question": "Who should a PM work most closely with to build features?",
+   "question": "Which metric best shows whether users keep coming back?",
    "options": [
-    "Engineers and designers",
-    "Only the finance team",
-    "Only customers",
-    "Nobody"
+    "Retention",
+    "Page views",
+    "Number of features",
+    "Team size"
    ],
    "answer": 0,
-   "why": "PMs align engineering, design and business."
+   "why": "Retention reflects lasting value."
+  },
+  {
+   "question": "Users keep asking for a feature. What should a PM do first?",
+   "options": [
+    "Understand the underlying problem they're trying to solve",
+    "Build it immediately",
+    "Ignore it",
+    "Ask the CEO to decide"
+   ],
+   "answer": 0,
+   "why": "Solve the real need, not just the request."
+  },
+  {
+   "question": "There are 20 ideas and time for 3. What helps choose?",
+   "options": [
+    "Prioritise by impact versus effort",
+    "Pick the newest ideas",
+    "Let the loudest person decide",
+    "Do all 20 badly"
+   ],
+   "answer": 0,
+   "why": "Frameworks like RICE weigh value against cost."
+  },
+  {
+   "question": "A feature is used by only 2% of users but costs a lot to maintain. What's a sensible step?",
+   "options": [
+    "Review its value and consider simplifying or removing it",
+    "Add more features to it",
+    "Hide the usage data",
+    "Double its budget"
+   ],
+   "answer": 0,
+   "why": "Focus resources where they create value."
+  },
+  {
+   "question": "Engineering says a feature takes 3 months, but sales promised it next week. What should a PM do?",
+   "options": [
+    "Reset expectations and agree a realistic plan",
+    "Force engineers to rush",
+    "Ignore sales",
+    "Ship it half-tested"
+   ],
+   "answer": 0,
+   "why": "PMs align stakeholders on realistic scope and timing."
   }
  ],
  "graphic_designer": [
-  {
-   "question": "Text on a poster is hard to read. What usually helps most?",
-   "options": [
-    "Increase contrast between text and background",
-    "Use more fonts",
-    "Add more decoration",
-    "Make the text smaller"
-   ],
-   "answer": 0,
-   "why": "Contrast drives legibility."
-  },
   {
    "question": "Which file type keeps a logo sharp at any size?",
    "options": [
@@ -1356,6 +1851,17 @@
    "why": "Grids create order and balance."
   },
   {
+   "question": "Text on a poster is hard to read. What usually helps most?",
+   "options": [
+    "Increase contrast between text and background",
+    "Use more fonts",
+    "Add more decoration",
+    "Make the text smaller"
+   ],
+   "answer": 0,
+   "why": "Contrast drives legibility."
+  },
+  {
    "question": "A client gives vague feedback 'make it pop'. What should you do?",
    "options": [
     "Ask questions to understand what they want",
@@ -1365,9 +1871,42 @@
    ],
    "answer": 0,
    "why": "Clarifying feedback saves rework."
+  },
+  {
+   "question": "A brand uses 6 different fonts on one flyer. What's the likely problem?",
+   "options": [
+    "It looks inconsistent and cluttered",
+    "It is perfectly balanced",
+    "It prints faster",
+    "It improves SEO"
+   ],
+   "answer": 0,
+   "why": "Limit type to one or two families for clarity."
+  },
+  {
+   "question": "Why export images for websites at the right size instead of huge originals?",
+   "options": [
+    "Faster page loading",
+    "Better print quality",
+    "Brighter colours",
+    "Fewer layers"
+   ],
+   "answer": 0,
+   "why": "Oversized images slow sites down."
   }
  ],
  "research_scientist": [
+  {
+   "question": "What should come before running an experiment?",
+   "options": [
+    "A clear hypothesis and method",
+    "The conclusion",
+    "The press release",
+    "The award"
+   ],
+   "answer": 0,
+   "why": "Plan what you test and how."
+  },
   {
    "question": "In an experiment, the group that does NOT receive the treatment is the…",
    "options": [
@@ -1378,6 +1917,17 @@
    ],
    "answer": 0,
    "why": "Controls show what happens without the treatment."
+  },
+  {
+   "question": "Why is peer review used before publishing?",
+   "options": [
+    "Other experts check the methods and claims",
+    "To make papers longer",
+    "To add pictures",
+    "To translate papers"
+   ],
+   "answer": 0,
+   "why": "It's quality control for science."
   },
   {
    "question": "Your result can't be repeated by another lab. What's the concern?",
@@ -1391,17 +1941,6 @@
    "why": "Reliable results should be reproducible."
   },
   {
-   "question": "What should come before running an experiment?",
-   "options": [
-    "A clear hypothesis and method",
-    "The conclusion",
-    "The press release",
-    "The award"
-   ],
-   "answer": 0,
-   "why": "Plan what you test and how."
-  },
-  {
    "question": "A p-value below 0.05 is commonly read as…",
    "options": [
     "Statistically significant",
@@ -1413,29 +1952,29 @@
    "why": "Significant does not mean proven or important."
   },
   {
-   "question": "Why is peer review used before publishing?",
+   "question": "Your sample of 8 people shows a big effect. What's the main concern?",
    "options": [
-    "Other experts check the methods and claims",
-    "To make papers longer",
-    "To add pictures",
-    "To translate papers"
+    "The sample is too small to be reliable",
+    "The effect is definitely real",
+    "The method is perfect",
+    "There is no concern"
    ],
    "answer": 0,
-   "why": "It's quality control for science."
+   "why": "Small samples give unstable results."
+  },
+  {
+   "question": "Why are experiments 'blinded'?",
+   "options": [
+    "To stop expectations biasing the results",
+    "To save money",
+    "To make papers shorter",
+    "To hide the data"
+   ],
+   "answer": 0,
+   "why": "Blinding reduces observer and participant bias."
   }
  ],
  "chef": [
-  {
-   "question": "Raw chicken and salad are on the same board. What's the risk?",
-   "options": [
-    "Cross-contamination",
-    "Overcooking",
-    "Seasoning loss",
-    "Freezer burn"
-   ],
-   "answer": 0,
-   "why": "Raw meat bacteria can spread to ready-to-eat food."
-  },
   {
    "question": "'Mise en place' means…",
    "options": [
@@ -1448,15 +1987,26 @@
    "why": "Preparation keeps service smooth."
   },
   {
-   "question": "Food should be kept out of which temperature range as much as possible?",
+   "question": "Raw chicken and salad are on the same board. What's the risk?",
    "options": [
-    "About 5–60°C (the danger zone)",
-    "Below 0°C",
-    "Above 100°C",
-    "Exactly 20°C"
+    "Cross-contamination",
+    "Overcooking",
+    "Seasoning loss",
+    "Freezer burn"
    ],
    "answer": 0,
-   "why": "Bacteria grow fastest in the danger zone."
+   "why": "Raw meat bacteria can spread to ready-to-eat food."
+  },
+  {
+   "question": "Why rotate stock 'first in, first out'?",
+   "options": [
+    "Use older ingredients before they expire",
+    "To confuse staff",
+    "To save fridge space",
+    "It's not needed"
+   ],
+   "answer": 0,
+   "why": "FIFO reduces waste and risk."
   },
   {
    "question": "A dish tastes flat. What often fixes it?",
@@ -1470,29 +2020,40 @@
    "why": "Salt and acid lift flavour."
   },
   {
-   "question": "Why rotate stock 'first in, first out'?",
+   "question": "Food should be kept out of which temperature range as much as possible?",
    "options": [
-    "Use older ingredients before they expire",
-    "To confuse staff",
-    "To save fridge space",
-    "It's not needed"
+    "About 5–60°C (the danger zone)",
+    "Below 0°C",
+    "Above 100°C",
+    "Exactly 20°C"
    ],
    "answer": 0,
-   "why": "FIFO reduces waste and risk."
+   "why": "Bacteria grow fastest in the danger zone."
+  },
+  {
+   "question": "A sauce made with flour and butter as the base starts with a…",
+   "options": [
+    "Roux",
+    "Brine",
+    "Glaze",
+    "Marinade"
+   ],
+   "answer": 0,
+   "why": "A roux thickens sauces like béchamel."
+  },
+  {
+   "question": "Why rest meat after cooking?",
+   "options": [
+    "Juices redistribute, so it stays moist",
+    "To cool it for the fridge",
+    "To add salt",
+    "To change its colour"
+   ],
+   "answer": 0,
+   "why": "Resting keeps meat juicy when sliced."
   }
  ],
  "journalist": [
-  {
-   "question": "A viral post claims a celebrity has died. What should a journalist do?",
-   "options": [
-    "Verify with reliable sources before publishing",
-    "Publish fast to be first",
-    "Copy the post",
-    "Ignore it forever"
-   ],
-   "answer": 0,
-   "why": "Accuracy beats speed."
-  },
   {
    "question": "What goes in the first paragraph of a news story?",
    "options": [
@@ -1503,6 +2064,28 @@
    ],
    "answer": 0,
    "why": "Inverted pyramid: key facts first."
+  },
+  {
+   "question": "Which is a primary source?",
+   "options": [
+    "An eyewitness you interviewed",
+    "Another newspaper's article",
+    "A rumour on social media",
+    "Your guess"
+   ],
+   "answer": 0,
+   "why": "Primary sources have first-hand knowledge."
+  },
+  {
+   "question": "A viral post claims a celebrity has died. What should a journalist do?",
+   "options": [
+    "Verify with reliable sources before publishing",
+    "Publish fast to be first",
+    "Copy the post",
+    "Ignore it forever"
+   ],
+   "answer": 0,
+   "why": "Accuracy beats speed."
   },
   {
    "question": "A source wants to stay anonymous. What must you do?",
@@ -1527,39 +2110,39 @@
    "why": "Right of reply is standard practice."
   },
   {
-   "question": "Which is a primary source?",
+   "question": "A government report has numbers that look wrong. What should you do?",
    "options": [
-    "An eyewitness you interviewed",
-    "Another newspaper's article",
-    "A rumour on social media",
-    "Your guess"
+    "Check the source data and ask the department to explain",
+    "Publish that it's fake",
+    "Ignore it",
+    "Change the numbers yourself"
    ],
    "answer": 0,
-   "why": "Primary sources have first-hand knowledge."
+   "why": "Verify before reporting errors."
+  },
+  {
+   "question": "Which practice keeps news reporting separate from opinion?",
+   "options": [
+    "Label opinion pieces clearly",
+    "Mix views into every story",
+    "Avoid quotes",
+    "Only use anonymous sources"
+   ],
+   "answer": 0,
+   "why": "Readers should know what is fact and what is comment."
   }
  ],
  "hr_specialist": [
   {
-   "question": "Many good employees are leaving. What should HR do first?",
+   "question": "Which document describes the duties of a role?",
    "options": [
-    "Find out why through exit interviews and data",
-    "Hire faster",
-    "Cut salaries",
-    "Ignore it"
+    "Job description",
+    "Balance sheet",
+    "Purchase order",
+    "Invoice"
    ],
    "answer": 0,
-   "why": "Understand causes before acting."
-  },
-  {
-   "question": "Two candidates are equally skilled. What must decide the choice?",
-   "options": [
-    "Fair, job-related criteria",
-    "Who you like personally",
-    "Their religion",
-    "Their age"
-   ],
-   "answer": 0,
-   "why": "Hiring must be fair and non-discriminatory."
+   "why": "It guides hiring and performance."
   },
   {
    "question": "What is onboarding?",
@@ -1573,6 +2156,17 @@
    "why": "Good onboarding improves retention."
   },
   {
+   "question": "Many good employees are leaving. What should HR do first?",
+   "options": [
+    "Find out why through exit interviews and data",
+    "Hire faster",
+    "Cut salaries",
+    "Ignore it"
+   ],
+   "answer": 0,
+   "why": "Understand causes before acting."
+  },
+  {
    "question": "An employee reports harassment. What should HR do?",
    "options": [
     "Take it seriously and investigate confidentially",
@@ -1584,15 +2178,37 @@
    "why": "Prompt, confidential investigation is required."
   },
   {
-   "question": "Which document describes the duties of a role?",
+   "question": "Two candidates are equally skilled. What must decide the choice?",
    "options": [
-    "Job description",
-    "Balance sheet",
-    "Purchase order",
-    "Invoice"
+    "Fair, job-related criteria",
+    "Who you like personally",
+    "Their religion",
+    "Their age"
    ],
    "answer": 0,
-   "why": "It guides hiring and performance."
+   "why": "Hiring must be fair and non-discriminatory."
+  },
+  {
+   "question": "A manager wants to fire someone immediately after one mistake. What should HR advise?",
+   "options": [
+    "Follow a fair process: document, warn and support improvement",
+    "Fire them today",
+    "Cut their pay quietly",
+    "Ignore the manager"
+   ],
+   "answer": 0,
+   "why": "Fair process protects employees and the company."
+  },
+  {
+   "question": "Which measure best shows how many employees leave in a year?",
+   "options": [
+    "Attrition (turnover) rate",
+    "Headcount",
+    "Average salary",
+    "Training hours"
+   ],
+   "answer": 0,
+   "why": "Attrition rate tracks leavers as a share of staff."
   }
  ]
 }

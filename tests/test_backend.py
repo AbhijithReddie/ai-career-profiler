@@ -780,16 +780,16 @@ def test_dream_path_skill_check_and_roadmap_work_without_ai(monkeypatch):
     about = {"study": {**GRADUATE, "status": "early"}}
     payload = {"flow": study.FLOW, "stage": "early", "about": about, "career_id": "athlete"}
     quiz_reply = client.post("/api/dream/quiz", json=payload).get_json()
-    assert quiz_reply["ai_used"] is False and len(quiz_reply["questions"]) == 5
+    assert quiz_reply["ai_used"] is False and len(quiz_reply["questions"]) == 7
     bank = {item["question"]: item["options"][0] for item in dream.BANK["athlete"]}
     for question in quiz_reply["questions"]:        # hand-written check, options shuffled
         assert question["options"][question["answer"]] == bank[question["question"]]
-    assert client.post("/api/dream/result", json={**payload, "score": 9, "total": 5}).status_code == 400
+    assert client.post("/api/dream/result", json={**payload, "score": 9, "total": 7}).status_code == 400
     assert client.post("/api/dream/quiz", json={**payload, "career_id": "nope"}).status_code == 400
-    result = client.post("/api/dream/result", json={**payload, "name": "Ravi", "score": 4, "total": 5}).get_json()
+    result = client.post("/api/dream/result", json={**payload, "name": "Ravi", "score": 6, "total": 7}).get_json()
     assert result["profile"]["chosen"]["id"] == "athlete" and result["profile"]["dream"]["label"] == "Strong start"
     assert result["profile"]["experience"]["current_role"] == "Support analyst"
-    assert "4/5" in result["analysis"]["reveal_message"] and len(result["roadmap"]["steps"]) >= 3
+    assert "6/7" in result["analysis"]["reveal_message"] and len(result["roadmap"]["steps"]) >= 3
     assert len(result["profile"]["nearby"]) == 3
     skipped = client.post("/api/dream/result", json={**payload, "score": 0, "total": 0}).get_json()
     assert skipped["profile"]["dream"]["label"] == "Not tested yet"
@@ -797,9 +797,9 @@ def test_dream_path_skill_check_and_roadmap_work_without_ai(monkeypatch):
 
 def test_ai_skill_check_answers_are_validated():
     good = {"questions": [{"question": f"Q{i}", "options": ["a", "b", "c", "d"], "answer": i % 4, "why": "w"}
-                          for i in range(5)]}
-    assert len(dream.clean_questions(good)) == 5
-    bad = {"questions": [{**good["questions"][0], "answer": 7}] * 5}
+                          for i in range(7)]}
+    assert [question["question"] for question in dream.clean_questions(good)] == [f"Q{i}" for i in range(7)]
+    bad = {"questions": [{**good["questions"][0], "answer": 7}] * 7}
     assert dream.clean_questions(bad) is None and dream.clean_questions({"questions": []}) is None
 
 
@@ -820,7 +820,7 @@ def test_dream_path_accepts_specific_job_titles(monkeypatch):
     about = {"study": {**GRADUATE, "status": "fresher"}}
     payload = {"flow": study.FLOW, "stage": "fresher", "about": about, "career_id": "doctor", "title": "Cardiologist"}
     questions = client.post("/api/dream/quiz", json=payload).get_json()["questions"]
-    assert len(questions) == 5      # without the AI, the hand-written Doctor check is used
+    assert len(questions) == 7      # without the AI, the hand-written Doctor check is used
     result = client.post("/api/dream/result", json={**payload, "score": 0, "total": 0}).get_json()
     assert result["profile"]["chosen"]["name"] == "Cardiologist" and result["profile"]["chosen"]["id"] == "doctor"
     forged = client.post("/api/dream/result", json={**payload, "title": "Astronaut King", "score": 0, "total": 0})
@@ -835,6 +835,9 @@ def test_built_in_skill_checks_have_plausible_options(monkeypatch):
         answers.update(question["answer"] for question in questions)
         assert any("Apache Airflow" in question["options"] for question in questions)
     assert len(answers) > 1                                   # the right answer moves around
+    served = [question["question"] for question in dream.skill_check("doctor", "student")[0]]
+    assert served == [item["question"] for item in dream.BANK["doctor"]]   # easy -> medium order is kept
+    assert all(len(questions) == 7 for questions in dream.BANK.values())
     for career_id in ["network_engineer", "actuary", "dentist"]:
         career = quiz.CAREERS[career_id]
         for question in dream.skill_check(career_id, "student")[0]:

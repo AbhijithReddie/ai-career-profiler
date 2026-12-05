@@ -217,6 +217,11 @@ export default function App() {
     setGame(START);
   }
 
+  function goHome() {
+    playAgain();
+    window.scrollTo({ top: 0 });
+  }
+
   async function unlock() {
     if (!password) return;
     const { data, error: failed } = await callApi("/api/unlock", { password });
@@ -326,7 +331,7 @@ export default function App() {
   } else {
     return (
       <div className="booth-home">
-        <JourneyBrand />
+        <JourneyBrand onHome={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
         <Hero onPlay={() => {
           warmQuizPreviews();
           preloadScenarioArt("saturday");
@@ -338,7 +343,7 @@ export default function App() {
 
   return (
     <main className={`page page-${game.page}`}>
-      <JourneyBrand demo={health?.ai === "demo"} />
+      <JourneyBrand demo={health?.ai === "demo"} onHome={goHome} />
       {errorBanner}
       {screen}
     </main>

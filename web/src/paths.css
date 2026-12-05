@@ -105,6 +105,10 @@
 .dream-dots .dot.wrong { background: #d06a7c; }
 .streak { font-size: .86rem; font-weight: 700; color: #5d5072; white-space: nowrap; }
 .streak.hot { color: #b4451f; }
+.level-chip { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .02em; }
+.level-chip.level-warm-up { background: #e7f7ee; color: #1f7a50; }
+.level-chip.level-building { background: #efe8ff; color: #4d35b8; }
+.level-chip.level-medium { background: #fff3e6; color: #a2531c; }
 .dream-play h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.25; letter-spacing: -.02em; margin: .6em 0 .8em; }
 .dream-options { display: grid; gap: 10px; }
 .dream-option {
@@ -179,4 +183,16 @@
   .dream-grid { grid-template-columns: 1fr 1fr; }
   .dream-card { flex-direction: column; text-align: center; }
   .streak { display: none; }
+}
+
+/* Keep things that scroll into view clear of the sticky brand bar */
+.study-field, .study-form .big-btn, .dream-picker, .dream-cta, .dream-feedback, .dream-play h1 { scroll-margin-top: 84px; }
+
+/* Desktop: the picture stays beside the questions as new ones appear below */
+@media (min-width: 761px) {
+  .study-layout > .city-scene { position: sticky; top: 76px; align-self: start; }
+}
+/* Phones: once a life stage is picked, drop the big picture so the questions sit higher */
+@media (max-width: 760px) {
+  .study-layout.has-stage > .city-scene { display: none; }
 }

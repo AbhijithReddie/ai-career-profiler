@@ -73,7 +73,7 @@ function fakeBackend(overrides = {}) {
         { id: "athlete", name: "Athlete / Sportsperson", emoji: "🏅", category: "sports", aliases: ["cricketer"] }] });
     }
     if (path === "/api/dream/quiz") {
-      return reply({ ai_used: true, questions: Array.from({ length: 5 }, (_, i) => ({
+      return reply({ ai_used: true, questions: Array.from({ length: 7 }, (_, i) => ({
         question: `Challenge ${i + 1} for ${body.career_id}`, options: ["W", "X", "Y", "Z"], answer: 1, why: `Because ${i}` })) });
     }
     if (path === "/api/dream/result") {
@@ -143,6 +143,16 @@ describe("Career Orbit", () => {
     expect(await screen.findByRole("heading", { name: /Question about/ })).toBeInTheDocument();
   });
 
+  it("goes back to the home page from the logo and has no picture gallery on boarding", async () => {
+    const user = userEvent.setup();
+    fakeBackend();
+    await startGame(user);
+    await user.click(within(screen.getByRole("banner")).getByRole("link", { name: "Career Orbit" }));
+    expect(await screen.findByRole("button", { name: "Play" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Play" }));
+    expect(screen.queryByText(/illustrated stories/i)).not.toBeInTheDocument();
+  });
+
   it("asks working players for their qualification and shows a job title box", async () => {
     const user = userEvent.setup();
     const calls = fakeBackend();
@@ -173,18 +183,20 @@ describe("Career Orbit", () => {
     await user.click(await screen.findByRole("radio", { name: /Cardiologist/ }));
     await user.click(screen.getByRole("button", { name: /Test-drive Cardiologist/ }));
     await user.click(await screen.findByRole("button", { name: "Start the skill check" }));
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 7; i++) {
       await screen.findByRole("heading", { name: `Challenge ${i + 1} for doctor` });
-      await user.click(screen.getByRole("button", { name: i < 4 ? /X/ : /W/ }));
-      await user.click(screen.getByRole("button", { name: i < 4 ? /Next challenge/ : /See my score/ }));
+      expect(screen.getByText(["Warm-up", "Warm-up", "Building up", "Building up", "Building up", "Medium", "Medium"][i]))
+        .toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: i < 6 ? /X/ : /W/ }));
+      await user.click(screen.getByRole("button", { name: i < 6 ? /Next challenge/ : /See my score/ }));
     }
     expect(await screen.findByRole("heading", { name: "Strong start" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /See my roadmap/ }));
     expect(await screen.findByRole("heading", { name: "Scan for your full plan" })).toBeInTheDocument();
-    expect(screen.getByText("Skill check 4/5 · Strong start")).toBeInTheDocument();
+    expect(screen.getByText("Skill check 6/7 · Strong start")).toBeInTheDocument();
     expect(calls.find((c) => c.path === "/api/dream/quiz").body).toMatchObject({ career_id: "doctor", title: "Cardiologist" });
     expect(calls.find((c) => c.path === "/api/dream/result").body)
-      .toMatchObject({ career_id: "doctor", title: "Cardiologist", score: 4, total: 5 });
+      .toMatchObject({ career_id: "doctor", title: "Cardiologist", score: 6, total: 7 });
     expect(calls.some((c) => c.path === "/api/next")).toBe(false);
   });
 
