@@ -12,12 +12,13 @@ from pathlib import Path
 import ai_engine
 import quiz
 
-QUESTIONS = 5
+QUESTIONS = 7     # same length as the discovery quiz
 DATA = Path(__file__).parent / "data"
 ALIASES = json.loads((DATA / "career-aliases.json").read_text(encoding="utf-8"))
 # Specific job titles players can search for; each one uses its broad career's roadmap and art
 TITLES = json.loads((DATA / "career-titles.json").read_text(encoding="utf-8"))
-# Hand-written easy-to-medium checks for popular careers (correct answer listed first; shuffled when served)
+# Hand-written checks for popular careers: 7 questions from easy to medium, in order
+# (correct answer listed first; options are shuffled when served)
 BANK = json.loads((DATA / "skill-checks.json").read_text(encoding="utf-8"))
 GENERIC_SKILLS = {"Communication", "Teamwork", "Problem Solving", "Attention to Detail", "Decision Making",
                   "Creativity", "Customer Service", "Writing", "Research", "Resilience", "Discipline", "Leadership"}
@@ -32,8 +33,9 @@ LEVEL_HINT = {
 
 PROMPT = (
     "You write a short skill-check game for a career guidance app. The player wants to become the supplied "
-    "career. Write exactly 5 multiple-choice questions at EASY-TO-MEDIUM level: someone with a little knowledge "
-    "of the field should get most of them right, a complete outsider should not. Mix question types: a realistic "
+    "career. Write exactly 7 multiple-choice questions, ordered by difficulty: question 1 is the easiest and "
+    "each next question is slightly harder, ending at MEDIUM. Never write a hard question: someone with a "
+    "little knowledge of the field should get most of them right, a complete outsider should not. Mix types: a realistic "
     "on-the-job scenario ('A pipeline fails halfway...'), a core concept, the right tool for a job, and a common "
     "mistake to avoid. Each question has exactly 4 options. All 4 options must be plausible and come from the "
     "SAME broad field, so the answer cannot be guessed by elimination. For example, for a data engineer the wrong "
@@ -113,7 +115,6 @@ def fallback_questions(career_id, name=None):
         for skill in other["skills"]:
             if skill not in own and skill not in GENERIC_SKILLS and skill not in pool:
                 pool.append(skill)
-    pool = pool[:12]
     answers = [skill for skill in career["skills"] if skill not in GENERIC_SKILLS] or career["skills"]
     prompts = [
         "Which of these is most central to the day-to-day work of {a}?",
@@ -121,12 +122,17 @@ def fallback_questions(career_id, name=None):
         "Which of these would {a} use far more than the others?",
         "An interviewer for {a} role asks about one skill. Which is it most likely to be?",
         "Which would you list first on your CV as {a}?",
+        "A senior {name} says one skill matters most in the first year. Which is it?",
+        "Which of these is the closest match to the core work of {a}?",
     ]
     questions = []
     for index, prompt in enumerate(prompts):
+        # Easier questions draw wrong options from more distant fields, later ones from closer fields
+        start = max(0, 24 - index * 4)
+        window = pool[start:start + 10] if len(pool[start:start + 10]) >= 3 else pool[:10]
         skill = answers[index % len(answers)]
-        options = [skill, *rng.sample(pool, 3)]
-        questions.append({"question": prompt.format(a=a(name)), "options": options, "answer": 0,
+        options = [skill, *rng.sample(window, 3)]
+        questions.append({"question": prompt.format(a=a(name), name=name), "options": options, "answer": 0,
                           "why": f"{skill} is a core skill for {a(name)}; the other options belong to related jobs."})
     return questions
 
