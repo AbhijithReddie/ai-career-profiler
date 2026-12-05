@@ -27,14 +27,15 @@ export function CareerScene({ scene, priority = false, lazy = false, sizes }) {
   );
 }
 
-export function JourneyBrand({ demo }) {
+export function JourneyBrand({ demo, onHome }) {
   const { t } = useLanguage();
   return (
     <header className="journey-brand">
-      <div className="brand-name">
+      <a className="brand-name" href="/" title={t("Career Orbit home")}
+         onClick={(event) => { if (onHome) { event.preventDefault(); onHome(); } }}>
         <img className="brand-mark" src="/career-orbit.svg" alt="" width="59" height="40" />
         <img className="brand-wordmark" src="/career-orbit-wordmark.svg" alt="Career Orbit" width="524" height="76" />
-      </div>
+      </a>
       <LanguagePicker />
       {demo && <p className="preview-note">{t("Playable preview · sample matches · live jobs and PDF reports unavailable")}</p>}
     </header>

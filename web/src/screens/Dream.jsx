@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLanguage } from "../language.jsx";
-import { Alert, Button, CareerPicture, StepsBar } from "../components/ui.jsx";
+import { Alert, Button, CareerPicture, StepsBar, revealIntoView } from "../components/ui.jsx";
 import { DREAM_STEPS } from "./Mind.jsx";
 
 const LETTERS = "ABCD";
@@ -64,8 +64,16 @@ function Challenge({ dream, career, onPick, onNext }) {
   const streak = streakOf(dream);
   const heading = useRef(null);
   const next = useRef(null);
-  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [index]);
-  useEffect(() => { if (answered) next.current?.focus({ preventScroll: true }); }, [answered]);
+  const feedback = useRef(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    requestAnimationFrame(() => revealIntoView(heading.current, "center"));
+  }, [index]);
+  useEffect(() => {
+    if (!answered) return;
+    next.current?.focus({ preventScroll: true });
+    requestAnimationFrame(() => revealIntoView(feedback.current, "nearest"));
+  }, [answered]);
 
   return (
     <section className="dream-stage dream-play" aria-labelledby="challenge-title">
@@ -100,7 +108,7 @@ function Challenge({ dream, career, onPick, onNext }) {
         })}
       </div>
       {answered && (
-        <div className={`dream-feedback ${right ? "right" : "wrong"}`} role="status">
+        <div ref={feedback} className={`dream-feedback ${right ? "right" : "wrong"}`} role="status">
           <strong>{right ? t("Nice, that’s it!") : t("Not quite, here’s why")}</strong>
           {question.why && <p>{question.why}</p>}
           <button type="button" ref={next} className="btn primary" onClick={onNext}>

@@ -1,5 +1,6 @@
 import { useLanguage } from "../language.jsx";
-import { Pills, StepsBar, TextInput } from "../components/ui.jsx";
+import { useEffect, useRef } from "react";
+import { Pills, StepsBar, TextInput, revealIntoView } from "../components/ui.jsx";
 import { CareerScene } from "../components/Journey.jsx";
 import { EMPTY_FORM, LIFE_STAGES } from "../game.js";
 
@@ -19,6 +20,23 @@ export default function About({ game, busy, onChange, onSubmit }) {
   const update = (changes) => onChange({ ...form, ...changes });
   const ready = Boolean(level && (!tracks || track) && (!years || form.year)
     && (subjectLevel ? form.subjects.length : form.field) && (!finished || form.completed));
+
+  // After each answer, glide to the next question that appeared below (or to Continue once all are answered)
+  const formRef = useRef(null);
+  const first = useRef(true);
+  const answered = [who, level, track, form.year, form.completed, form.field, form.subjects.length > 0].join("|");
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    const frame = requestAnimationFrame(() => {
+      const root = formRef.current;
+      if (!root) return;
+      const pending = [...root.querySelectorAll(".study-field")]
+        .find((group) => !group.querySelector('[aria-pressed="true"]'));
+      if (pending) revealIntoView(pending, "center");
+      else revealIntoView(root.querySelector(".big-btn"), "nearest");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [answered]);
 
   function pickStage(id) {
     const picked = LIFE_STAGES.find((item) => item.id === id);
@@ -47,11 +65,11 @@ export default function About({ game, busy, onChange, onSubmit }) {
   return (
     <>
       <StepsBar active={0} />
-      <section className="study-layout" aria-labelledby="study-title">
+      <section className={`study-layout${who ? " has-stage" : ""}`} aria-labelledby="study-title">
         <h1 id="study-title">{t("Where are you right now?")}</h1>
         <CareerScene scene={WORKING.includes(who) ? "switch" : "crossroads"}
                      sizes="(max-width: 760px) calc(100vw - 64px), (max-width: 1250px) 46vw, 575px" />
-        <form className="study-form" onSubmit={(event) => { event.preventDefault(); if (ready) onSubmit(); }}>
+        <form ref={formRef} className="study-form" onSubmit={(event) => { event.preventDefault(); if (ready) onSubmit(); }}>
           <div className="life-stages" role="radiogroup" aria-label={t("Your life stage")}>
             {LIFE_STAGES.map((item) => (
               <button type="button" key={item.id} role="radio" aria-checked={who === item.id}

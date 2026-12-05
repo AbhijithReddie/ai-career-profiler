@@ -2,7 +2,6 @@ import { useLanguage } from "../language.jsx";
 import { BACKEND_URL } from "../api.js";
 import { Alert, Button, TextInput } from "../components/ui.jsx";
 import { CareerScene } from "../components/Journey.jsx";
-import IllustrationGallery from "../stories/IllustrationGallery.jsx";
 
 const STORY = [
   { scene: "work", title: "Make a choice", detail: "Imagine your first week on a new team. What would you take on first?" },
@@ -43,7 +42,6 @@ export default function Welcome({ health, busy, name, onNameChange, onStart }) {
           ))}
         </ol>
       </section>
-      <IllustrationGallery />
     </>
   );
 }

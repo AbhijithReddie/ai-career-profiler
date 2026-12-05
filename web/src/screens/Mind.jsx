@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../language.jsx";
-import { CareerPicture, StepsBar } from "../components/ui.jsx";
+import { CareerPicture, StepsBar, revealIntoView } from "../components/ui.jsx";
 
 const POPULAR = ["doctor", "software_engineer", "athlete", "uniformed_officer", "bank_officer", "lawyer",
                  "teacher", "pilot", "data_scientist", "entrepreneur", "architect", "chef"];
@@ -49,11 +49,20 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
   const [category, setCategory] = useState("");
   const [picked, setPicked] = useState(game.dreamId ? (game.dreamTitle ? `${game.dreamId}|${game.dreamTitle}` : game.dreamId) : null);
   const search = useRef(null);
+  const picker = useRef(null);
+  const cta = useRef(null);
 
   useEffect(() => {
     if (open && !catalogue) onLoadCatalogue();
-    if (open) search.current?.focus({ preventScroll: true });
+    if (open) {
+      search.current?.focus({ preventScroll: true });
+      requestAnimationFrame(() => revealIntoView(picker.current, "start"));
+    }
   }, [open]);   // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (picked) requestAnimationFrame(() => revealIntoView(cta.current, "nearest"));
+  }, [picked]);
 
   const entries = useMemo(() => catalogue ? careerEntries(catalogue.careers) : [], [catalogue]);
   const results = useMemo(() => catalogue ? searchCareers(entries, catalogue.categories, query, category) : [],
@@ -86,7 +95,7 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
         </div>
 
         {open && (
-          <div className="dream-picker reveal-in">
+          <div ref={picker} className="dream-picker reveal-in">
             <label className="dream-search">
               <span>{t("Which career?")}</span>
               <input ref={search} className="input" type="search" value={query} maxLength={40}
@@ -121,7 +130,7 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
               ))}
             </div>
             {chosen && (
-              <div className="dream-cta reveal-in">
+              <div ref={cta} className="dream-cta reveal-in">
                 <button type="button" className="btn primary" disabled={busy} onClick={() => onDream(chosen)}>
                   {t("Test-drive {career} →", { career: t(chosen.name) })}
                 </button>

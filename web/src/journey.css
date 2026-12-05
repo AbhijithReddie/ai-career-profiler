@@ -39,8 +39,10 @@ body {
   background: var(--canvas); box-shadow: 0 1px 0 var(--border);
 }
 .brand-name {
-  display: flex; align-items: center; gap: .58rem;
+  display: flex; align-items: center; gap: .58rem; text-decoration: none; border-radius: 12px; cursor: pointer;
 }
+.brand-name:focus-visible { outline: 3px solid #4d35b8; outline-offset: 4px; }
+.brand-name:hover .brand-wordmark { opacity: .85; }
 .brand-mark {
   width: 53px; height: auto; display: block; flex: none;
 }

@@ -143,6 +143,16 @@ describe("Career Orbit", () => {
     expect(await screen.findByRole("heading", { name: /Question about/ })).toBeInTheDocument();
   });
 
+  it("goes back to the home page from the logo and has no picture gallery on boarding", async () => {
+    const user = userEvent.setup();
+    fakeBackend();
+    await startGame(user);
+    await user.click(within(screen.getByRole("banner")).getByRole("link", { name: "Career Orbit" }));
+    expect(await screen.findByRole("button", { name: "Play" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Play" }));
+    expect(screen.queryByText(/illustrated stories/i)).not.toBeInTheDocument();
+  });
+
   it("asks working players for their qualification and shows a job title box", async () => {
     const user = userEvent.setup();
     const calls = fakeBackend();
