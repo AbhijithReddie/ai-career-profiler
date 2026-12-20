@@ -41,7 +41,7 @@ import pamphlet
 import quiz
 import report
 import study
-from courses import COURSE_CAREERS, POPULAR
+from courses import COURSE_CAREERS, POPULAR, courses_for
 from roadmaps import roadmap_for, starting_title
 
 app = Flask(__name__)
@@ -536,7 +536,7 @@ def report_page(profile_id):
     skills = profile.get("career_skills") or quiz.CAREERS.get(chosen["id"], {}).get("skills", [])
     page = render_template(
         "pamphlet.html", profile=profile, story=story, chosen=chosen, roadmap=roadmap,
-        steps=steps[:4], skills=skills,
+        steps=steps[:4], skills=skills, courses=courses_for(chosen["id"]),
         guidance_link=(
             "https://www.myskillsfuture.gov.sg/content/student/en/preu/help/user-guides.html"
             if profile.get("stage") == "student" else

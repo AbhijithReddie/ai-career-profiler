@@ -30,6 +30,10 @@ a{color:#1d3557;font-weight:700;text-underline-offset:3px} a:focus-visible{outli
 .tips p{padding:12px;border-radius:12px;background:var(--aqua);font-size:.93rem}.tips p+p{background:var(--peach)}
 .tips strong{display:block}
 .links{font-size:.92rem;color:var(--muted)}.links a{margin-right:12px}
+.courses .note{color:var(--muted);font-size:.93rem;margin-top:-2px}
+.course-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.course-list li{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:var(--lilac)}
+.course-list .kind{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0f6e6a}
 footer{margin:14px 6px 0;color:var(--muted);font-size:.8rem}
 @media(max-width:520px){.tips{grid-template-columns:1fr}}
 </style>
@@ -58,6 +62,14 @@ footer{margin:14px 6px 0;color:var(--muted);font-size:.8rem}
     <h2>Your next steps</h2>
     <ol class="steps">{% for label, detail in steps %}<li><h3>{{ label }}</h3><p>{{ detail }}</p></li>{% endfor %}</ol>
   </section>
+
+  {% if courses %}
+  <section class="section courses" aria-labelledby="courses-title">
+    <h2 id="courses-title">Courses that can help</h2>
+    <p class="note">These BELLS courses build the skills for this role. Funding may be available for eligible learners; see each course page.</p>
+    <ul class="course-list">{% for course in courses %}<li><span class="kind">{{ course.kind }}</span><a href="{{ course.url }}">{{ course.name }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
 
   {% if skills %}
   <section class="section">

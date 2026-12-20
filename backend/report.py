@@ -9,6 +9,7 @@ from pathlib import Path
 from fpdf import FPDF
 
 import quiz
+from courses import courses_for
 from roadmaps import roadmap_for
 
 logging.getLogger("fpdf").setLevel(logging.ERROR)     # quiet "missing glyph" notices
@@ -112,7 +113,7 @@ def roadmap_page(pdf, profile):
     text(pdf, 14, top, 180, "Your next steps", size=13, bold=True)
     top += 9
     stages = list(route["stages"])[:4]
-    stride = 25
+    stride = 21
     pdf.set_draw_color(150, 165, 185)
     pdf.set_line_width(.8)
     pdf.line(19, top + 8, 19, top + (len(stages) - 1) * stride + 8)
@@ -122,7 +123,7 @@ def roadmap_page(pdf, profile):
         circle(pdf, 15, y + 4, 8, VIOLET)
         text(pdf, 16.25, y + 6, 5.5, str(index + 1), size=8.4, bold=True, colour=WHITE)
         text(pdf, 33, y + 2, 158, label, size=11, bold=True)
-        text(pdf, 33, y + 8, 158, guidance, size=9.2, colour=MUTED, lines=3)
+        text(pdf, 33, y + 7.5, 158, guidance, size=9, colour=MUTED, lines=3)
     top += len(stages) * stride + 4
 
     skills = profile.get("career_skills") or quiz.CAREERS.get(chosen["id"], {}).get("skills", [])
@@ -143,10 +144,22 @@ def roadmap_page(pdf, profile):
         ("Do", route["do"], AQUA), ("Watch out", route["dont"], PEACH),
     ]):
         x = 15 + index * 92
-        box(pdf, x, top, 88, 30, colour)
+        box(pdf, x, top, 88, 23, colour)
         text(pdf, x + 3, top + 2.5, 82, label, size=11.5, bold=True)
-        text(pdf, x + 3, top + 9.5, 82, content, size=9.2, colour=MUTED, lines=4)
-    top += 36
+        text(pdf, x + 3, top + 8.5, 82, content, size=9, colour=MUTED, lines=3)
+    top += 27
+
+    offered = courses_for(chosen["id"])
+    if offered:
+        text(pdf, 14, top, 181, "Courses that can help", size=13, bold=True)
+        top += 8
+        for index, course in enumerate(offered[:2]):
+            x = 15 + index * 92
+            box(pdf, x, top, 88, 14, LILAC)
+            text(pdf, x + 3, top + 2, 82, course["kind"].upper(), size=7.4, bold=True, colour=(15, 110, 106))
+            text(pdf, x + 3, top + 5.8, 82, course["name"], size=9, bold=True, colour=VIOLET, lines=2,
+                 link=course["url"])
+        top += 18
 
     text(pdf, 14, top, 181, "Check the current requirements", size=9.3, bold=True)
     for index, (label, url) in enumerate(route["sources"][:3]):

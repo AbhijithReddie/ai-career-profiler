@@ -65,3 +65,102 @@ COURSE_CAREERS = frozenset(COURSE_TITLES)
 POPULAR = ["data_analyst", "ai_engineer", "cybersecurity", "digital_marketer", "software_engineer",
            "project_manager", "business_analyst", "procurement", "financial_analyst", "sales",
            "corporate_trainer", "baker"]
+
+
+# ---------- BELLS courses shown on the phone plan page and the PDF (not on the booth screen) ----------
+# Course names and links checked on bellstech.sg and bells.sg in December 2026.
+TECH = "https://bellstech.sg"
+BELLS = "https://bells.sg"
+SHORT, SCTP, DIPLOMA, CERT = "Short course", "SCTP programme", "Diploma", "Certification course"
+
+COURSES = {
+    "ai_essentials": ("Certificate in AI Essentials", SHORT, f"{TECH}/course/generative-ai-course-singapore/"),
+    "ai_agent": ("AI Agent", SHORT, f"{TECH}/course/ai-agent-course/"),
+    "vibe_coding": ("Vibe Coding for Web & App Development", SHORT, f"{TECH}/vibe-coding/"),
+    "website": ("Building Website Without Coding", SHORT, f"{TECH}/?post_type=course&p=7392"),
+    "data_analytics": ("Data & Digital Analytics", SHORT, f"{TECH}/course/data-analytics-course-singapore/"),
+    "social_media": ("Social Media Marketing with AI Tools", SHORT, f"{TECH}/course/social-media-marketing-with-ai-tools/"),
+    "tiktok": ("TikTok Marketing with AI Tools", SHORT, f"{TECH}/course/grow-your-business-with-tiktok-ai/"),
+    "smartphone_video": ("Smartphone Photography and Videography", SHORT,
+                         f"{TECH}/course/smartphone-photography-and-videography/"),
+    "drones": ("Learn to Fly Drones & Master Aerial Cinematography", SHORT, f"{TECH}/course/fly-drones-aerial-cinematography/"),
+    "sctp_agentic_ai": ("SCTP Agentic AI Specialist", SCTP, f"{TECH}/course/sctp-agentic-ai-specialist/"),
+    "sctp_software": ("SCTP Diploma in AI-Powered Software Engineering", SCTP,
+                      f"{TECH}/course/sctp-diploma-in-ai-powered-software-engineering/"),
+    "sctp_full_stack": ("SCTP Full Stack Developer", SCTP, f"{TECH}/?post_type=course&p=10476"),
+    "sctp_it_sales": ("SCTP AI Enhanced IT Sales & Digital Prospecting Specialist", SCTP,
+                      f"{TECH}/course/sctp-ai-enhanced-it-sales-digital-prospecting-specialist/"),
+    "sctp_pen_testing": ("SCTP Diploma in Penetration Testing & Real-World Ethical Hacking", SCTP,
+                         f"{TECH}/course/sctp-diploma-in-penetration-testing-and-ethical-hacking/"),
+    "sctp_cyber": ("SCTP Cybersecurity Professional", SCTP, f"{TECH}/course/sctp-cybersecurity-professional/"),
+    "sctp_data_science": ("SCTP Data Science Professional", SCTP, f"{TECH}/?post_type=course&p=18872"),
+    "sctp_business_digital": ("SCTP Business Digitalisation Specialist", SCTP, f"{TECH}/?post_type=course&p=1169"),
+    "sctp_digital_marketing": ("SCTP Diploma in Digital Marketing with AI Integration", SCTP,
+                               f"{TECH}/course/sctp-diploma-in-digital-marketing-with-ai-integration/"),
+    "dip_leadership": ("Diploma in Digital Leadership and AI Driven Strategy", DIPLOMA,
+                       f"{TECH}/course/diploma-in-digital-leadership-and-ai-driven-strategy/"),
+    "dip_procurement": ("Diploma in Digital Procurement and Supply Chain", DIPLOMA,
+                        f"{TECH}/course/diploma-in-digital-procurement-and-supply-chain/"),
+    "dip_finance": ("Diploma in AI-Enabled Finance and Digital Transformation", DIPLOMA, f"{BELLS}/diploma-ai-finance/"),
+    "acca": ("ACCA", CERT, f"{BELLS}/acca/"),
+    "pmp": ("PMP® Certification Training", CERT, f"{BELLS}/courses/pmp-certification-training/"),
+    "scrum": ("Certified ScrumMaster (CSM)", CERT, f"{BELLS}/courses/certified-scrummaster-csm/"),
+    "lean_six_sigma": ("Lean Six Sigma Green Belt", CERT, f"{BELLS}/courses/lean-six-sigma-green-belt/"),
+    "itil": ("ITIL® 4 Foundation", CERT, f"{BELLS}/courses/itil-4-foundation/"),
+    "cbap": ("Certified Business Analysis Professional (CBAP)", CERT, f"{BELLS}/courses/cbap-certification/"),
+    "coaching": ("Mastering Performance Based Coaching", SHORT,
+                 f"{BELLS}/courses/performance-based-coaching-for-career-growth-personal-development/"),
+    "pdpa": ("Fundamentals of the Personal Data Protection Act (PDPA)", SHORT,
+             f"{BELLS}/courses/fundamentals-of-the-personal-data-protection-act-pdpa/"),
+    "cissp": ("CISSP Certification Training", CERT, f"{BELLS}/courses/cissp-certification/"),
+    "python": ("Python Training", SHORT, f"{BELLS}/courses/python-training/"),
+    "storytelling": ("Data Storytelling and Visualisation", SHORT, f"{BELLS}/courses/data-storytelling-and-visualisation/"),
+    "azure_developer": ("Microsoft Azure Developer Associate (AZ-204)", CERT,
+                        f"{BELLS}/courses/azure-developer-associate-az-204/"),
+    "devops": ("DevOps Engineer Programme", CERT, f"{BELLS}/courses/devops-engineer/"),
+    "baking_cakes": ("Hands-on Baking: Cakes & Cookies", SHORT, f"{BELLS}/courses/hands-on-baking-of-cakes-cookies/"),
+    "baking_bread": ("Café Style Breads, Tarts and Short-Crust Pastries", SHORT,
+                     f"{BELLS}/courses/hands-on-baking-of-bread-and-tarts/"),
+}
+
+# career id -> the courses that build its skills, best fit first
+CAREER_COURSES = {
+    "software_engineer": ["sctp_software", "sctp_full_stack"],
+    "web_developer": ["vibe_coding", "website"],
+    "mobile_developer": ["vibe_coding", "sctp_full_stack"],
+    "qa_engineer": ["sctp_software", "python"],
+    "cloud_engineer": ["azure_developer", "devops"],
+    "devops_engineer": ["devops", "azure_developer"],
+    "ai_engineer": ["sctp_agentic_ai", "ai_agent"],
+    "data_analyst": ["data_analytics", "storytelling"],
+    "data_scientist": ["sctp_data_science", "python"],
+    "data_engineer": ["sctp_data_science", "python"],
+    "cybersecurity": ["sctp_cyber", "sctp_pen_testing"],
+    "risk_compliance": ["pdpa", "cissp"],
+    "digital_marketer": ["sctp_digital_marketing", "social_media"],
+    "social_media_manager": ["social_media", "tiktok"],
+    "content_creator": ["tiktok", "smartphone_video"],
+    "video_editor": ["smartphone_video", "drones"],
+    "ecommerce_manager": ["sctp_business_digital", "tiktok"],
+    "brand_manager": ["sctp_digital_marketing", "social_media"],
+    "ux_designer": ["website", "vibe_coding"],
+    "sales": ["sctp_it_sales", "ai_essentials"],
+    "business_analyst": ["cbap", "sctp_business_digital"],
+    "project_manager": ["pmp", "scrum"],
+    "product_manager": ["scrum", "dip_leadership"],
+    "operations_manager": ["lean_six_sigma", "itil"],
+    "consultant": ["dip_leadership", "sctp_business_digital"],
+    "entrepreneur": ["sctp_business_digital", "website"],
+    "procurement": ["dip_procurement", "ai_essentials"],
+    "logistics_manager": ["dip_procurement", "lean_six_sigma"],
+    "accountant": ["acca", "dip_finance"],
+    "financial_analyst": ["dip_finance", "data_analytics"],
+    "corporate_trainer": ["coaching", "ai_essentials"],
+    "baker": ["baking_cakes", "baking_bread"],
+}
+
+
+def courses_for(career_id):
+    """[{name, kind, url}] for the plan page and PDF; empty for careers outside the course list."""
+    return [{"name": COURSES[key][0], "kind": COURSES[key][1], "url": COURSES[key][2]}
+            for key in CAREER_COURSES.get(career_id, [])]

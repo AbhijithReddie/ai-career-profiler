@@ -155,7 +155,7 @@ def test_short_booth_is_repeatable_and_binds_the_result_to_the_original_profile(
     assert result["profile"]["career_skills"] == quiz.CAREERS[chosen["id"]]["skills"]
     assert result["analysis"]["ai_used"] and chosen["name"] in result["analysis"]["reveal_message"]
     pamphlet = client.get(f"/r/{result['profile_id']}").get_data(as_text=True)
-    assert "bellstech" not in pamphlet.lower() and "Your next steps" in pamphlet
+    assert "Courses that can help" in pamphlet and "Your next steps" in pamphlet
     assert "Overall fit" not in pamphlet and "Skills readiness" not in pamphlet
     neutral = [{**answer, "o": 4} for answer in payload["answers"]]
     match = client.post("/api/match", json={**payload, "answers": neutral}).get_json()
@@ -828,3 +828,17 @@ def test_built_in_skill_checks_have_plausible_options(monkeypatch):
             assert question["options"][question["answer"]] in career["skills"]
             assert not set(wrong) & set(career["skills"]) and not set(wrong) & dream.GENERIC_SKILLS
             assert len(set(question["options"])) == 4
+
+
+def test_plan_page_suggests_matching_bells_courses(monkeypatch):
+    import courses
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    assert set(courses.CAREER_COURSES) == set(courses.COURSE_CAREERS)
+    assert all(key in courses.COURSES for keys in courses.CAREER_COURSES.values() for key in keys)
+    about = {"study": {**GRADUATE, "status": "mid"}}
+    payload = {"flow": study.FLOW, "stage": "mid", "about": about, "career_id": "cybersecurity", "score": 0, "total": 0}
+    result = client.post("/api/dream/result", json=payload).get_json()
+    page = client.get(result["report_url"]).get_data(as_text=True)
+    assert "Courses that can help" in page and "SCTP Cybersecurity Professional" in page
+    assert "https://bellstech.sg/course/sctp-cybersecurity-professional/" in page
+    assert client.get(result["report_url"] + "/report.pdf").status_code == 200
