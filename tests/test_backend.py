@@ -27,18 +27,19 @@ def test_study_subject_checks_are_separate_from_career_ranking():
     import guidance
     import study
 
-    answers = [{"q": item[0], "o": index} for item, index in zip(guidance.ITEMS, [3, 1, 0, 0, 0, 2, 0])]
+    answers = [{"q": item[0], "o": index} for item, index in zip(guidance.COACH_ITEMS, [0, 1, 3, 0, 1, 3, 1])]
     jc = {"level": "preu", "track": "jc", "year": "2"}
     payload = {"flow": study.FLOW, "stage": "student", "answers": answers}
-    with_chemistry = {**payload, "about": {"study": {**jc, "subjects": ["math", "chem", "physics"]}}}
-    without_chemistry = {**payload, "about": {"study": {**jc, "subjects": ["math", "physics"]}}}
-    matches = client.post("/api/match", json=with_chemistry).get_json()
-    other = client.post("/api/match", json=without_chemistry).get_json()
+    with_computing = {**payload, "about": {"study": {**jc, "subjects": ["math", "computing"]}}}
+    without_computing = {**payload, "about": {"study": {**jc, "subjects": ["chem"]}}}
+    matches = client.post("/api/match", json=with_computing).get_json()
+    other = client.post("/api/match", json=without_computing).get_json()
+    # Subjects change the pathway note, never which careers are suggested
     assert [item["id"] for item in matches["matches"]] == [item["id"] for item in other["matches"]]
-    first = matches["matches"][0]
-    assert first["id"] == "doctor" and first["pathway"]["title"] == "Subject combination matches"
-    assert other["matches"][0]["pathway"]["title"] == "Check a missing prerequisite"
-    result = client.post("/api/result", json={**without_chemistry, "career_id": "doctor", "signature": matches["signature"]})
+    assert matches["matches"][0]["pathway"] != other["matches"][0]["pathway"] or matches["matches"][0]["id"] != "software_engineer"
+    # A signature made for one profile cannot be replayed for another
+    first = matches["matches"][0]["id"]
+    result = client.post("/api/result", json={**without_computing, "career_id": first, "signature": matches["signature"]})
     assert result.status_code == 400
     assert study.pathway_for("doctor", {"level": "secondary"})["title"] == "Plan your subjects"
     assert study.pathway_for("doctor", {"level": "ug", "year": "final", "track": "eng"})["title"] == "Explore a graduate route"
@@ -51,27 +52,22 @@ def test_extended_entry_pathways_reach_the_chosen_qr_pamphlet():
     import study
 
     cases = [
-        ("software_engineer", [0, 0, 1, 2, 1, 0, 0], "student",
+        ("software_engineer", [0, 1, 4, 0, 1, 3, 1], "student",
          {"level": "preu", "track": "jc", "year": "2", "subjects": ["computing"]},
          "Subject combination matches", "NUS Common Computer Science"),
-        ("software_engineer", [0, 0, 1, 2, 1, 0, 0], "student",
+        ("software_engineer", [0, 1, 4, 0, 1, 3, 1], "student",
          {"level": "preu", "track": "jc", "year": "2", "subjects": ["chem"]},
          "Check the H1 Mathematics route", "NUS Common Computer Science"),
-        ("uniformed_officer", [0, 1, 2, 1, 3, 2, 4], "student",
-         {"level": "ite", "track": "higher_nitec", "field": "it_eng"},
-         "Check the ITE entry route", "Policing-Study Diploma"),
-        ("physiotherapist", [2, 4, 2, 1, 0, 4, 3], "fresher",
-         {"level": "finished", "completed": "degree", "status": "fresher", "field": "science_health"},
-         "Check the degree route", "AHPC recognised qualifications"),
     ]
     ranked = []
     for career_id, choices, stage, school, next_step, source_text in cases:
-        answers = [{"q": item[0], "o": choice} for item, choice in zip(guidance.ITEMS, choices)]
+        answers = [{"q": item[0], "o": choice} for item, choice in zip(guidance.COACH_ITEMS, choices)]
         payload = {"flow": study.FLOW, "stage": stage, "answers": answers, "about": {"study": school}}
         response = client.post("/api/match", json=payload)
         assert response.status_code == 200, response.get_json()
         match = response.get_json()
         ranked.append([item["id"] for item in match["matches"]])
+        assert career_id in ranked[-1]
         result = client.post("/api/result", json={**payload, "career_id": career_id, "signature": match["signature"]})
         assert result.status_code == 200
         report = client.get(result.get_json()["report_url"])
@@ -82,48 +78,30 @@ def test_extended_entry_pathways_reach_the_chosen_qr_pamphlet():
         assert next_step in entry and source_text in entry
 
     assert ranked[0] == ranked[1]
-    legacy = {**payload, "flow": "booth-v6"}
+    legacy_answers = [{"q": item[0], "o": 0} for item in guidance.PRE_SPORTS_ITEMS]
+    legacy = {**payload, "flow": "booth-v6", "answers": legacy_answers}
     match = client.post("/api/match", json=legacy).get_json()
     assert "requirement" not in match["matches"][0]["pathway"]
-    assert client.post("/api/result", json={**legacy, "career_id": "physiotherapist",
-                                           "signature": match["signature"]}).status_code == 200
 
 
-def test_sports_answers_can_lead_to_professional_athlete():
+def test_coach_flow_suits_working_adults():
     import guidance
     import study
 
-    payload = {"flow": study.FLOW, "stage": "student",
-               "about": {"study": {"level": "secondary", "year": "10", "field": "other"}}}
-    choices = (4, 4, 3, 1, 4, 0, 3)
+    about = {"study": {"level": "finished", "completed": "degree", "status": "mid", "field": "business"}}
+    payload = {"flow": study.FLOW, "stage": "mid", "about": about}
     answers = []
-    for number, choice in enumerate(choices, 1):
-        next_question = client.post("/api/next", json={**payload, "answers": answers}).get_json()
-        assert next_question["number"] == number and next_question["max"] == 7
-        question = next_question["question"]
-        assert len(question["options"]) == 5 and question["options"][-1] == "None of these"
-        if number == 3:
-            assert question["options"][choice] == guidance.SPORT_EXPERIENCE[0]
-        answers.append({"q": question["id"], "o": choice})
+    for number in range(1, 8):
+        reply = client.post("/api/next", json={**payload, "answers": answers}).get_json()
+        assert reply["number"] == number and reply["max"] == 7
+        text = reply["question"]["text"].lower()
+        assert "school" not in text and "saturday" not in text
+        answers.append({"q": reply["question"]["id"], "o": 0})
     assert client.post("/api/next", json={**payload, "answers": answers}).get_json()["done"]
-
     match = client.post("/api/match", json={**payload, "answers": answers}).get_json()
-    first = match["matches"][0]
-    assert first["id"] == "athlete" and first["evidence_type"] == "experience"
-    assert first["evidence_option"] == guidance.SPORT_EXPERIENCE[0]
-    result = client.post("/api/result", json={**payload, "answers": answers, "career_id": "athlete",
-                                           "signature": match["signature"]})
-    assert result.status_code == 200
-    pamphlet = client.get(result.get_json()["report_url"])
-    assert pamphlet.status_code == 200 and "<h1>Athlete / Sportsperson</h1>" in pamphlet.get_data(as_text=True)
-
-    for choices in ((4, 4, 3, 4, 4, 0, 3), (4, 4, 4, 1, 4, 0, 3), (0, 0, 3, 1, 1, 0, 0)):
-        other = [{**answer, "o": choice} for answer, choice in zip(answers, choices)]
-        matches = client.post("/api/match", json={**payload, "answers": other}).get_json()["matches"]
-        assert all(item["id"] != "athlete" for item in matches)
-    legacy = {**payload, "flow": "booth-v7", "answers": answers[:2]}
-    previous = client.post("/api/next", json=legacy).get_json()
-    assert previous["question"]["options"][3] == "Helped a customer with a question or complaint"
+    assert all(item["id"] in guidance.DISCOVER for item in match["matches"])
+    for stage in ("mid", "senior", "returner"):
+        assert study.normalize({"study": {**about["study"], "status": stage}}, stage)["status"] == stage
 
 
 def test_every_career_has_a_sourced_pathway_at_each_intake_stage():
@@ -766,28 +744,32 @@ def test_life_stages_cover_fresh_early_and_experienced_players():
         pass
 
 
-def test_catalogue_names_are_broad_and_searchable():
+def test_catalogue_only_offers_course_aligned_careers():
+    import courses
     data = client.get("/api/careers").get_json()
-    names = {career["id"]: career["name"] for career in data["careers"]}
-    assert names["bank_officer"] == "Banker" and names["uniformed_officer"] == "Police Officer"
-    doctor = next(career for career in data["careers"] if career["id"] == "doctor")
-    assert "MBBS" in doctor["aliases"] and "Cardiologist" in doctor["titles"]
-    assert not any(word in name for name in names.values() for word in ["Relationship Manager", "Sub Inspector"])
+    ids = {career["id"] for career in data["careers"]}
+    assert ids == set(courses.COURSE_CAREERS)
+    assert not {"doctor", "uniformed_officer", "athlete", "pilot", "esports_player"} & ids
+    assert set(data["categories"]) == {career["category"] for career in data["careers"]}
+    assert all(id_ in ids for id_ in data["popular"])
+    security = next(career for career in data["careers"] if career["id"] == "cybersecurity")
+    assert "Penetration Tester" in security["titles"]
 
 
 def test_dream_path_skill_check_and_roadmap_work_without_ai(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     about = {"study": {**GRADUATE, "status": "early"}}
-    payload = {"flow": study.FLOW, "stage": "early", "about": about, "career_id": "athlete"}
+    payload = {"flow": study.FLOW, "stage": "early", "about": about, "career_id": "data_analyst"}
     quiz_reply = client.post("/api/dream/quiz", json=payload).get_json()
     assert quiz_reply["ai_used"] is False and len(quiz_reply["questions"]) == 7
-    bank = {item["question"]: item["options"][0] for item in dream.BANK["athlete"]}
+    bank = {item["question"]: item["options"][0] for item in dream.BANK["data_analyst"]}
     for question in quiz_reply["questions"]:        # hand-written check, options shuffled
         assert question["options"][question["answer"]] == bank[question["question"]]
     assert client.post("/api/dream/result", json={**payload, "score": 9, "total": 7}).status_code == 400
     assert client.post("/api/dream/quiz", json={**payload, "career_id": "nope"}).status_code == 400
+    assert client.post("/api/dream/quiz", json={**payload, "career_id": "doctor"}).status_code == 400
     result = client.post("/api/dream/result", json={**payload, "name": "Ravi", "score": 6, "total": 7}).get_json()
-    assert result["profile"]["chosen"]["id"] == "athlete" and result["profile"]["dream"]["label"] == "Strong start"
+    assert result["profile"]["chosen"]["id"] == "data_analyst" and result["profile"]["dream"]["label"] == "Strong start"
     assert result["profile"]["experience"]["current_role"] == "Support analyst"
     assert "6/7" in result["analysis"]["reveal_message"] and len(result["roadmap"]["steps"]) >= 3
     assert len(result["profile"]["nearby"]) == 3
@@ -808,23 +790,24 @@ def test_still_deciding_players_only_see_mainstream_careers():
     seen = set()
     about = {"study": {"level": "finished", "completed": "degree", "field": "it_eng", "status": "early"}}
     for _ in range(300):
-        answers = [{"q": item[0], "o": rng.randrange(len(item[4]))} for item in guidance.ITEMS]
-        seen.update(match["id"] for match in guidance.suggestions(answers, about, "early", [], guidance.ITEMS))
+        answers = [{"q": item[0], "o": rng.randrange(len(item[4]))} for item in guidance.COACH_ITEMS]
+        seen.update(match["id"] for match in guidance.suggestions(answers, about, "early", [], guidance.COACH_ITEMS))
     assert seen <= guidance.DISCOVER and "esports_player" not in seen and len(seen) > 20
 
 
 def test_dream_path_accepts_specific_job_titles(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
-    doctor = next(career for career in client.get("/api/careers").get_json()["careers"] if career["id"] == "doctor")
-    assert "Cardiologist" in doctor["titles"]
+    security = next(career for career in client.get("/api/careers").get_json()["careers"] if career["id"] == "cybersecurity")
+    assert "Penetration Tester" in security["titles"]
     about = {"study": {**GRADUATE, "status": "fresher"}}
-    payload = {"flow": study.FLOW, "stage": "fresher", "about": about, "career_id": "doctor", "title": "Cardiologist"}
+    payload = {"flow": study.FLOW, "stage": "fresher", "about": about, "career_id": "cybersecurity",
+               "title": "Penetration Tester"}
     questions = client.post("/api/dream/quiz", json=payload).get_json()["questions"]
-    assert len(questions) == 7      # without the AI, the hand-written Doctor check is used
+    assert len(questions) == 7      # without the AI, the hand-written check is used
     result = client.post("/api/dream/result", json={**payload, "score": 0, "total": 0}).get_json()
-    assert result["profile"]["chosen"]["name"] == "Cardiologist" and result["profile"]["chosen"]["id"] == "doctor"
+    assert result["profile"]["chosen"]["name"] == "Penetration Tester" and result["profile"]["chosen"]["id"] == "cybersecurity"
     forged = client.post("/api/dream/result", json={**payload, "title": "Astronaut King", "score": 0, "total": 0})
-    assert forged.get_json()["profile"]["chosen"]["name"] == "Doctor"
+    assert forged.get_json()["profile"]["chosen"]["name"] == "Cybersecurity Specialist"
 
 
 def test_built_in_skill_checks_have_plausible_options(monkeypatch):

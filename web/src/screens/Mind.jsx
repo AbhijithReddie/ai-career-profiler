@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../language.jsx";
 import { CareerPicture, StepsBar, revealIntoView } from "../components/ui.jsx";
 
-const POPULAR = ["doctor", "software_engineer", "athlete", "uniformed_officer", "bank_officer", "lawyer",
-                 "teacher", "pilot", "data_scientist", "entrepreneur", "architect", "chef"];
+// Shown before the player types; the server sends its own list (catalogue.popular)
+const POPULAR = ["data_analyst", "ai_engineer", "cybersecurity", "digital_marketer", "software_engineer",
+                 "project_manager", "business_analyst", "procurement", "financial_analyst", "sales"];
 export const DREAM_STEPS = ["About you", "Your goal", "Skill check", "Your roadmap"];
 
 // Every broad career plus the specific job titles under it (Cardiologist under Doctor, and so on)
@@ -20,12 +21,12 @@ export function careerEntries(careers) {
 }
 
 // Rank careers for a search: name matches first, then other names people use (IPS -> Police Officer).
-export function searchCareers(entries, categories, query, category) {
+export function searchCareers(entries, categories, query, category, popular = POPULAR) {
   const pool = category ? entries.filter((entry) => entry.category === category) : entries;
   const words = query.trim().toLowerCase();
   if (!words) {
     if (category) return pool.map((career) => ({ career }));
-    return POPULAR.map((id) => pool.find((entry) => entry.key === id)).filter(Boolean).map((career) => ({ career }));
+    return popular.map((id) => pool.find((entry) => entry.key === id)).filter(Boolean).map((career) => ({ career }));
   }
   const ranked = [];
   for (const career of pool) {
@@ -65,7 +66,7 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
   }, [picked]);
 
   const entries = useMemo(() => catalogue ? careerEntries(catalogue.careers) : [], [catalogue]);
-  const results = useMemo(() => catalogue ? searchCareers(entries, catalogue.categories, query, category) : [],
+  const results = useMemo(() => catalogue ? searchCareers(entries, catalogue.categories, query, category, catalogue.popular) : [],
                           [catalogue, entries, query, category]);
   const chosen = entries.find((entry) => entry.key === picked);
   const firstName = game.name ? `, ${game.name}` : "";
@@ -77,20 +78,18 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
         <div className="mind-head">
           <div className="eyebrow">{t("Before we start")}</div>
           <h1 id="mind-title">{t("Do you already have a career in mind{name}?", { name: firstName })}</h1>
-          <p>{t("No wrong answer. If you do, we’ll test-drive it with you. If not, we’ll help you discover one.")}</p>
+          <p>{t("If you do, we’ll check your readiness and map the route. If not, we’ll help you find options that suit you.")}</p>
         </div>
 
         <div className="mind-choices">
           <button type="button" className={`mind-choice${open ? " on" : ""}`} aria-expanded={open}
                   onClick={() => setOpen(true)}>
-            <span className="mind-icon" aria-hidden="true">🎯</span>
-            <strong>{t("Yes, I have one in mind")}</strong>
-            <small>{t("Get a step-by-step roadmap and a quick skill check for it.")}</small>
+            <strong>{t("Yes, I have a role in mind")}</strong>
+            <small>{t("Get a short skill check and a step-by-step roadmap.")}</small>
           </button>
           <button type="button" className="mind-choice" onClick={onDiscover} disabled={busy}>
-            <span className="mind-icon" aria-hidden="true">🧭</span>
-            <strong>{t("Not yet, help me discover")}</strong>
-            <small>{t("Answer 7 quick scenarios and see careers that fit you.")}</small>
+            <strong>{t("Not yet, help me explore")}</strong>
+            <small>{t("Answer 7 short questions and see careers that suit you.")}</small>
           </button>
         </div>
 
@@ -99,7 +98,7 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
             <label className="dream-search">
               <span>{t("Which career?")}</span>
               <input ref={search} className="input" type="search" value={query} maxLength={40}
-                     placeholder={t("Try cricketer, doctor, police, designer…")}
+                     placeholder={t("Try data analyst, digital marketing, cybersecurity…")}
                      onChange={(event) => setQuery(event.target.value)} />
             </label>
             {catalogue && (
@@ -114,7 +113,7 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
             )}
             {!catalogue && <p className="form-hint" role="status">{t("Loading careers…")}</p>}
             {catalogue && results.length === 0 && (
-              <p className="form-hint">{t("No match yet. Try a broader word, like “engineer” or “sports”.")}</p>
+              <p className="form-hint">{t("No match yet. Try a broader word, like “data”, “marketing” or “manager”.")}</p>
             )}
             <div className="dream-grid" role="radiogroup" aria-label={t("Careers")}>
               {results.map(({ career, alias }) => (
@@ -132,7 +131,7 @@ export default function Mind({ game, catalogue, busy, onDiscover, onDream, onLoa
             {chosen && (
               <div ref={cta} className="dream-cta reveal-in">
                 <button type="button" className="btn primary" disabled={busy} onClick={() => onDream(chosen)}>
-                  {t("Test-drive {career} →", { career: t(chosen.name) })}
+                  {t("Continue with {career} →", { career: t(chosen.name) })}
                 </button>
               </div>
             )}

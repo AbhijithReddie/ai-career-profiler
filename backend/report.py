@@ -19,12 +19,12 @@ FONT = "NotoSans"
 FALLBACK_FONTS = {"NotoSC": "NotoSansSC-Regular.ttf", "NotoTamil": "NotoSansTamil-Regular.ttf",
                   "NotoTelugu": "NotoSansTelugu-Regular.ttf", "NotoDeva": "NotoSansDevanagari-Regular.ttf"}
 
-INK = (35, 23, 85)
-VIOLET = (78, 54, 183)
-MUTED = (76, 68, 103)
-LILAC = (236, 228, 255)
-AQUA = (224, 246, 249)
-PEACH = (255, 239, 225)
+INK = (20, 35, 58)
+VIOLET = (29, 53, 87)
+MUTED = (74, 85, 104)
+LILAC = (238, 242, 246)
+AQUA = (230, 242, 241)
+PEACH = (246, 241, 231)
 WHITE = (255, 255, 255)
 
 # Emojis and symbols no font here can draw
@@ -84,22 +84,18 @@ def roadmap_page(pdf, profile):
     chosen = profile["chosen"]
     pathway = chosen.get("pathway") or {}
     pdf.add_page()
-    box(pdf, 0, 0, 210, 297, (248, 246, 255))
+    box(pdf, 0, 0, 210, 297, (246, 247, 249))
     box(pdf, 0, 0, 210, 50, INK)
-    pdf.set_draw_color(111, 89, 184)
-    pdf.set_line_width(.45)
-    for size in (24, 34, 45):
-        pdf.ellipse(176 - size / 2, 24 - size / 2, size, size)
-    circle(pdf, 174, 22, 4, (169, 147, 255))
+    box(pdf, 0, 50, 210, 1.2, (15, 110, 106))      # thin teal rule under the header
 
     name = (profile.get("name") or "").strip()
     text(pdf, 14, 8, 136, f"{name}’s career roadmap" if name else "Your career roadmap",
-         size=10.2, bold=True, colour=(220, 207, 255), lines=1)
+         size=10.2, bold=True, colour=(200, 215, 230), lines=1)
     text(pdf, 14, 17, 152, chosen["name"], size=22, bold=True, colour=WHITE, lines=2)
     dream = profile.get("dream") or {}
     note = (f"Skill check {dream['score']}/{dream['total']} · {dream['label']}" if dream.get("total")
-            else "Career Orbit · your next steps")
-    text(pdf, 14, 40, 151, note, size=9.3, colour=(220, 207, 255))
+            else "AI Career Coach · your next steps")
+    text(pdf, 14, 40, 151, note, size=9.3, colour=(200, 215, 230))
 
     top = 58
     first = None
@@ -117,7 +113,7 @@ def roadmap_page(pdf, profile):
     top += 9
     stages = list(route["stages"])[:4]
     stride = 25
-    pdf.set_draw_color(159, 137, 220)
+    pdf.set_draw_color(150, 165, 185)
     pdf.set_line_width(.8)
     pdf.line(19, top + 8, 19, top + (len(stages) - 1) * stride + 8)
     for index, (label, guidance) in enumerate(stages):
@@ -161,7 +157,7 @@ def roadmap_page(pdf, profile):
 
 def build_pdf(profile):
     pdf = new_pdf()
-    pdf.set_title(f"{clean(profile['chosen']['name'])} roadmap | Career Orbit")
+    pdf.set_title(f"{clean(profile['chosen']['name'])} roadmap | AI Career Coach")
     pdf.set_auto_page_break(False)
     roadmap_page(pdf, profile)
     return bytes(pdf.output())

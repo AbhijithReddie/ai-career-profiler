@@ -1,0 +1,227 @@
+/* ==========================================================================
+   AI Career Coach theme
+   A calm, professional look for an older audience (mid-career and senior
+   professionals): navy and teal, serif headings, larger text, flat surfaces,
+   no cartoon art, no game-style decoration. Loaded last, so it overrides the
+   earlier stylesheets.
+   ========================================================================== */
+:root {
+  --primary: #1d3557;
+  --primary-dark: #142640;
+  --text: #1b2433;
+  --ink: #14233a;
+  --muted: #4a5568;
+  --soft-bg: #eef2f6;
+  --border: #d5dce5;
+  --canvas: #f5f6f8;
+  --paper: #ffffff;
+  --accent: #0f6e6a;
+  --tint: #eef2f6;
+  --coral: #0f6e6a;
+  --forest: #1d3557;
+  --shadow: 0 1px 2px #14233a0d, 0 6px 18px #14233a0a;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 10px;
+}
+html { font-size: 17px; }               /* slightly larger base text for easier reading */
+body { background: var(--canvas); color: var(--text); line-height: 1.6; }
+
+/* ---------- Header ---------- */
+.journey-brand { background: var(--canvas); box-shadow: 0 1px 0 var(--border); min-height: 64px; }
+.brand-name { gap: .7rem; }
+.brand-mark, .booth-home .brand-mark { width: 40px; height: 40px; }
+.brand-text {
+  font: 600 1.3rem/1.1 var(--font-display); color: var(--ink); letter-spacing: -.005em; white-space: nowrap;
+}
+.booth-home .brand-text { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.language-picker select { border-radius: 8px; border-color: var(--border); color: var(--ink); }
+
+/* ---------- Headings ---------- */
+h1, h2, h3 { color: var(--ink); }
+.eyebrow { color: var(--accent); letter-spacing: .08em; font-size: .78rem; }
+.study-layout > h1, .study-intro h1, .mind-head h1, .booth-result-heading h1, .booth-finale-banner h1,
+.chapter-copy h1, .dream-stage h1, .mission .qcard .text, .boarding h2, .career-story h2 {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; color: var(--ink);
+}
+
+/* ---------- Buttons and inputs ---------- */
+.btn { border-radius: 8px; min-height: 2.9rem; padding: .45rem 1rem; font-weight: 600; }
+.btn.primary { background: var(--primary); border-color: var(--primary); }
+.btn.primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.tertiary { color: var(--muted); font-weight: 600; }
+.input { background: #fff; border: 1px solid var(--border); border-radius: 8px; height: 2.9rem; }
+.input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #1d355722; }
+.pill-btn { border-radius: 8px; padding: .4rem .85rem; font-size: .95rem; border-color: var(--border); }
+.pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+.pill-btn.on, .study-form .pill-btn.on { border-color: var(--primary); background: var(--primary); color: #fff; }
+.booth-button {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border-radius: 8px; background: var(--primary); box-shadow: none; padding: .85rem 1.9rem;
+  font-size: 1.05rem; font-weight: 600; letter-spacing: 0;
+}
+.booth-button:hover { background: var(--primary-dark); }
+.booth-button:focus-visible { outline: 3px solid var(--accent); }
+
+/* ---------- Home ---------- */
+.booth-home { background: var(--canvas); color: var(--ink); }
+.booth-home > .journey-brand { background: var(--canvas); box-shadow: 0 1px 0 var(--border); min-height: 76px; }
+.booth-hero {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(28px, 6vw, 110px); max-width: 1320px; margin: 0 auto;
+}
+.booth-hero-copy .eyebrow { margin-bottom: 1rem; }
+.booth-hero h1 {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; line-height: 1.08;
+  font-size: clamp(2.3rem, 4.6vw, 4.4rem); color: var(--ink); max-width: 16ch;
+}
+.booth-hero-copy p { color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.3rem); max-width: 46ch; }
+.hero-steps {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+  padding: clamp(22px, 3vw, 40px);
+}
+.hero-steps h2 { margin: 0 0 1.1rem; font: 600 1.35rem/1.2 var(--font-display); }
+.hero-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; counter-reset: step; }
+.hero-steps li {
+  position: relative; display: grid; gap: .15rem; padding-left: 3.1rem; counter-increment: step;
+}
+.hero-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: .05rem; width: 2.1rem; height: 2.1rem;
+  display: grid; place-items: center; border-radius: 50%; background: var(--soft-bg); color: var(--primary);
+  font-weight: 700; border: 1px solid var(--border);
+}
+.hero-steps strong { font-size: 1.05rem; color: var(--ink); }
+.hero-steps span { color: var(--muted); font-size: .96rem; line-height: 1.45; }
+@media (max-width: 760px) {
+  .booth-hero { grid-template-columns: minmax(0, 1fr); }
+  .booth-hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
+}
+
+/* ---------- Progress steps ---------- */
+.steps li.now { color: var(--accent); }
+.steps li.now::before { border-color: var(--accent); outline-color: #0f6e6a44; }
+.steps li.done, .steps li.done::before, .steps li.done::after { color: var(--primary); }
+.station-track li { background: #dde3ea; height: 5px; }
+.station-track li.passed { background: var(--primary); }
+.station-track li[aria-current="step"] { background: var(--accent); }
+
+/* ---------- Shared card surfaces ---------- */
+.study-layout, .mind, .booth-result, .chapter, .mission, .boarding, .career-story li, .dream-stage, .dream-picker {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+}
+
+/* ---------- Welcome ---------- */
+.career-story li > div:last-child { padding: 1rem 1.1rem; }
+.career-story ol { counter-reset: story; }
+.career-story li { counter-increment: story; }
+.career-story h3::before { content: counter(story) ". "; color: var(--accent); }
+
+/* ---------- About you ---------- */
+.study-layout {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-areas: "title form";
+  grid-template-rows: auto;
+}
+.study-intro { grid-area: title; }
+.study-intro h1 { margin: 0 0 .6rem; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.12; text-wrap: balance; }
+.study-intro p { color: var(--muted); font-size: 1.05rem; }
+.study-field { background: var(--canvas); border-color: var(--border); border-radius: var(--radius); }
+.life-stages { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.life-stage {
+  border-radius: var(--radius); border-color: var(--border); background: #fff; padding: 14px 16px; min-height: 76px;
+}
+.life-stage:hover { border-color: var(--primary); transform: none; box-shadow: none; }
+.life-stage:focus-visible { outline-color: var(--accent); }
+.life-stage.on { border-color: var(--primary); background: #e9eef5; box-shadow: inset 4px 0 0 var(--primary); }
+.life-stage.dim { opacity: .7; }
+.life-stage-text strong { font-size: 1.05rem; }
+.life-stage-text small { color: var(--muted); font-size: .88rem; }
+@media (max-width: 760px) {
+  .study-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "form"; }
+}
+
+/* ---------- Career in mind? ---------- */
+.mind-head p { color: var(--muted); }
+.mind-choice {
+  border-radius: var(--radius); border-color: var(--border); background: #fff; padding: 20px 22px;
+}
+.mind-choice:hover:not(:disabled) { border-color: var(--primary); transform: none; box-shadow: none; }
+.mind-choice.on { border-color: var(--primary); background: #e9eef5; box-shadow: inset 4px 0 0 var(--primary); }
+.mind-choice strong { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; }
+.mind-choice small { color: var(--muted); font-size: .95rem; }
+.category-chips button { border-radius: 8px; }
+.category-chips button.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.dream-card { border-radius: var(--radius); }
+.dream-card.on { border-color: var(--primary); background: #e9eef5; }
+
+/* ---------- Questions ---------- */
+.mission .qcard.qcard-text { display: block; padding: clamp(1.2rem, 3.5vw, 2rem) clamp(1.2rem, 3.5vw, 2rem) .4rem; }
+.mission .qcard .text { font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 .4rem; }
+.options { gap: .7rem; padding: 1rem clamp(1.2rem, 3.5vw, 2rem) clamp(1.2rem, 3.5vw, 2rem); }
+.options .btn {
+  min-height: 64px; border-radius: var(--radius); background: #fff; border-color: var(--border);
+  font-weight: 500; font-size: 1.02rem;
+}
+.options .btn:hover:not(:disabled) { background: #f0f4f8; border-color: var(--primary); }
+.options-with-none > button:last-child { background: var(--canvas); }
+.options-with-none > button:last-child:hover:not(:disabled) { background: #eef2f6; }
+.choice-letter { background: var(--soft-bg); color: var(--primary); border-radius: 6px; }
+
+/* ---------- Matching ---------- */
+.profile-signals { background: var(--soft-bg); color: var(--ink); border-radius: 0 0 14px 14px; }
+
+/* ---------- Match and plan ---------- */
+.booth-result-heading .career-picture, .booth-finale-art img, .dream-hero-art img { border-radius: 10px; box-shadow: none; }
+.booth-pathway { background: var(--soft-bg); border-radius: var(--radius); }
+.booth-finale-banner { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 12px; }
+.booth-finale-banner h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: -.01em; }
+.booth-finale-art { width: min(100%, 200px); }
+.booth-finale-art::before, .booth-finale-banner::before, .booth-finale-banner::after { display: none !important; }
+.booth-report { background: var(--soft-bg); border-radius: 12px; }
+.booth-report a { color: var(--primary); }
+.readiness { border-radius: 8px; }
+
+/* ---------- Skill check ---------- */
+.dream-hero-art .spark, .streak.hot { animation: none; }
+.dream-perks li { border-radius: 8px; }
+.dot.now { background: var(--accent); }
+
+
+/* Calmer motion */
+@media (prefers-reduced-motion: no-preference) {
+  .mission, .reveal-in { animation-duration: .2s; }
+}
+
+/* Welcome card spacing (the card border comes from the shared surface rule above) */
+.boarding { padding: clamp(20px, 3.5vw, 36px); gap: 1.1rem; }
+.boarding-heading h2 { margin: .2rem 0 0; font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.career-story { padding: 0; }
+.steps li:not(:last-child)::after { background: #d5dce5; }
+.steps li.done:not(:last-child)::after { background: var(--primary); }
+.steps li::before { border-color: #9aa6b5; }
+.level-chip { border-radius: 6px; }
+.level-chip.level-foundation { background: #e6f2f1; color: #0f5e5a; }
+.level-chip.level-core { background: #e9eef5; color: #1d3557; }
+.level-chip.level-intermediate { background: #f6f1e7; color: #7a5410; }
+
+/* Career search and skill check */
+.dream-search { color: var(--ink); }
+.dream-search .input { border-radius: 8px; border: 1px solid var(--border); }
+.dream-search .input:focus { outline: 3px solid #1d355726; border-color: var(--primary); }
+.dream-perks li { background: var(--soft-bg); border-radius: 8px; }
+.dream-dots .dot { background: #dde3ea; }
+.dream-dots .dot.now { background: var(--primary); }
+.dream-dots .dot.right { background: #2f855a; }
+.dream-dots .dot.wrong { background: #b45309; }
+.dream-option { border-color: var(--border); border-radius: var(--radius); }
+.dream-option:hover:not(:disabled) { border-color: var(--primary); transform: none; }
+.dream-option .choice-letter { background: var(--soft-bg); color: var(--primary); }
+.dream-feedback p { color: var(--text); }
+.score-recap li { background: var(--canvas); border-radius: 8px; }
+.score-ring span { color: var(--muted); }
+.readiness.level-2 { color: var(--primary); }
+.mind-choice:focus-visible, .life-stage:focus-visible { outline: 3px solid var(--accent); }
+.dream-option.right .choice-letter { background: #2f855a; color: #fff; }
+.dream-option.wrong .choice-letter { background: #b45309; color: #fff; }
+.score-ring { background: conic-gradient(var(--primary) var(--share), #dde3ea 0); }

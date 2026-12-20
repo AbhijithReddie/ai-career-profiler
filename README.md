@@ -1,4 +1,6 @@
-# AI Career Profiler – Discover Where You Fit!
+# Your AI Career Coach (AI Career Profiler)
+
+> **Dec 2026 update (mentor feedback):** renamed to *Your AI Career Coach*; calmer, professional look for an older audience (no cartoons or game styling, larger text); life stages now cover mid-career (5–15 years), senior (15+ years) and returning-to-work visitors; the 7 questions were rewritten for working adults; suggested and searchable careers are limited to the roles BELLS short courses, SCTP programmes and diplomas lead into (`backend/courses.py`). The new question set is flow `booth-v10` (`guidance.COACH_ITEMS`).
 
 An adaptive career game for the Singapore job market. In about 3 minutes the player tells us their education and experience, then answers 6–7 fun scenario questions (8 options each). The AI then picks their best careers from 157 careers in the database, explains their strengths and skill gaps, and they get **real, live Singapore job openings** with matched and missing skills, plus a PDF report.
 

@@ -153,8 +153,9 @@ def booth_reveal_message(profile):
         "suggested_activity": chosen["try_next"],
     }
     instructions = (
-        "Write an upbeat message from a Singapore career quiz, in English. Congratulate the player on "
-        "finishing and invite them to explore the supplied career. Use up to two short sentences and "
+        "Write a warm, professional message from a Singapore career coaching tool, in English. The reader may be "
+        "a mid-career or senior professional, so avoid childish or gushing language. Thank them for "
+        "completing the assessment and invite them to explore the supplied career. Use up to two short sentences and "
         "at most 300 characters. Refer to one specific selected answer when present. "
         "A preference is an interest, not a demonstrated ability. When evidence is absent, invite "
         "exploration without describing personal strengths. Use only the supplied facts. Do not "

@@ -11,12 +11,14 @@ from pathlib import Path
 
 import ai_engine
 import quiz
+from courses import COURSE_CAREERS, COURSE_TITLES
 
 QUESTIONS = 7     # same length as the discovery quiz
 DATA = Path(__file__).parent / "data"
 ALIASES = json.loads((DATA / "career-aliases.json").read_text(encoding="utf-8"))
-# Specific job titles players can search for; each one uses its broad career's roadmap and art
-TITLES = json.loads((DATA / "career-titles.json").read_text(encoding="utf-8"))
+# Specific job titles players can search for; each one uses its broad career's roadmap and art.
+# Only course-aligned careers and titles are offered (see courses.py).
+TITLES = COURSE_TITLES
 # Hand-written checks for popular careers: 7 questions from easy to medium, in order
 # (correct answer listed first; options are shuffled when served)
 BANK = json.loads((DATA / "skill-checks.json").read_text(encoding="utf-8"))
@@ -26,7 +28,10 @@ GENERIC_SKILLS = {"Communication", "Teamwork", "Problem Solving", "Attention to 
 LEVEL_HINT = {
     "student": "a school or college student who has not worked in this field yet",
     "fresher": "a fresh graduate preparing for a first job",
-    "early": "an early-career professional with 0-3 years of work experience",
+    "early": "an early-career professional with under 5 years of work experience",
+    "mid": "a mid-career professional with 5-15 years of work experience, possibly switching careers",
+    "senior": "a senior professional with 15+ years of work experience, possibly switching careers",
+    "returner": "an adult returning to work after a career break or between jobs",
     "experienced": "an experienced professional with 3+ years of work experience, possibly switching careers",
     "working": "a working professional",
 }
@@ -60,7 +65,7 @@ def catalogue():
     """Every career the player can pick, with extra names they might search for."""
     return [{"id": id_, "name": career["name"], "emoji": career["emoji"], "category": career["category"],
              "aliases": [alias for alias in ALIASES.get(id_, []) if alias.lower() not in TITLE_NAMES],
-             "titles": TITLES.get(id_, [])} for id_, career in quiz.CAREERS.items()]
+             "titles": TITLES.get(id_, [])} for id_, career in quiz.CAREERS.items() if id_ in COURSE_CAREERS]
 
 
 def display_name(career_id, title):
@@ -174,7 +179,8 @@ def nearby(career_id, limit=3):
     """Careers close to the dream one (same field, similar work), shown as backup options."""
     career = quiz.CAREERS[career_id]
     ranked = sorted(((quiz.cosine(career["traits"], other["traits"]) + (other["category"] == career["category"]) * .3,
-                      id_) for id_, other in quiz.CAREERS.items() if id_ != career_id), reverse=True)
+                      id_) for id_, other in quiz.CAREERS.items()
+                     if id_ != career_id and id_ in COURSE_CAREERS), reverse=True)
     return [{"id": id_, "name": quiz.CAREERS[id_]["name"]} for _, id_ in ranked[:limit]]
 
 
