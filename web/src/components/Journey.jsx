@@ -34,7 +34,7 @@ export function JourneyBrand({ demo, onHome }) {
       <a className="brand-name" href="/" title={t("Home")}
          onClick={(event) => { if (onHome) { event.preventDefault(); onHome(); } }}>
         <img className="brand-mark" src="/career-coach.svg" alt="" width="40" height="40" />
-        <span className="brand-text">{t("Your AI Career Coach")}</span>
+        <span className="brand-text">{t("AI Career Coach")}</span>
       </a>
       <LanguagePicker />
       {demo && <p className="preview-note">{t("Playable preview · sample matches · live jobs and PDF reports unavailable")}</p>}

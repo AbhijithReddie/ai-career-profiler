@@ -147,7 +147,7 @@ describe("AI Career Coach", () => {
     const user = userEvent.setup();
     fakeBackend();
     await startGame(user);
-    await user.click(within(screen.getByRole("banner")).getByRole("link", { name: "Your AI Career Coach" }));
+    await user.click(within(screen.getByRole("banner")).getByRole("link", { name: "AI Career Coach" }));
     expect(await screen.findByRole("button", { name: "Get started" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Get started" }));
     expect(screen.queryByText(/illustrated stories/i)).not.toBeInTheDocument();
@@ -221,7 +221,7 @@ describe("AI Career Coach", () => {
     expect(calls.find((c) => c.path === "/api/match").body.about.study)
       .toMatchObject({ level: "finished", completed: "degree", field: "it_eng", status: "fresher" });
     await user.click(screen.getByRole("button", { name: "Back to Home" }));
-    expect(within(screen.getByRole("banner")).getByRole("link", { name: "Your AI Career Coach" })).toBeInTheDocument();
+    expect(within(screen.getByRole("banner")).getByRole("link", { name: "AI Career Coach" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Plan your next career move with confidence." })).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toEqual([screen.getByRole("button", { name: "Get started" })]);
   });

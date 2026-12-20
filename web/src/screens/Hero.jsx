@@ -11,7 +11,7 @@ export default function Hero({ onPlay }) {
   return (
     <main className="booth-hero" aria-labelledby="booth-title">
       <div className="booth-hero-copy">
-        <div className="eyebrow">{t("Your AI Career Coach")}</div>
+        <div className="eyebrow">{t("AI Career Coach")}</div>
         <h1 id="booth-title">{t("Plan your next career move with confidence.")}</h1>
         <p>{t("Whether you are starting out, changing direction or returning to work, get clear, practical guidance for Singapore’s job market.")}</p>
         <button type="button" className="booth-button" onClick={onPlay}>{t("Get started")}</button>
