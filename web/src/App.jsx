@@ -1,6 +1,6 @@
 import { useCareerTranslations, useLanguage } from "./language.jsx";
 /*
-Career Orbit - React frontend
+AI Career Coach - React frontend
 
 Flow:  Welcome -> About you -> Seven questions -> Ranked career suggestions
        -> Your match -> Your career plan summary
@@ -22,8 +22,6 @@ import Plan, { PlanLoading } from "./screens/Plan.jsx";
 import Quiz from "./screens/Quiz.jsx";
 import Reveal from "./screens/Reveal.jsx";
 import Welcome from "./screens/Welcome.jsx";
-import { preloadScenarioArt } from "./stories/ScenarioIllustration.jsx";
-import { warmQuizPreviews } from "./stories/artAssets.js";
 
 function viewOf(game) {
   return { page: game.page, guess: game.guess, answers: game.answers.length };
@@ -110,20 +108,16 @@ export default function App() {
     const options = await api(`/api/about?flow=${START.flow}`);
     setBusy(false);
     if (!options) return;
-    warmQuizPreviews();
-    preloadScenarioArt(options.art_sequence?.[0]);
     update({ ...START, page: "about", name, aboutOptions: options });
   }
 
   // One request at a time, so double taps cannot answer twice
   async function loadNext(answers, about = gameRef.current.about, stage = gameRef.current.stage) {
     setBusy(true); setError("");
-    const { flow, aboutOptions } = gameRef.current;
-    preloadScenarioArt(aboutOptions?.art_sequence?.[answers.length]);
+    const { flow } = gameRef.current;
     const data = await api("/api/next", { stage, flow, about, answers });
     setBusy(false);
     if (!data) return;
-    preloadScenarioArt(data.next_art_id);
     if (data.done) {
       setMatchFailed(false);
       update({ answers, about, stage, match: null, page: "matching" });
@@ -333,8 +327,6 @@ export default function App() {
       <div className="booth-home">
         <JourneyBrand onHome={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
         <Hero onPlay={() => {
-          warmQuizPreviews();
-          preloadScenarioArt("saturday");
           update({ page: "boarding" });
         }} />
       </div>

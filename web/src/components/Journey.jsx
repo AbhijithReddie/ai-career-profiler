@@ -31,10 +31,10 @@ export function JourneyBrand({ demo, onHome }) {
   const { t } = useLanguage();
   return (
     <header className="journey-brand">
-      <a className="brand-name" href="/" title={t("Career Orbit home")}
+      <a className="brand-name" href="/" title={t("Home")}
          onClick={(event) => { if (onHome) { event.preventDefault(); onHome(); } }}>
-        <img className="brand-mark" src="/career-orbit.svg" alt="" width="59" height="40" />
-        <img className="brand-wordmark" src="/career-orbit-wordmark.svg" alt="Career Orbit" width="524" height="76" />
+        <img className="brand-mark" src="/career-coach.svg" alt="" width="40" height="40" />
+        <span className="brand-text">{t("AI Career Coach")}</span>
       </a>
       <LanguagePicker />
       {demo && <p className="preview-note">{t("Playable preview · sample matches · live jobs and PDF reports unavailable")}</p>}
@@ -64,7 +64,7 @@ export function ScenarioProgress({ number, max, count, booth }) {
   return (
     <section className="scenario-progress" aria-label={t("Scenario progress")}>
       <div className="scenario-counter" aria-live="polite">
-        {t(booth ? "Question {number} of {total}" : "Question {number} · the AI may guess early 👀", { number, total: max })}
+        {t("Question {number} of {total}", { number, total: max })}
       </div>
       <ol className="station-track" aria-label={t("Question stops")}>
         {Array.from({ length: max }, (_, index) => (
@@ -74,7 +74,6 @@ export function ScenarioProgress({ number, max, count, booth }) {
           </li>
         ))}
       </ol>
-      <Passport count={count} />
     </section>
   );
 }

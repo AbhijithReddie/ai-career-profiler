@@ -2,14 +2,14 @@
 
 import study_routes
 
-FLOW = "booth-v9"
-SPORTS_FLOWS = (FLOW, "booth-v8")   # flows whose quiz includes the sports question
-EXTENDED_FLOWS = (*SPORTS_FLOWS, "booth-v7")
+FLOW = "booth-v10"                  # adult, course-aligned questions (see guidance.COACH_ITEMS)
+SPORTS_FLOWS = ("booth-v9", "booth-v8")   # older flows whose quiz includes the sports question
+EXTENDED_FLOWS = (FLOW, *SPORTS_FLOWS, "booth-v7")
 FLOWS = (*EXTENDED_FLOWS, "booth-v6")
 
 LEVELS = {
-    "secondary": "Secondary school / Class 10",
-    "preu": "Pre-university / Class 11 or 12",
+    "secondary": "Secondary school",
+    "preu": "Pre-university (JC, MI or IB)",
     "poly": "Polytechnic",
     "ite": "ITE",
     "ug": "Undergraduate (UG)",
@@ -19,18 +19,18 @@ LEVELS = {
 TRACKS = {
     "preu": {"jc": "Junior College (Singapore A-Levels)", "mi": "Millennia Institute (Singapore A-Levels)",
              "ib": "International Baccalaureate (IB)", "nus_high": "NUS High School Diploma",
-             "class12": "Class 11 or 12 / other Year 12 qualification", "other": "Other / Not sure"},
+             "class12": "Other Year 12 qualification", "other": "Other / Not sure"},
     "ite": {"nitec": "Nitec", "higher_nitec": "Higher Nitec", "other": "Other / Not sure"},
     "ug": {"bsc": "BSc / Bachelor of Science", "eng": "BEng / BTech", "ba": "BA / Bachelor of Arts",
            "bba": "BBA / Business degree", "other": "Other bachelor’s degree / Not sure"},
     "pg": {"masters": "Master’s degree", "phd": "PhD / Doctorate", "pgdip": "Postgraduate diploma", "other": "Other / Not sure"},
 }
 YEARS = {
-    "secondary": {"earlier": "Secondary 3 or earlier", "10": "Secondary 4 / Class 10", "later": "Secondary 5 or equivalent"},
+    "secondary": {"earlier": "Secondary 3 or earlier", "10": "Secondary 4", "later": "Secondary 5 or equivalent"},
     "jc": {"1": "JC1", "2": "JC2"},
     "mi": {"1": "MI Year 1", "2": "MI Year 2", "3": "MI Year 3"},
     "ib": {"1": "IB Year 1", "2": "IB Year 2"},
-    "class12": {"1": "Class 11 / Year 11", "2": "Class 12 / Year 12"},
+    "class12": {"1": "Year 11", "2": "Year 12"},
     "ug": {"early": "Before final year", "final": "Final year", "unsure": "Not sure"},
 }
 SUBJECTS = {"chem": "Chemistry", "bio": "Biology", "physics": "Physics", "math": "Mathematics",
@@ -41,13 +41,15 @@ FIELDS = {"it_eng": "Computing / IT", "engineering": "Engineering / Technology",
           "science_health": "Science / Health", "maths": "Mathematics / Statistics",
           "business": "Business / Finance", "arts_media": "Arts / Design / Media",
           "humanities": "Humanities / Social Sciences", "other": "Other / Still deciding"}
-COMPLETED = {"secondary": "Secondary school / Class 10", "preu": "Pre-university / Class 12",
-             "ite_diploma": "Polytechnic Diploma / ITE qualification", "degree": "Bachelor’s degree",
+COMPLETED = {"secondary": "Secondary school (O-Level / N-Level)", "preu": "A-Level, IB or equivalent",
+             "ite_diploma": "Polytechnic diploma or ITE (Nitec / Higher Nitec)", "degree": "Bachelor’s degree",
              "postgrad": "Postgraduate qualification", "other": "Other / Not sure"}
-STATUSES = {"fresher": "Fresh graduate", "early": "Early-career professional (0–3 years)",
-            "experienced": "Experienced professional (3+ years)"}
-ACCEPTED_STATUSES = {**STATUSES, "working": "Working professional"}   # "working" is from older screens
-WORKING = {"early", "experienced", "working"}
+STATUSES = {"fresher": "Fresh graduate", "early": "Early-career professional (under 5 years)",
+            "mid": "Mid-career professional (5–15 years)", "senior": "Senior professional (15+ years)",
+            "returner": "Returning to work or between roles"}
+# "working" and "experienced" are from older screens
+ACCEPTED_STATUSES = {**STATUSES, "working": "Working professional", "experienced": "Experienced professional (3+ years)"}
+WORKING = {"early", "mid", "senior", "returner", "experienced", "working"}
 
 
 def options():

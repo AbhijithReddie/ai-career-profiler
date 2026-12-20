@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLanguage } from "../language.jsx";
 import { Button, CareerPicture, preloadCareerPicture, StepsBar } from "../components/ui.jsx";
-import { CareerScene } from "../components/Journey.jsx";
 
 export default function Reveal({ game, onConfirm, onNext }) {
   const { t } = useLanguage();
@@ -33,10 +32,9 @@ export default function Reveal({ game, onConfirm, onNext }) {
             <h1 id="suggestions-title" ref={heading} tabIndex={-1}>{t(career.name)}</h1>
           </div>
         </div>
-        <CareerScene scene="plan" lazy />
         {(career.evidence_option || career.reason) && (
           <p className="booth-match-evidence">{career.evidence_option
-            ? t("Because you chose: “{choice}”", { choice: t(career.evidence_option) }) : t(career.reason)}</p>
+            ? t("Based on your answer: “{choice}”", { choice: t(career.evidence_option) }) : t(career.reason)}</p>
         )}
         {career.pathway && (
           <div className="booth-pathway">
@@ -46,7 +44,7 @@ export default function Reveal({ game, onConfirm, onNext }) {
           </div>
         )}
         <div className="booth-match-actions">
-          <Button kind="primary" onClick={() => onConfirm(career.id)}>{t("Yes, that's me!")}</Button>
+          <Button kind="primary" onClick={() => onConfirm(career.id)}>{t("This suits me")}</Button>
           {matches.length > 1 && (
             <Button onClick={() => onNext(next)}>{t(next ? "Show another match" : "Review from the first match")}</Button>
           )}

@@ -8,7 +8,7 @@ export function PlanLoading({ failed, error, onRetry }) {
   return (
     <>
       <StepsBar active={3} />
-      <Status label={failed ? "Something went wrong" : "✨ Building your career plan..."}
+      <Status label={failed ? "Something went wrong" : "Preparing your career plan…"}
               state={failed ? "error" : "running"} lines={[]} />
       {failed && <>
         {error && <Alert>{t(error)}</Alert>}
@@ -24,7 +24,7 @@ function ReportCode({ reportUrl }) {
   useEffect(() => {
     let active = true;
     QRCode.toDataURL(reportUrl, { errorCorrectionLevel: "M", margin: 4, scale: 6,
-                                color: { dark: "#211852", light: "#ffffff" } })
+                                color: { dark: "#14233a", light: "#ffffff" } })
       .then((image) => { if (active) setQrImage(image); })
       .catch(() => { if (active) setQrImage(""); });
     return () => { active = false; };
@@ -35,7 +35,7 @@ function ReportCode({ reportUrl }) {
       <div>
         <h2>{t("Scan for your full plan")}</h2>
         <p>{t("Your step-by-step roadmap and a one-page PDF, on your phone.")}</p>
-        <a href={reportUrl} target="_blank" rel="noreferrer">{t("Open career pamphlet")} ↗</a>
+        <a href={reportUrl} target="_blank" rel="noreferrer">{t("Open your career plan")} ↗</a>
       </div>
     </div>
   );
@@ -48,17 +48,16 @@ export default function Plan({ result, onPlayAgain }) {
   const message = result.analysis?.reveal_message
     ? t(result.analysis.reveal_message)
     : chosen.evidence_option
-      ? t("Congrats on finishing! Your answer “{answer}” helped bring this career into view.", { answer: t(chosen.evidence_option) })
-      : t("Congrats on finishing! Explore this career to see how the day-to-day work feels.");
+      ? t("Thank you for completing the assessment. Your answer “{answer}” pointed towards this career.", { answer: t(chosen.evidence_option) })
+      : t("Thank you for completing the assessment. Explore this career to see what the day-to-day work involves.");
 
   return (
     <section className="booth-result booth-final" aria-labelledby="booth-result-title">
       <div className="booth-finale-banner">
         <div className="booth-finale-art" aria-hidden="true">
-          <span>✦</span><span>✧</span><span>✦</span>
-          <CareerPicture id={chosen.id} size={256} />
+          <CareerPicture id={chosen.id} size={180} />
         </div>
-        <div className="eyebrow">{t(profile.dream ? "Your goal" : "A career worth exploring")}</div>
+        <div className="eyebrow">{t(profile.dream ? "Your goal" : "A career that suits you")}</div>
         <h1 id="booth-result-title">{t(chosen.name)}</h1>
         {profile.dream?.total > 0 && (
           <div className={`readiness level-${profile.dream.level}`}>

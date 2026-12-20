@@ -8,7 +8,7 @@ const LETTERS = "ABCD";
 // Questions get a little harder each time: warm-up, then building up, then medium
 export function levelOf(index, total) {
   const share = index / Math.max(total - 1, 1);
-  return share < .3 ? "Warm-up" : share < .7 ? "Building up" : "Medium";
+  return share < .3 ? "Foundation" : share < .7 ? "Core" : "Intermediate";
 }
 
 export function dreamScore(dream) {
@@ -30,23 +30,22 @@ function Intro({ career, busy, failed, onStart, onSkip }) {
   return (
     <section className="dream-stage dream-intro" aria-labelledby="dream-title">
       <div className="dream-hero-art" aria-hidden="true">
-        <span className="spark s1">✦</span><span className="spark s2">✧</span><span className="spark s3">✦</span>
-        <CareerPicture id={career.id} size={200} />
+        <CareerPicture id={career.id} size={160} />
       </div>
       <div className="eyebrow">{t("Your goal")}</div>
       <h1 id="dream-title">{t(career.name)}</h1>
       <p className="dream-lead">
-        {t("Great choice. Take a 7-question skill check built around real situations in this career. It starts easy and gets a little harder each time, and shows where you already shine.")}
+        {t("Take a 7-question skill check based on real situations in this role. Questions start simple and become more demanding, so you can see where you already stand.")}
       </p>
       <ul className="dream-perks">
-        <li><span aria-hidden="true">⚡</span>{t("7 challenges, easy to medium")}</li>
-        <li><span aria-hidden="true">💡</span>{t("Learn something from every answer")}</li>
-        <li><span aria-hidden="true">🗺️</span>{t("Your roadmap at the end")}</li>
+        <li>{t("7 questions, simple to intermediate")}</li>
+        <li>{t("A short explanation after every answer")}</li>
+        <li>{t("Your personal roadmap at the end")}</li>
       </ul>
-      {failed && <Alert>{t("We couldn’t load the challenges. Try again, or skip to your roadmap.")}</Alert>}
+      {failed && <Alert>{t("We couldn’t load the questions. Try again, or skip to your roadmap.")}</Alert>}
       <div className="booth-match-actions">
         <Button kind="primary" onClick={onStart} disabled={busy}>
-          {busy ? t("Getting your challenges ready…") : t("Start the skill check")}
+          {busy ? t("Preparing your questions…") : t("Start the skill check")}
         </Button>
         <Button onClick={onSkip} disabled={busy}>{t("Skip to my roadmap")}</Button>
       </div>
@@ -79,14 +78,14 @@ function Challenge({ dream, career, onPick, onNext }) {
     <section className="dream-stage dream-play" aria-labelledby="challenge-title">
       <div className="dream-play-top">
         <CareerPicture id={career.id} size={44} />
-        <div className="dream-dots" aria-label={t("Challenge {number} of {total}", { number: index + 1, total: dream.questions.length })}>
+        <div className="dream-dots" aria-label={t("Question {number} of {total}", { number: index + 1, total: dream.questions.length })}>
           {dream.questions.map((item, at) => {
             const state = at < dream.picks.length ? (dream.picks[at] === item.answer ? "right" : "wrong") : at === index ? "now" : "";
             return <span key={at} className={`dot ${state}`} />;
           })}
         </div>
         <div className={`streak${streak >= 2 ? " hot" : ""}`} aria-live="polite">
-          {streak >= 2 ? t("🔥 {count} in a row", { count: streak }) : t("Challenge {number}/{total}", { number: index + 1, total: dream.questions.length })}
+          {streak >= 2 ? t("{count} correct in a row", { count: streak }) : t("Question {number} of {total}", { number: index + 1, total: dream.questions.length })}
         </div>
       </div>
       <span className={`level-chip level-${levelOf(index, dream.questions.length).split(" ")[0].toLowerCase()}`}>
@@ -109,10 +108,10 @@ function Challenge({ dream, career, onPick, onNext }) {
       </div>
       {answered && (
         <div ref={feedback} className={`dream-feedback ${right ? "right" : "wrong"}`} role="status">
-          <strong>{right ? t("Nice, that’s it!") : t("Not quite, here’s why")}</strong>
+          <strong>{right ? t("Correct.") : t("Not quite, here’s why")}</strong>
           {question.why && <p>{question.why}</p>}
           <button type="button" ref={next} className="btn primary" onClick={onNext}>
-            {index + 1 < dream.questions.length ? t("Next challenge →") : t("See my score →")}
+            {index + 1 < dream.questions.length ? t("Next question →") : t("See my score →")}
           </button>
         </div>
       )}
@@ -125,9 +124,9 @@ function Score({ dream, career, busy, onFinish }) {
   const { score, total } = dreamScore(dream);
   const share = total ? score / total : 0;
   const label = share >= .8 ? "Strong start" : share >= .5 ? "Good foundation" : "Room to grow";
-  const note = share >= .8 ? "You already think like a pro. Your roadmap shows how to turn that into real experience."
+  const note = share >= .8 ? "You already have a strong grasp of this role. Your roadmap shows how to turn that into real experience."
     : share >= .5 ? "A solid base to build on. Your roadmap shows what to learn next."
-      : "Everyone starts somewhere. Your roadmap shows the skills to learn first.";
+      : "Your roadmap shows the skills to focus on first.";
   return (
     <section className="dream-stage dream-score" aria-labelledby="score-title">
       <div className="score-ring" style={{ "--share": `${Math.round(share * 100)}%` }}>

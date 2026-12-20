@@ -41,6 +41,7 @@ import pamphlet
 import quiz
 import report
 import study
+from courses import COURSE_CAREERS, POPULAR, courses_for
 from roadmaps import roadmap_for, starting_title
 
 app = Flask(__name__)
@@ -75,6 +76,16 @@ STAGES = {
     "fresher": "Fresh graduate",
     "working": "Working professional",
     "switcher": "Working professional thinking of switching careers",
+}
+
+
+# Work experience implied by each life stage on the About-you page: (summary, years)
+STAGE_EXPERIENCE = {
+    "early": ("Under 5 years of work experience", 2),
+    "mid": ("5-15 years of work experience", 8),
+    "senior": ("15+ years of work experience", 15),
+    "returner": ("Returning to work after a career break or between roles", 5),
+    "experienced": ("3+ years of work experience", 4),
 }
 
 
@@ -244,8 +255,7 @@ def player_summary(stage, about, answers, booth_items=None, simple_intake=False)
     stage_label = (guidance.STAGE_LABELS if simple_intake else STAGES).get(stage, "")
     if simple_intake:
         info = about.get("study", {})
-        experience = {"summary": {"early": "0-3 years of work experience", "experienced": "3+ years of work experience"}
-                      .get(stage, ""), "years": {"early": 1, "experienced": 4}.get(stage, 0),
+        experience = {"summary": STAGE_EXPERIENCE.get(stage, ("", 0))[0], "years": STAGE_EXPERIENCE.get(stage, ("", 0))[1],
                       "current_role": info.get("role", "")}
     elif stage in ["working", "switcher"]:
         experience = {"summary": quiz.YEARS[about["years"]] + " of work experience",
@@ -381,13 +391,16 @@ def create_booth_result(data, stage, answers, items):
 
 @app.get("/api/careers")
 def career_list():
-    return jsonify({"categories": quiz.CATEGORIES, "careers": dream.catalogue()})
+    careers = dream.catalogue()
+    used = {career["category"] for career in careers}
+    return jsonify({"categories": {id_: name for id_, name in quiz.CATEGORIES.items() if id_ in used},
+                    "careers": careers, "popular": POPULAR})
 
 
 def dream_input(data):
     """Check the About-you answers and the chosen career for the Dream Path."""
     stage = data.get("stage")
-    if data.get("career_id") not in quiz.CAREERS:
+    if data.get("career_id") not in COURSE_CAREERS:
         return None, "Please choose a career."
     try:
         return {"study": study.normalize(data.get("about"), stage)}, None
@@ -523,7 +536,7 @@ def report_page(profile_id):
     skills = profile.get("career_skills") or quiz.CAREERS.get(chosen["id"], {}).get("skills", [])
     page = render_template(
         "pamphlet.html", profile=profile, story=story, chosen=chosen, roadmap=roadmap,
-        steps=steps[:4], skills=skills,
+        steps=steps[:4], skills=skills, courses=courses_for(chosen["id"]),
         guidance_link=(
             "https://www.myskillsfuture.gov.sg/content/student/en/preu/help/user-guides.html"
             if profile.get("stage") == "student" else

@@ -47,7 +47,7 @@
   },
   {
    "id": "ai_engineer",
-   "name": "AI / ML Engineer",
+   "name": "AI / Automation Engineer",
    "emoji": "🤖",
    "category": "tech",
    "traits": {
@@ -277,7 +277,7 @@
   },
   {
    "id": "consultant",
-   "name": "Management Consultant",
+   "name": "Digital Transformation Consultant",
    "emoji": "🗂️",
    "category": "business",
    "traits": {
@@ -950,7 +950,7 @@
   },
   {
    "id": "logistics_manager",
-   "name": "Logistics Manager",
+   "name": "Supply Chain Manager",
    "emoji": "🚢",
    "category": "transport",
    "traits": {
@@ -1552,7 +1552,7 @@
   },
   {
    "id": "operations_manager",
-   "name": "Operations Manager",
+   "name": "Operations & Process Improvement Manager",
    "emoji": "⚙️",
    "category": "business",
    "traits": {
@@ -1647,7 +1647,7 @@
   },
   {
    "id": "procurement",
-   "name": "Purchasing Officer",
+   "name": "Procurement Specialist",
    "emoji": "🧾",
    "category": "business",
    "traits": {
@@ -2910,7 +2910,7 @@
   },
   {
    "id": "baker",
-   "name": "Baker",
+   "name": "Baker / Pastry Chef",
    "emoji": "🥐",
    "category": "hospitality",
    "traits": {

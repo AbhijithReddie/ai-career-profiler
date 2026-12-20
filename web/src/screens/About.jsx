@@ -1,10 +1,9 @@
 import { useLanguage } from "../language.jsx";
 import { useEffect, useRef } from "react";
 import { Pills, StepsBar, TextInput, revealIntoView } from "../components/ui.jsx";
-import { CareerScene } from "../components/Journey.jsx";
 import { EMPTY_FORM, LIFE_STAGES } from "../game.js";
 
-const WORKING = ["early", "experienced"];
+const WORKING = ["early", "mid", "senior", "returner"];
 
 // Step 1 of the journey: pick a life stage, then answer only the questions that stage needs.
 export default function About({ game, busy, onChange, onSubmit }) {
@@ -66,16 +65,16 @@ export default function About({ game, busy, onChange, onSubmit }) {
     <>
       <StepsBar active={0} />
       <section className={`study-layout${who ? " has-stage" : ""}`} aria-labelledby="study-title">
-        <h1 id="study-title">{t("Where are you right now?")}</h1>
-        <CareerScene scene={WORKING.includes(who) ? "switch" : "crossroads"}
-                     sizes="(max-width: 760px) calc(100vw - 64px), (max-width: 1250px) 46vw, 575px" />
+        <div className="study-intro">
+          <h1 id="study-title">{t("Where are you in your career?")}</h1>
+          <p>{t("This helps us suggest realistic options for your experience.")}</p>
+        </div>
         <form ref={formRef} className="study-form" onSubmit={(event) => { event.preventDefault(); if (ready) onSubmit(); }}>
           <div className="life-stages" role="radiogroup" aria-label={t("Your life stage")}>
             {LIFE_STAGES.map((item) => (
               <button type="button" key={item.id} role="radio" aria-checked={who === item.id}
                       className={`life-stage${who === item.id ? " on" : ""}${who && who !== item.id ? " dim" : ""}`}
                       onClick={() => pickStage(item.id)}>
-                <span className="life-stage-icon" aria-hidden="true">{item.icon}</span>
                 <span className="life-stage-text">
                   <strong>{t(item.title)}</strong>
                   <small>{t(item.detail)}</small>
@@ -84,7 +83,7 @@ export default function About({ game, busy, onChange, onSubmit }) {
             ))}
           </div>
 
-          {levelChoices && group(who === "school" ? "Which class are you in?" : "What are you studying?", "level",
+          {levelChoices && group("What are you studying?", "level",
                                  levelChoices, (value) => onChange({ ...EMPTY_FORM, who, level: value }))}
           {tracks && !finished && group(level === "preu" ? "Qualification route" : "Programme type", "track", tracks,
                                         (value) => update({ track: value, year: null, subjects: [] }))}

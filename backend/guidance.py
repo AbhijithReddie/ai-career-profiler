@@ -2,6 +2,7 @@
 
 import quiz
 import study
+from courses import COURSE_CAREERS
 from roadmaps import roadmap_for
 
 FLOW = "booth-v5"
@@ -10,7 +11,8 @@ LEGACY_FLOW = "booth-v2"
 STAGE_EDUCATION = ("degree", "postgrad")
 STAGE_CHOICES = {"student": "Student", "fresher": "Fresher", "working": "Working professional"}
 STAGE_LABELS = {**STAGE_CHOICES, "fresher": "Fresh graduate", "early": "Early-career professional",
-                "experienced": "Experienced professional"}
+                "mid": "Mid-career professional", "senior": "Senior professional",
+                "returner": "Returning to work", "experienced": "Experienced professional"}
 EDUCATION_ONLY = "education_only"
 
 # Interests, recent behaviour and preferred work are different signals. The playful
@@ -130,11 +132,70 @@ def current_items(*, include_sports=False):
     return items
 
 
+# Coach flow: questions written for working adults and career switchers, with options that point
+# toward the careers BELLS courses lead into (tech and AI, data, marketing, business, finance, training).
+COACH_ITEMS = [
+    ("booth_drive", "saturday", "Which kind of work gives you the most satisfaction?", 1.3, [
+        ("Building or improving a digital tool or system", {"tech": 3, "analytic": 1}),
+        ("Finding answers in numbers, reports or data", {"analytic": 3, "order": 1}),
+        ("Creating content, campaigns or designs", {"creative": 3, "words": 1}),
+        ("Guiding, training or supporting people", {"people": 3, "words": 1}),
+        ("Organising projects, processes or teams", {"order": 2, "lead": 2}),
+        NONE_CHOICE,
+    ]),
+    ("booth_done", "school_project", "Which of these have you done at work or in your own time?", 1.5, [
+        ("Tracked results with Excel, dashboards or reports", {"analytic": 2, "order": 2}),
+        ("Built a website, app, automation or script", {"tech": 3, "analytic": 1}),
+        ("Ran marketing, social media or sales for a business", {"creative": 2, "words": 1, "lead": 1}),
+        ("Managed a budget, purchases or suppliers", {"order": 2, "analytic": 1, "lead": 1}),
+        NONE_CHOICE,
+    ]),
+    ("booth_done_people", "volunteer", "Which of these is closest to your experience with people?", 1.5, [
+        ("Trained, coached or onboarded colleagues", {"people": 3, "words": 1}),
+        ("Led a team or delivered a project on deadline", {"lead": 2, "order": 2}),
+        ("Won over customers or closed a deal", {"lead": 2, "people": 2, "words": 1}),
+        ("Kept systems, records or accounts secure and accurate", {"tech": 2, "order": 2, "analytic": 1}),
+        NONE_CHOICE,
+    ]),
+    ("booth_day", "office", "What would you like more of in your working week?", 1.3, [
+        ("Hands-on work with software, data or AI tools", {"tech": 2, "analytic": 2}),
+        ("Time with clients, colleagues or learners", {"people": 2, "words": 1}),
+        ("Writing, designing or producing content", {"creative": 2, "words": 2}),
+        ("Planning and improving how work gets done", {"order": 2, "lead": 2}),
+        ("Making or crafting something by hand", {"hands": 3, "creative": 1}),
+        NONE_CHOICE,
+    ]),
+    ("booth_problem", "problem_style", "Your company is losing customers. Where would you start?", 1.3, [
+        ("Study the sales data to see where they drop off", {"analytic": 3, "science": 1}),
+        ("Fix the website or automate a slow process", {"tech": 3, "hands": 1}),
+        ("Launch a fresh campaign to win attention back", {"creative": 2, "words": 2}),
+        ("Speak to customers and hear what went wrong", {"people": 2, "words": 1}),
+        ("Review suppliers, costs and operations", {"order": 2, "analytic": 2}),
+        NONE_CHOICE,
+    ]),
+    ("booth_value", "job_offers", "At this point in your career, what matters most to you?", 1, [
+        ("Stability and a clear structure", {"order": 2}),
+        ("Room to create and try new ideas", {"creative": 2, "science": 1}),
+        ("Work that helps other people grow", {"people": 2}),
+        ("Keeping up with technology and AI", {"tech": 2, "analytic": 1}),
+        ("Leading people or running my own business", {"lead": 3}),
+        NONE_CHOICE,
+    ]),
+    ("booth_training", "learning_style", "How would you prefer to build your next skills?", 0, [
+        ("Learn on the job", {}),
+        ("A short, practical course", {}),
+        ("A structured diploma over a few months", {}),
+        ("I’m open to different routes", {}),
+    ]),
+]
+
 PRE_SPORTS_ITEMS = current_items()
 ITEMS = current_items(include_sports=True)
 
 
 def items_for(flow):
+    if flow == study.FLOW:
+        return COACH_ITEMS
     if flow in study.SPORTS_FLOWS:
         return ITEMS
     if flow in (*study.FLOWS, FLOW, REVEAL_FLOW):
@@ -195,22 +256,9 @@ ROLE_TESTS = {
 }
 
 
-# Careers suggested to players who are still deciding: well-known, mainstream careers only.
-# Every catalogue career (and many more specific titles) can still be searched for on the Dream Path.
-DISCOVER = {
-    "software_engineer", "ai_engineer", "data_scientist", "data_analyst", "data_engineer", "cybersecurity",
-    "cloud_engineer", "devops_engineer", "web_developer", "mobile_developer", "game_developer", "network_engineer",
-    "qa_engineer", "ux_designer", "product_manager", "business_analyst", "consultant", "entrepreneur",
-    "hr_specialist", "operations_manager", "project_manager", "sales", "digital_marketer", "brand_manager",
-    "financial_analyst", "accountant", "bank_officer", "actuary", "financial_planner",
-    "doctor", "nurse", "dentist", "pharmacist", "physiotherapist", "counsellor", "vet", "dietitian",
-    "lawyer", "civil_servant", "policy_analyst", "uniformed_officer", "military_officer", "firefighter",
-    "teacher", "lecturer", "social_worker", "journalist", "content_creator", "copywriter", "graphic_designer",
-    "illustrator", "fashion_designer", "interior_designer", "architect", "civil_engineer", "construction_manager",
-    "mechanical_engineer", "electrical_engineer", "semiconductor_engineer", "chemical_engineer",
-    "aerospace_engineer", "biomedical_engineer", "research_scientist", "biomedical_scientist", "sustainability",
-    "chef", "hospitality_manager", "pilot", "logistics_manager", "athlete",
-}
+# Careers suggested to players who are still deciding: only careers that BELLS courses lead into
+# (see courses.py). The same list limits the career search on the Dream Path.
+DISCOVER = COURSE_CAREERS
 
 
 STUDY_FIELDS = {"it_eng": {"it_eng"}, "engineering": {"it_eng"}, "science_health": {"science_health"},

@@ -5,18 +5,19 @@ export const EMPTY_FORM = { who: null, level: null, track: null, year: null, fie
 
 // Life stages shown as cards on the About page. Students pick a study level next;
 // graduates and working players pick their highest qualification.
+// Ordered for the booth's main audience: working adults and career switchers first.
 export const LIFE_STAGES = [
-  { id: "school", icon: "🎒", title: "School student", detail: "Class 10, Class 12, secondary or pre-university",
-    levels: ["secondary", "preu"] },
-  { id: "college", icon: "🎓", title: "College student", detail: "Diploma, ITE, undergraduate or postgraduate",
-    levels: ["poly", "ite", "ug", "pg"] },
-  { id: "fresher", icon: "🚀", title: "Fresh graduate", detail: "Finished studying and looking for a first job" },
-  { id: "early", icon: "🌱", title: "Early career", detail: "Working for up to 3 years" },
-  { id: "experienced", icon: "💼", title: "Experienced", detail: "3+ years of work, maybe ready for a change" },
+  { id: "mid", title: "Mid-career professional", detail: "5 to 15 years of work experience" },
+  { id: "senior", title: "Senior professional", detail: "More than 15 years of work experience" },
+  { id: "returner", title: "Returning to work", detail: "After a career break, or between roles" },
+  { id: "early", title: "Early career", detail: "Less than 5 years of work experience" },
+  { id: "fresher", title: "Fresh graduate", detail: "Finished studying and looking for a first role" },
+  { id: "student", title: "Student", detail: "Secondary, pre-university, ITE, polytechnic or university",
+    levels: ["secondary", "preu", "poly", "ite", "ug", "pg"] },
 ];
 
 export const START = {
-  flow: "booth-v9",
+  flow: "booth-v10",
   page: "welcome",        // welcome | boarding | about | mind | dream | quiz | matching | reveal | result
   name: "",
   stage: null,

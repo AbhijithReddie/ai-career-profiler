@@ -44,17 +44,17 @@ async function mockApi(page) {
 async function toQuiz(page) {
   await mockApi(page);
   await page.goto("/");
-  await expect(page.getByRole("banner").getByRole("img", { name: "Career Orbit" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Find what fits. See where it leads." })).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("link", { name: "AI Career Coach" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Plan your next career move with confidence." })).toBeVisible();
   await expect(page.getByRole("button")).toHaveCount(1);
-  await page.getByRole("button", { name: "Play" }).click();
+  await page.getByRole("button", { name: "Get started" }).click();
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByRole("radio", { name: /Fresh graduate/ }).click();
   await page.getByRole("button", { name: "Bachelor's degree" }).click();
   await page.getByRole("button", { name: "Computing / IT" }).click();
   await page.getByRole("button", { name: "Continue →" }).click();
-  await page.getByRole("button", { name: /Not yet, help me discover/ }).click();
-  await expect(page.getByText("Question 1 · the AI may guess early 👀")).toBeVisible();
+  await page.getByRole("button", { name: /Not yet, help me explore/ }).click();
+  await expect(page.getByText("Question 1 of 7")).toBeVisible();
 }
 
 async function answer(page, count) {
@@ -71,30 +71,30 @@ test("a player goes from welcome to the QR code", async ({ page }) => {
   await page.getByRole("button", { name: "Show another match" }).click();
   await expect(page.getByRole("heading", { name: "Teacher" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Data Analyst" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Yes, that's me!" }).click();
+  await page.getByRole("button", { name: "This suits me" }).click();
   await expect(page.getByRole("heading", { name: "Teacher" })).toBeVisible();
   await expect(page.getByAltText("QR code for your career report")).toBeVisible();
-  await expect(page.getByRole("link", { name: /Open career pamphlet/ })).toHaveAttribute("href", "http://api.test/r/p1");
-  await expect(page.locator(".booth-finale-message")).toContainText("Congrats on finishing!");
+  await expect(page.getByRole("link", { name: /Open your career plan/ })).toHaveAttribute("href", "http://api.test/r/p1");
+  await expect(page.locator(".booth-finale-message")).toContainText("Thank you for completing the assessment.");
   await expect(page.getByRole("region", { name: "Primary skills" })).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Home" }).click();
-  await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Get started" })).toBeVisible();
 });
 
 test("the Back button goes to the previous question instead of leaving the site", async ({ page }) => {
   await toQuiz(page);
   await answer(page, 2);
   const quizUrl = page.url();
-  await expect(page.getByText("Question 3 · the AI may guess early 👀")).toBeVisible();
+  await expect(page.getByText("Question 3 of 7")).toBeVisible();
   await page.goBack();
-  await expect(page.getByText("Question 2 · the AI may guess early 👀")).toBeVisible();
+  await expect(page.getByText("Question 2 of 7")).toBeVisible();
   expect(page.url()).toBe(quizUrl);
 });
 
 test("a refresh keeps the game", async ({ page }) => {
   await toQuiz(page);
   await answer(page, 3);
-  await expect(page.getByText("Question 4 · the AI may guess early 👀")).toBeVisible();
+  await expect(page.getByText("Question 4 of 7")).toBeVisible();
   await page.reload();
-  await expect(page.getByText("Question 4 · the AI may guess early 👀")).toBeVisible();
+  await expect(page.getByText("Question 4 of 7")).toBeVisible();
 });
